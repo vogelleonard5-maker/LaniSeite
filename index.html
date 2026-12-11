@@ -3,408 +3,456 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lani – Berlin, Herthaseele, Fitness</title>
-<meta name="description" content="Du bist nur hier, weil mein Kommi dir nicht passt. Lani aus Berlin: Herthaseele, Fitness und ganz viel Meinung.">
-<meta name="theme-color" content="#150D14">
+<title>Lani Stoll – Berlin, Herthaseele, Fitness</title>
+<meta name="description" content="Du bist nur hier, weil mein Kommi dir nicht passt. Lani Stoll aus Berlin: Herthaseele, Fitness und ganz viel Meinung.">
+<meta name="theme-color" content="#120A11">
 <style>
 /*
-  Aufbau wie die Bewerbungsseite: eine Spalte, ab 1100 px feste Seitenleiste, darunter Leiste mit Menü.
-  Stil: dunkles Pflaume, Rosé und Gold, Hertha-Blau als Akzent. Große Typo, Serifen-Kursiv für Akzente.
-  Keine externen Schriften, Skripte oder Tracker: Die Schrift ist lokal eingebettet.
+  Lani Stoll – persönliche Seite. Eine Datei, keine externen Schriften, Skripte oder Tracker.
+  Stil: tiefes Pflaume, Neon-Rosé und Gold, Hertha-Blau als Akzent. Große Typo, Serifen-Kursiv für Akzente.
+  Alle Bewegungen schalten sich bei "Bewegung reduzieren" ab.
 */
 :root {
-  --bg: #150D14;
-  --surface: rgba(38, 23, 35, 0.74);
-  --surface-solid: #241621;
-  --fg: #F8EEF3;
-  --muted: #C7AEBD;
-  --line: rgba(244, 169, 198, 0.15);
-  --line-strong: rgba(244, 169, 198, 0.36);
-  --accent: #F4A9C6;
-  --accent-strong: #EC7FAA;
-  --accent-soft: #3C1E31;
-  --gold: #EBCB9F;
-  --flieder: #C9A8EC;
+  --bg: #120A11;
+  --surface: rgba(36, 21, 33, 0.72);
+  --surface-solid: #221420;
+  --fg: #FBF1F6;
+  --muted: #CDB3C3;
+  --line: rgba(255, 156, 198, 0.14);
+  --line-strong: rgba(255, 156, 198, 0.38);
+  --accent: #FF9CC6;
+  --accent-strong: #FF5FA2;
+  --accent-soft: #3E1830;
+  --gold: #F2C98F;
+  --flieder: #B99CFF;
+  --dunkel-text: #1A0B16;
   --open-bg: #2E2312;
   --open-fg: #EBC98A;
   --open-line: #5E4A22;
-  --ok-bg: #301828;
-  --ok-fg: #F8C6DA;
-  --ok-line: #6A3657;
-  --hertha-bg: #0F2240;
-  --hertha-fg: #CFE0FF;
-  --hertha-line: #2B5296;
-  --glanz-rgb: 244, 169, 198;
-  --glanz2-rgb: 201, 168, 236;
-  --glanz3-rgb: 235, 203, 159;
+  --ok-bg: #321628;
+  --ok-fg: #FFC9DF;
+  --ok-line: #6E3058;
+  --hertha-bg: #0E2147;
+  --hertha-fg: #D3E2FF;
+  --hertha-line: #2F5BB0;
+  --glanz-rgb: 255, 156, 198;
+  --glanz2-rgb: 185, 156, 255;
+  --glanz3-rgb: 242, 201, 143;
+  --pink-rgb: 255, 95, 162;
   --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-label: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
   --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --rand-l: max(clamp(1rem, 4vw, 2.5rem), env(safe-area-inset-left, 0px));
+  --rand-r: max(clamp(1rem, 4vw, 2.5rem), env(safe-area-inset-right, 0px));
   color-scheme: dark;
 }
 @property --winkel { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 *, *::before, *::after { box-sizing: border-box; }
-
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  padding-block: 1rem 3rem;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
-body::before {
-  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
-  z-index: 10; background: var(--bg);
-}
+::selection { background: rgba(var(--pink-rgb), 0.45); color: #FFFFFF; }
 
-/* ---------- Hintergrund: Farbwolken, feines Korn, Lichtpunkte ---------- */
+/* ---------- Hintergrund ---------- */
 .aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.aurora span {
-  position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%;
-  will-change: transform; animation: treiben 30s ease-in-out infinite alternate;
-}
-.aurora span:nth-child(1) { left: -25vmax; top: -30vmax; background: radial-gradient(closest-side, rgba(var(--glanz-rgb), 0.26), transparent); }
-.aurora span:nth-child(2) { right: -30vmax; top: 15vh; background: radial-gradient(closest-side, rgba(var(--glanz2-rgb), 0.2), transparent); animation-duration: 36s; animation-delay: -12s; }
-.aurora span:nth-child(3) { left: 5vw; bottom: -40vmax; background: radial-gradient(closest-side, rgba(var(--glanz3-rgb), 0.15), transparent); animation-duration: 42s; animation-delay: -20s; }
-@keyframes treiben {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(9vmax, 6vmax, 0) scale(1.12); }
-  100% { transform: translate3d(-6vmax, 12vmax, 0) scale(0.92); }
-}
+.aurora span { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; will-change: transform; }
+.aurora span:nth-child(1) { left: -25vmax; top: -30vmax; background: radial-gradient(closest-side, rgba(var(--pink-rgb), 0.24), transparent); }
+.aurora span:nth-child(2) { right: -30vmax; top: 20vh; background: radial-gradient(closest-side, rgba(var(--glanz2-rgb), 0.18), transparent); }
+.aurora span:nth-child(3) { left: 5vw; bottom: -40vmax; background: radial-gradient(closest-side, rgba(var(--glanz3-rgb), 0.13), transparent); }
 .korn {
-  position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.06;
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.07;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 #glanz { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.fortschritt {
+  position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 80; pointer-events: none;
+  transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent-strong), var(--gold));
+}
+@supports (animation-timeline: scroll()) {
+  .fortschritt { animation: fuellen linear both; animation-timeline: scroll(root); }
+}
+.cursor {
+  position: fixed; left: 0; top: 0; z-index: 70; pointer-events: none; opacity: 0;
+  width: 2.25rem; height: 2.25rem; margin: -1.125rem 0 0 -1.125rem; border-radius: 50%;
+  border: 1.5px solid rgba(var(--glanz-rgb), 0.75);
+  transition: opacity 0.3s, background 0.25s, border-color 0.25s, width 0.25s, height 0.25s, margin 0.25s;
+}
+.cursor.an { opacity: 1; }
+.cursor.gross { width: 3.75rem; height: 3.75rem; margin: -1.875rem 0 0 -1.875rem; background: rgba(var(--pink-rgb), 0.12); border-color: rgba(var(--pink-rgb), 0.9); }
 
-.wrap { max-width: 58rem; margin-inline: auto; position: relative; z-index: 1; }
-.layout { position: relative; z-index: 1; max-width: 58rem; margin-inline: auto; }
-.col { container: col / inline-size; min-width: 0; }
-.side { display: none; }
+main, footer { position: relative; z-index: 1; }
+.wrap { max-width: calc(76rem + var(--rand-l) + var(--rand-r)); margin-inline: auto; padding-left: var(--rand-l); padding-right: var(--rand-r); }
 
 a { color: var(--accent); text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 .skip {
-  position: absolute; left: -999px; top: 0;
-  background: var(--accent); color: var(--bg);
-  padding: 0.6rem 1rem; z-index: 20; font-weight: 600;
+  position: absolute; left: -999px; top: 0; z-index: 90;
+  background: var(--accent); color: var(--dunkel-text); padding: 0.6rem 1rem; font-weight: 700;
 }
-.skip:focus { left: max(16px, env(safe-area-inset-left, 0px)); top: 8px; }
+.skip:focus { left: 1rem; top: 1rem; }
 
-h1, h2, h3 { line-height: 1.15; text-wrap: balance; margin: 0; }
-h3 { font-size: 1.125rem; font-weight: 700; }
+h1, h2, h3 { margin: 0; line-height: 1.1; text-wrap: balance; }
+h3 { font-size: 1.15rem; font-weight: 750; }
 p { margin: 0; }
 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 
 .verlauf-text {
-  background: linear-gradient(100deg, var(--accent) 0%, #FFE1EC 25%, var(--gold) 50%, var(--accent-strong) 75%, var(--accent) 100%);
+  background: linear-gradient(100deg, var(--accent) 0%, #FFE3EE 25%, var(--gold) 50%, var(--accent-strong) 75%, var(--accent) 100%);
   background-size: 200% auto;
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-
 .label {
-  display: inline-flex; align-items: center; gap: 0.6rem;
-  font-family: var(--font-label); font-size: 0.72rem; text-transform: uppercase;
-  letter-spacing: 0.12em; color: var(--accent);
+  display: inline-flex; align-items: center; gap: 0.65rem;
+  font-family: var(--font-label); font-size: 0.75rem; text-transform: uppercase;
+  letter-spacing: 0.14em; color: var(--accent);
 }
-.label::before { content: ""; width: 1.75rem; height: 1px; background: linear-gradient(90deg, var(--accent), transparent); }
+.label::before { content: ""; width: 2rem; height: 1px; background: linear-gradient(90deg, var(--accent), transparent); }
+.nr::before { content: counter(abschnitt, decimal-leading-zero); color: var(--gold); }
 
 /* Platzhalter: bewusst sichtbar, damit nichts Unfertiges echt wirkt */
 .ph { color: var(--muted); border-bottom: 1px dashed var(--muted); }
 
-.draft {
-  display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: baseline;
-  padding: 0.55rem 0.9rem; margin-bottom: 0.5rem;
-  background: var(--open-bg); color: var(--open-fg);
-  border: 1px solid var(--open-line); border-radius: 12px; font-size: 0.8125rem;
+/* ---------- Navigation (schwebende Leiste) ---------- */
+.nav {
+  position: fixed; z-index: 30; left: 50%; transform: translateX(-50%);
+  top: max(0.75rem, env(safe-area-inset-top, 0px));
+  width: min(76rem, calc(100% - 1.5rem));
 }
-.draft strong { font-family: var(--font-label); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; }
-
-/* ---------- Leiste mit Menü (schmale Bildschirme) ---------- */
-.top {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 11;
-  background: rgba(21, 13, 20, 0.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
-  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
-  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+.nav__in {
+  display: flex; align-items: center; gap: 0.6rem 1rem;
+  padding: 0.45rem 0.5rem 0.45rem 1.15rem; border-radius: 999px;
+  background: rgba(22, 12, 20, 0.66); border: 1px solid var(--line);
+  backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.7);
 }
-.top__in { display: flex; align-items: center; gap: 0.5rem 1rem; padding-block: 0.45rem; }
-.brand { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.03em; flex: none; text-decoration: none; }
-.top__apps { display: flex; gap: 0.4rem; margin-left: auto; }
-.menu { position: relative; }
+.nav__brand { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.03em; color: var(--fg); text-decoration: none; white-space: nowrap; }
+.nav__entwurf {
+  font-family: var(--font-label); font-size: 0.625rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  padding: 0.2rem 0.5rem; border-radius: 999px; background: var(--open-bg); color: var(--open-fg); border: 1px solid var(--open-line);
+}
+.nav__links { margin-left: auto; }
+.snav { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.15rem; }
+.snav a {
+  display: block; padding: 0.45rem 0.85rem; border-radius: 999px;
+  color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: color 0.2s, background 0.2s;
+}
+.snav a:hover { color: var(--fg); background: rgba(255, 255, 255, 0.06); }
+.snav a[aria-current="true"] { color: var(--dunkel-text); background: var(--accent); }
+.nav__apps { display: flex; gap: 0.35rem; }
+.app-rund {
+  width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; flex: none;
+  border: 1px solid var(--line-strong); color: var(--fg); background: rgba(255, 255, 255, 0.04);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.app-rund:hover { border-color: var(--accent); transform: translateY(-2px); }
+.app-rund svg { width: 1.1rem; height: 1.1rem; }
+.menu { position: relative; display: none; }
 .menu summary {
-  list-style: none; cursor: pointer; font-size: 0.9375rem; font-weight: 600; color: var(--fg);
-  display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.5rem;
-  padding: 0.4rem 0.95rem; border: 1px solid var(--line-strong); border-radius: 999px;
+  list-style: none; cursor: pointer; font-size: 0.9rem; font-weight: 650; color: var(--fg);
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.4rem;
+  padding: 0.35rem 0.9rem; border: 1px solid var(--line-strong); border-radius: 999px;
 }
 .menu summary::-webkit-details-marker { display: none; }
 .menu summary::after {
-  content: ""; width: 0.4rem; height: 0.4rem; margin-top: -0.2rem;
+  content: ""; width: 0.38rem; height: 0.38rem; margin-top: -0.2rem;
   border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg);
 }
 .menu[open] summary { border-color: var(--accent); color: var(--accent); }
 .menu[open] summary::after { margin-top: 0.2rem; transform: rotate(225deg); }
 .menu nav {
-  position: absolute; right: 0; top: calc(100% + 0.5rem); min-width: 14rem;
-  background: var(--surface-solid); border: 1px solid var(--line-strong); border-radius: 16px; padding: 0.4rem;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  position: absolute; right: 0; top: calc(100% + 0.6rem); min-width: 14rem;
+  background: var(--surface-solid); border: 1px solid var(--line-strong); border-radius: 20px; padding: 0.45rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
 }
 .menu ul { list-style: none; margin: 0; padding: 0; display: grid; }
-.menu a { display: block; padding: 0.7rem 0.85rem; border-radius: 10px; color: var(--fg); text-decoration: none; }
+.menu a { display: block; padding: 0.7rem 0.9rem; border-radius: 12px; color: var(--fg); text-decoration: none; }
 .menu a:hover, .menu a:focus-visible { background: var(--accent-soft); color: var(--accent); }
 
-/* Runde App-Knöpfe (Leiste und Seitenleiste) */
-.app-rund {
-  width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center; flex: none;
-  border: 1px solid var(--line-strong); color: var(--fg); background: rgba(255, 255, 255, 0.03);
-  transition: border-color 0.2s, transform 0.2s;
-}
-.app-rund:hover { border-color: var(--accent); transform: translateY(-2px); }
-.app-rund svg { width: 1.15rem; height: 1.15rem; }
-
-/* ---------- Seitenleiste (große Bildschirme) ---------- */
-.side__name { font-weight: 800; font-size: 2rem; letter-spacing: -0.04em; line-height: 1; }
-.side__rolle { color: var(--muted); font-size: 0.875rem; line-height: 1.4; margin-top: 0.5rem; }
-.snav { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.1rem; }
-.snav a {
-  display: block; padding: 0.45rem 0.8rem; border-left: 2px solid transparent;
-  color: var(--muted); text-decoration: none; font-size: 0.95rem; transition: color 0.2s;
-}
-.snav a:hover { color: var(--fg); }
-.snav a[aria-current="true"] { color: var(--accent); border-left-color: var(--accent); font-weight: 600; }
-.side__apps { display: flex; gap: 0.5rem; }
-
 /* ---------- Knöpfe ---------- */
-.actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 2.9rem;
-  padding: 0.65rem 1.3rem; border-radius: 999px;
-  font: inherit; font-weight: 650; text-decoration: none; cursor: pointer;
-  border: 1.5px solid var(--line-strong); color: var(--fg); background: rgba(255, 255, 255, 0.03);
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 3.1rem;
+  padding: 0.7rem 1.45rem; border-radius: 999px;
+  font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+  border: 1.5px solid var(--line-strong); color: var(--fg); background: rgba(255, 255, 255, 0.04);
   transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, background 0.2s;
 }
-.btn svg { width: 1.2rem; height: 1.2rem; flex: none; }
+.btn svg { width: 1.25rem; height: 1.25rem; flex: none; }
 .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
 .btn--primary {
-  background: linear-gradient(100deg, var(--accent) 0%, var(--gold) 100%);
-  color: #2A1222; border-color: transparent;
-  box-shadow: 0 10px 30px -12px rgba(var(--glanz-rgb), 0.8);
+  background: linear-gradient(100deg, var(--accent-strong) 0%, var(--accent) 50%, var(--gold) 100%);
+  color: var(--dunkel-text); border-color: transparent;
+  box-shadow: 0 12px 34px -12px rgba(var(--pink-rgb), 0.9);
 }
-.btn--primary:hover { border-color: transparent; box-shadow: 0 16px 38px -12px rgba(var(--glanz-rgb), 1); }
+.btn--primary:hover { border-color: transparent; box-shadow: 0 18px 44px -12px rgba(var(--pink-rgb), 1); }
 .btn--ghost { color: var(--accent); }
 .btn--offen { background: var(--open-bg); color: var(--open-fg); border: 1.5px dashed var(--open-line); cursor: default; }
 .btn--offen:hover { transform: none; border-color: var(--open-line); }
 .ico-tiktok { filter: drop-shadow(-1.2px -1.2px 0 #25F4EE) drop-shadow(1.2px 1.2px 0 #FE2C55); }
 .ico-wa { color: #25D366; }
+.btn--primary .ico-wa { color: var(--dunkel-text); }
 
 /* ---------- Einstieg ---------- */
 .hero {
-  display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2rem 3.5rem; align-items: center;
-  padding-block: 2.25rem 2.5rem;
+  position: relative; overflow: hidden; display: grid; align-items: center;
+  min-height: 100vh; min-height: 100svh; padding-block: 7rem 5.5rem;
 }
-.hero__text { display: grid; gap: 1.35rem; min-width: 0; }
-.name {
-  display: inline-flex; align-items: flex-start; gap: 0.08em;
-  font-size: clamp(4.5rem, 15vw, 8.75rem); font-weight: 800; line-height: 0.88;
-  letter-spacing: -0.055em; margin-left: -0.04em;
+.hero__in { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: 3rem 4rem; align-items: center; width: 100%; }
+.hero__text { display: grid; gap: 1.5rem; min-width: 0; }
+.name { display: grid; font-size: clamp(4.75rem, 12.5vw, 11.5rem); font-weight: 800; line-height: 0.84; letter-spacing: -0.06em; }
+.name__vor { justify-self: start; padding-right: 0.06em; padding-bottom: 0.04em; }
+.name__nach {
+  justify-self: start; margin-left: 0.55em; color: #170C15;
+  -webkit-text-stroke: 4px var(--accent); paint-order: stroke fill; transition: color 0.5s;
 }
-.name .verlauf-text { padding-bottom: 0.08em; }
-.funke { width: 0.26em; height: 0.26em; flex: none; color: var(--gold); margin-top: 0.02em; }
-.spruch {
-  font-family: var(--font-serif); font-style: italic; font-weight: 400;
-  font-size: clamp(1.5rem, 3.3vw, 2.25rem); line-height: 1.2; letter-spacing: -0.01em; max-width: 30rem;
-}
-.spruch mark {
-  color: inherit; padding-inline: 0.08em; border-radius: 3px;
-  background: linear-gradient(rgba(var(--glanz-rgb), 0.45), rgba(var(--glanz-rgb), 0.45)) no-repeat 0 72% / 100% 42%;
-}
-.kurz { color: var(--muted); max-width: 36rem; }
-.folge { display: grid; gap: 0.7rem; }
-.nebenlink { font-size: 0.9375rem; color: var(--muted); }
-.nebenlink a { font-weight: 600; }
+.name__nach:hover { color: var(--accent); }
 
-.foto { margin: 0; position: relative; isolation: isolate; }
-.foto::before {
-  content: ""; position: absolute; inset: -14px; border-radius: 36px; z-index: -1;
-  background: linear-gradient(140deg, rgba(var(--glanz-rgb), 0.6), rgba(var(--glanz2-rgb), 0.4) 50%, rgba(var(--glanz3-rgb), 0.5));
-  filter: blur(26px); opacity: 0.55;
+.kommi {
+  position: relative; margin: 0.4rem 0 0; display: flex; gap: 0.85rem; align-items: flex-start; max-width: 34rem;
+  padding: 1rem 1.25rem 0.95rem 1rem; border-radius: 24px 24px 24px 6px;
+  background: rgba(38, 22, 35, 0.8); border: 1px solid var(--line-strong);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 24px 60px -24px rgba(var(--pink-rgb), 0.55);
+}
+.kommi__avatar {
+  width: 2.75rem; height: 2.75rem; border-radius: 50%; flex: none; display: grid; place-items: center;
+  font-family: var(--font-serif); font-style: italic; font-size: 1.4rem; color: var(--dunkel-text);
+  background: linear-gradient(135deg, var(--accent), var(--gold)); box-shadow: 0 0 0 3px rgba(var(--glanz-rgb), 0.25);
+}
+.kommi__body { display: grid; gap: 0.35rem; min-width: 0; }
+.kommi__kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; font-size: 0.875rem; }
+.kommi__kopf strong { font-weight: 750; }
+.kommi__kopf span { color: var(--muted); font-size: 0.8125rem; }
+.kommi__inhalt { display: grid; }
+.kommi__inhalt > * { grid-area: 1 / 1; }
+.kommi__text { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.4rem, 2.5vw, 1.95rem); line-height: 1.2; letter-spacing: -0.01em; }
+.kommi__text mark {
+  color: inherit; padding-inline: 0.08em; border-radius: 3px;
+  background: linear-gradient(rgba(var(--pink-rgb), 0.55), rgba(var(--pink-rgb), 0.55)) no-repeat 0 72% / 100% 42%;
+}
+.kommi__tippen { display: none; align-self: start; gap: 0.3rem; padding: 0.75rem 0.2rem; }
+.kommi__tippen i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--muted); }
+.kommi__fuss { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; align-items: center; font-size: 0.8125rem; color: var(--muted); font-weight: 650; }
+.kommi__herz { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--accent); }
+.kommi__herz svg { width: 1rem; height: 1rem; color: var(--accent-strong); }
+
+.kurz { color: var(--muted); max-width: 36rem; font-size: 1.125rem; }
+.folge { display: grid; gap: 0.75rem; }
+.nebenlink { font-size: 0.95rem; color: var(--muted); }
+.nebenlink a { font-weight: 700; }
+
+.hero__bild { position: relative; justify-self: center; width: min(100%, 23rem); isolation: isolate; }
+.orb {
+  position: absolute; inset: -16% -24%; z-index: -1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(var(--pink-rgb), 0.55), rgba(var(--glanz2-rgb), 0.22) 55%, transparent);
+  filter: blur(24px); will-change: transform;
+}
+.karte {
+  margin: 0; position: relative;
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out;
 }
 .rahmen {
-  padding: 4px; border-radius: 30px;
-  background: conic-gradient(from var(--winkel), var(--accent), var(--gold), var(--flieder), var(--accent-strong), var(--accent));
+  padding: 4px; border-radius: 34px;
+  background: conic-gradient(from var(--winkel), var(--accent-strong), var(--gold), var(--flieder), var(--accent), var(--accent-strong));
+  box-shadow: 0 40px 90px -30px rgba(var(--pink-rgb), 0.6);
 }
 .foto__bild {
-  display: grid; place-items: center; align-content: center; gap: 0.25rem;
-  width: 100%; aspect-ratio: 4 / 5; border-radius: 26px; overflow: hidden;
+  position: relative; display: grid; place-items: center; align-content: center; gap: 0.3rem;
+  aspect-ratio: 4 / 5; border-radius: 30px; overflow: hidden;
   background:
-    radial-gradient(circle at 30% 20%, rgba(var(--glanz-rgb), 0.28), transparent 60%),
-    linear-gradient(165deg, #2E1B2A, #170E16);
-  color: var(--muted); font-size: 0.8125rem; text-align: center; padding: 1rem;
+    radial-gradient(circle at 30% 18%, rgba(var(--glanz-rgb), 0.32), transparent 60%),
+    linear-gradient(165deg, #2E1729, #140A13);
+  color: var(--muted); font-size: 0.8125rem; text-align: center;
 }
-.foto__bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.foto__bild::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 30%) var(--gy, 20%), rgba(255, 255, 255, 0.14), transparent 45%);
+}
+.foto__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .mono {
-  font-family: var(--font-serif); font-style: italic; font-size: 8rem; line-height: 1;
+  font-family: var(--font-serif); font-style: italic; font-size: 9rem; line-height: 1;
   background: linear-gradient(135deg, var(--accent), var(--gold));
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.stempel { position: absolute; width: 7.5rem; height: 7.5rem; left: -2.75rem; bottom: -2.25rem; z-index: 2; }
+.karte__ort, .karte__name {
+  position: absolute; z-index: 2; color: var(--fg); border: 1px solid var(--line-strong);
+  background: rgba(18, 10, 17, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.karte__ort {
+  top: 1rem; left: 1rem; display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.3rem 0.75rem; border-radius: 999px; font-size: 0.8125rem; font-weight: 700;
+}
+.karte__ort svg { width: 0.95rem; height: 0.95rem; color: var(--accent); }
+.karte__name {
+  left: 1rem; right: 1rem; bottom: 1rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+  padding: 0.65rem 0.9rem; border-radius: 18px; font-weight: 800; font-size: 1rem; letter-spacing: -0.01em;
+}
+.karte__name span { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; font-weight: 700; color: var(--hertha-fg); }
+.karte__name span::before { content: ""; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: repeating-linear-gradient(90deg, #2F6BD8 0 2px, #FFFFFF 2px 4px); }
+.stempel { position: absolute; z-index: 4; width: 8rem; height: 8rem; left: -3.4rem; top: 54%; }
+.sticker {
+  position: absolute; z-index: 5; display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap;
+  padding: 0.55rem 0.95rem; border-radius: 18px 18px 18px 5px;
+  background: rgba(30, 17, 28, 0.86); border: 1px solid var(--line-strong);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.75);
+  font-size: 0.875rem; font-weight: 650; color: var(--fg); rotate: var(--r, 0deg);
+}
+.sticker::before { content: ""; width: 0.95rem; height: 0.95rem; border-radius: 50%; flex: none; background: linear-gradient(135deg, var(--accent), var(--gold)); }
+.sticker--1 { --r: -5deg; top: 16%; left: -30%; }
+.sticker--2 { --r: 4deg; top: 30%; right: -22%; }
+.sticker--3 { --r: -3deg; bottom: -8%; right: -10%; }
+.sticker--4 { --r: 3deg; top: -6%; right: 4%; }
+.scroll-hinweis {
+  position: absolute; left: 50%; bottom: 1.5rem; translate: -50% 0; z-index: 2;
+  display: grid; justify-items: center; gap: 0.35rem; color: var(--muted); text-decoration: none;
+  font-family: var(--font-label); font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase;
+}
+.scroll-hinweis svg { width: 1.2rem; height: 1.2rem; color: var(--accent); }
 
 /* Kurzprofil */
+.facts-wrap { position: relative; z-index: 2; }
 .facts {
-  margin: 0 0 0.5rem; padding: 1.15rem 1.35rem;
-  border: 1px solid var(--line); border-radius: 22px; background: var(--surface);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  display: grid; gap: 1rem 1.5rem; grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0; padding: 1.35rem 1.6rem; border-radius: 28px; border: 1px solid var(--line);
+  background: var(--surface); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 30px 70px -40px rgba(0, 0, 0, 0.9);
+  display: grid; gap: 1.1rem 1.75rem; grid-template-columns: 0.75fr 1.25fr 1.75fr 1.05fr 0.95fr;
 }
 .facts div { min-width: 0; }
-.facts dt { font-family: var(--font-label); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-.facts dd { margin: 0.3rem 0 0; overflow-wrap: break-word; font-weight: 600; }
-.themen { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.facts dt { font-family: var(--font-label); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
+.facts dd { margin: 0.35rem 0 0; font-weight: 700; overflow-wrap: break-word; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .thema {
   display: inline-flex; align-items: center; gap: 0.4rem;
-  padding: 0.12rem 0.6rem; border-radius: 999px; border: 1px solid; font-size: 0.875rem; font-weight: 650;
+  padding: 0.14rem 0.65rem; border-radius: 999px; border: 1px solid var(--ok-line);
+  background: var(--ok-bg); color: var(--ok-fg); font-size: 0.875rem; font-weight: 700;
 }
 .thema--hertha { background: var(--hertha-bg); color: var(--hertha-fg); border-color: var(--hertha-line); }
-.thema--hertha::before {
-  content: ""; width: 0.7rem; height: 0.7rem; border-radius: 50%;
-  background: repeating-linear-gradient(90deg, #2F6BD8 0 2px, #FFFFFF 2px 4px);
-}
-.thema--fit { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-line); }
-.zahl { display: block; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.thema--hertha::before { content: ""; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: repeating-linear-gradient(90deg, #2F6BD8 0 2px, #FFFFFF 2px 4px); }
+.thema--leer { background: transparent; border-style: dashed; border-color: var(--line-strong); color: var(--muted); font-weight: 600; }
+.zahl { display: block; font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .klein { display: block; font-size: 0.8125rem; color: var(--muted); font-weight: 400; line-height: 1.4; }
-@container col (max-width: 640px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* Laufband */
-.band {
-  position: relative; overflow: hidden; margin-top: 1.75rem; padding-block: 1rem;
-  border-block: 1px solid var(--line);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+/* Laufbänder */
+.baender { position: relative; z-index: 1; overflow: hidden; padding-block: clamp(3.5rem, 7vw, 5.5rem); }
+.band { position: relative; width: 120%; margin-left: -10%; padding-block: 0.9rem; }
+.band--hell {
+  z-index: 2; transform: rotate(-3deg); color: var(--dunkel-text);
+  background: linear-gradient(90deg, var(--accent-strong), var(--accent) 45%, var(--gold));
+  box-shadow: 0 24px 60px -24px rgba(var(--pink-rgb), 0.75);
 }
+.band--dunkel { transform: rotate(2.5deg); margin-top: -2.5rem; background: #1D101B; border-block: 1px solid var(--line-strong); }
 .band__spur { display: flex; width: max-content; }
 .band__teil { display: flex; align-items: center; flex: none; }
 .band__teil span {
-  padding-inline: 1.1rem; white-space: nowrap;
-  font-size: clamp(1.35rem, 3.4vw, 2.1rem); font-weight: 800; letter-spacing: -0.02em;
+  padding-inline: 1.3rem; white-space: nowrap; text-transform: uppercase;
+  font-size: clamp(1.4rem, 3.6vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2;
 }
-.band__teil span:nth-child(4n+3) { color: transparent; -webkit-text-stroke: 1.2px var(--accent); }
-.band__teil svg { width: 1.1rem; height: 1.1rem; flex: none; color: var(--gold); }
-.band + section { border-top: 0; }
+.band--dunkel .band__teil span { color: transparent; -webkit-text-stroke: 1.2px var(--accent); }
+.band--dunkel .band__teil span:nth-child(4n+1) { color: var(--fg); -webkit-text-stroke: 0; }
+.band__teil svg { width: 1.25rem; height: 1.25rem; flex: none; }
+.band--dunkel .band__teil svg { color: var(--gold); }
 
 /* ---------- Abschnitte ---------- */
 main { counter-reset: abschnitt; }
-section { counter-increment: abschnitt; padding-block: 3.25rem; border-top: 1px solid var(--line); scroll-margin-top: 1.5rem; }
-.sec-head { position: relative; display: grid; gap: 0.7rem; margin-bottom: 1.85rem; padding-right: 5.5rem; }
-.sec-head::after {
-  content: counter(abschnitt, decimal-leading-zero);
-  content: counter(abschnitt, decimal-leading-zero) / "";
-  position: absolute; right: 0; top: -0.6rem; pointer-events: none;
-  font-size: clamp(3.25rem, 8vw, 5.75rem); font-weight: 800; line-height: 1; letter-spacing: -0.05em;
-  color: transparent; -webkit-text-stroke: 1.2px rgba(var(--glanz-rgb), 0.32);
+.abschnitt { position: relative; overflow-x: clip; padding-block: clamp(4.5rem, 10vw, 8rem); counter-increment: abschnitt; }
+.abschnitt[data-wort]::before {
+  content: attr(data-wort) / "";
+  position: absolute; top: clamp(1rem, 3vw, 2.5rem); right: -1vw; z-index: 0; pointer-events: none;
+  white-space: nowrap; font-size: clamp(6rem, 19vw, 17rem); font-weight: 800; letter-spacing: -0.06em; line-height: 0.8;
+  color: transparent; -webkit-text-stroke: 1px rgba(var(--glanz-rgb), 0.11);
 }
-.sec-head h2 { font-size: clamp(1.85rem, 4.6vw, 2.75rem); font-weight: 750; letter-spacing: -0.035em; line-height: 1.08; }
-.sec-head h2 em { color: var(--accent); letter-spacing: -0.01em; }
-.sec-head p { color: var(--muted); max-width: 42rem; }
+.abschnitt > .wrap { position: relative; z-index: 1; }
+.sec-head { display: grid; gap: 0.9rem; margin-bottom: clamp(2rem, 4vw, 3rem); max-width: 50rem; }
+.sec-head h2 { font-size: clamp(2.4rem, 6.2vw, 4.75rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.98; }
+.sec-head h2 em { color: var(--accent); letter-spacing: -0.025em; }
+.sec-head p { color: var(--muted); font-size: 1.125rem; max-width: 40rem; }
 
-.text { display: grid; gap: 1rem; max-width: 44rem; }
-.text .lead { font-size: clamp(1.2rem, 2.4vw, 1.4rem); line-height: 1.45; color: var(--fg); }
-.text p { color: var(--muted); }
-.text .schluss { color: var(--fg); font-weight: 650; }
+/* Über mich */
+.ueber { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 2rem 5rem; align-items: start; }
+.ueber .sec-head { position: sticky; top: 7rem; margin-bottom: 0; }
+.ueber__text { display: grid; gap: 1.35rem; }
+.ueber__text .lead { font-size: clamp(1.45rem, 2.7vw, 2.15rem); line-height: 1.32; font-weight: 650; letter-spacing: -0.015em; color: var(--fg); }
+.ueber__text p { color: var(--muted); font-size: 1.125rem; }
+.ueber__text .schluss { color: var(--fg); font-weight: 750; font-size: 1.3rem; }
+.stats { list-style: none; margin: clamp(3rem, 6vw, 4.5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.stats li { display: grid; gap: 0.15rem; padding: 1.5rem 1.6rem 1.4rem; border-radius: 28px; border: 1px solid var(--line); background: var(--surface); }
+.stat__zahl {
+  font-size: clamp(3rem, 7vw, 5.75rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(120deg, var(--accent), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.stat__text { color: var(--muted); font-weight: 700; font-size: 1.05rem; }
 
 /* Zitat */
-.zitat { margin: 0; padding-block: 3.25rem; border-top: 1px solid var(--line); display: grid; gap: 1rem; }
+.zitat { position: relative; z-index: 1; overflow-x: clip; margin: 0; padding-block: clamp(3rem, 8vw, 6rem); text-align: center; }
+.zitat .wrap { display: grid; justify-items: center; gap: 1.25rem; }
 .zitat__zeichen {
-  font-family: var(--font-serif); font-size: 7.5rem; line-height: 0.7; height: 3.25rem; display: block;
-  background: linear-gradient(135deg, var(--accent), var(--gold));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  display: block; font-family: var(--font-serif); font-size: clamp(8rem, 20vw, 14rem); line-height: 0.62; height: 0.42em;
+  background: linear-gradient(135deg, var(--accent-strong), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.zitat blockquote {
-  margin: 0; font-family: var(--font-serif); font-style: italic;
-  font-size: clamp(2.1rem, 6vw, 3.75rem); line-height: 1.08; letter-spacing: -0.02em; max-width: 48rem;
-}
-.zitat blockquote strong { font-family: var(--font-body); font-style: normal; font-weight: 800; letter-spacing: -0.04em; }
-
-/* Steckbrief */
-.steckbrief { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr)); gap: 0.75rem; }
-.steckbrief div {
-  padding: 1rem 1.15rem; border: 1px solid var(--line); border-radius: 18px; background: var(--surface);
-  min-width: 0; transition: border-color 0.25s;
-}
-.steckbrief div:hover { border-color: var(--line-strong); }
-.steckbrief dt { font-family: var(--font-label); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-.steckbrief dd { margin: 0.3rem 0 0; font-weight: 650; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; }
-.vorlieben { display: grid; gap: 1.5rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); margin-top: 2rem; }
-.vorlieben h3 { margin-bottom: 0.75rem; }
-.tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.tags li {
-  padding: 0.35rem 0.95rem; border: 1px solid var(--ok-line); border-radius: 999px;
-  background: var(--ok-bg); color: var(--ok-fg); font-weight: 600; font-size: 0.95rem;
-}
-.tags--nein li {
-  background: transparent; color: var(--muted); border-color: var(--line-strong); border-style: dashed;
-  text-decoration: line-through; text-decoration-color: rgba(var(--glanz-rgb), 0.7); text-decoration-thickness: 2px;
-}
+.zitat blockquote { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: clamp(2.4rem, 7vw, 5.5rem); line-height: 1.02; letter-spacing: -0.03em; max-width: 62rem; }
+.zitat blockquote strong { display: block; font-family: var(--font-body); font-style: normal; font-weight: 800; letter-spacing: -0.055em; }
 
 /* Kacheln */
 .kacheln { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); }
-.kacheln > li { display: grid; min-width: 0; }
+.kacheln > li, .kanaele > li { display: grid; min-width: 0; }
 .kachel {
-  position: relative; overflow: hidden; display: grid; align-content: start; gap: 0.7rem;
-  padding: 1.4rem 1.4rem 1.5rem; border: 1px solid var(--line); border-radius: 22px;
+  position: relative; overflow: hidden; display: grid; align-content: start; gap: 0.75rem;
+  padding: 1.5rem 1.5rem 1.6rem; border: 1px solid var(--line); border-radius: 26px;
   background: var(--surface); color: var(--fg); text-decoration: none; min-width: 0;
   transition: border-color 0.25s, transform 0.25s;
 }
 .kachel::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  background: radial-gradient(17rem circle at var(--mx, 50%) var(--my, 0%), rgba(var(--glanz-rgb), 0.16), transparent 65%);
+  background: radial-gradient(18rem circle at var(--mx, 50%) var(--my, 0%), rgba(var(--glanz-rgb), 0.18), transparent 65%);
   opacity: 0; transition: opacity 0.3s;
 }
 .kachel > * { position: relative; }
-.kachel:hover { border-color: var(--line-strong); transform: translateY(-3px); }
+.kachel:hover { border-color: var(--line-strong); transform: translateY(-4px); }
 .kachel:hover::before { opacity: 1; }
-.kachel .meta { color: var(--muted); font-size: 0.95rem; }
+.kachel .meta { color: var(--muted); font-size: 1rem; }
 .ico {
-  width: 2.85rem; height: 2.85rem; border-radius: 15px; display: grid; place-items: center;
-  background: linear-gradient(135deg, rgba(var(--glanz-rgb), 0.22), rgba(var(--glanz3-rgb), 0.1));
+  width: 3rem; height: 3rem; border-radius: 16px; display: grid; place-items: center;
+  background: linear-gradient(135deg, rgba(var(--pink-rgb), 0.28), rgba(var(--glanz3-rgb), 0.12));
   border: 1px solid var(--line-strong); color: var(--accent);
 }
-.ico svg { width: 1.4rem; height: 1.4rem; }
-.ico--hertha { background: var(--hertha-bg); border-color: var(--hertha-line); color: var(--hertha-fg); }
+.ico svg { width: 1.45rem; height: 1.45rem; }
 
 /* Folge mir */
-.kanaele { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
-.kanaele > li { display: grid; min-width: 0; }
-.kanal { padding: 1.5rem; gap: 1.1rem; }
+.folge-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 3rem 4rem; align-items: center; }
+.kanaele { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.kanal {
+  padding: 1.6rem; gap: 1.15rem; border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--surface-solid), var(--surface-solid)) padding-box,
+    conic-gradient(from var(--winkel), rgba(var(--pink-rgb), 0.95), rgba(var(--glanz3-rgb), 0.7), rgba(var(--glanz2-rgb), 0.75), rgba(var(--pink-rgb), 0.95)) border-box;
+}
+.kanal:hover { border-color: transparent; }
 .kanal__kopf { display: flex; align-items: center; gap: 0.95rem; }
-.kanal__logo { width: 3.4rem; height: 3.4rem; border-radius: 18px; display: grid; place-items: center; flex: none; }
-.kanal__logo svg { width: 1.75rem; height: 1.75rem; }
+.kanal__logo { width: 3.5rem; height: 3.5rem; border-radius: 18px; display: grid; place-items: center; flex: none; }
+.kanal__logo svg { width: 1.8rem; height: 1.8rem; }
 .kanal__logo--tiktok { background: #0B0B0F; border: 1px solid rgba(255, 255, 255, 0.14); color: #FFFFFF; }
 .kanal__logo--wa { background: #0D2A1B; border: 1px solid #1F5C3D; color: #25D366; }
-.kanal__name { display: block; font-size: 1.3rem; font-weight: 750; letter-spacing: -0.02em; line-height: 1.2; }
+.kanal__name { display: block; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
 .kanal__handle { display: block; color: var(--muted); font-size: 0.9rem; }
 .kanal__pfeil {
-  margin-left: auto; width: 2.4rem; height: 2.4rem; border-radius: 50%; flex: none;
+  margin-left: auto; width: 2.5rem; height: 2.5rem; border-radius: 50%; flex: none;
   border: 1px solid var(--line-strong); display: grid; place-items: center; color: var(--accent);
   transition: transform 0.25s, background 0.25s;
 }
 .kanal__pfeil svg { width: 1.05rem; height: 1.05rem; }
 a.kanal:hover .kanal__pfeil { transform: rotate(45deg); background: var(--accent-soft); }
 .kanal__stat { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 0.6rem; }
-.kanal__stat .zahl { font-size: 2.25rem; }
-.kanal__fuss { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
-
+.kanal__stat .zahl { font-size: 2.4rem; }
 .chip {
   display: inline-flex; align-items: center; gap: 0.4rem; width: fit-content;
   font-family: var(--font-label); font-size: 0.6875rem; font-weight: 700;
@@ -415,129 +463,212 @@ a.kanal:hover .kanal__pfeil { transform: rotate(45deg); background: var(--accent
 .chip--offen { background: var(--open-bg); color: var(--open-fg); border-color: var(--open-line); }
 .chip--ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-line); }
 
+.handy-buehne { position: relative; display: grid; place-items: center; padding-block: 1.5rem; isolation: isolate; }
+.handy-buehne::before {
+  content: ""; position: absolute; width: 90%; aspect-ratio: 1; border-radius: 50%; z-index: -1;
+  background: radial-gradient(closest-side, rgba(var(--pink-rgb), 0.45), rgba(var(--glanz2-rgb), 0.15) 60%, transparent);
+  filter: blur(18px);
+}
+.handy {
+  position: relative; width: min(17.5rem, 78vw); aspect-ratio: 9 / 18.5; padding: 0.6rem; border-radius: 2.8rem;
+  background: linear-gradient(145deg, #2B1A28, #0C060B); border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 50px 100px -35px rgba(var(--pink-rgb), 0.6), inset 0 0 0 2px rgba(255, 255, 255, 0.04);
+  rotate: -5deg;
+}
+.handy__notch { position: absolute; z-index: 2; top: 1.05rem; left: 50%; translate: -50% 0; width: 5.5rem; height: 1.4rem; border-radius: 999px; background: #050305; }
+.handy__screen {
+  height: 100%; overflow: hidden; border-radius: 2.25rem; padding: 2.9rem 0.9rem 1rem;
+  background: radial-gradient(circle at 50% 0%, rgba(var(--glanz-rgb), 0.3), transparent 55%), #150B14;
+  display: grid; align-content: start; justify-items: center; gap: 0.45rem; text-align: center;
+}
+.profil__avatar {
+  width: 4.6rem; height: 4.6rem; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--font-serif); font-style: italic; font-size: 2rem; color: var(--dunkel-text);
+  background: linear-gradient(135deg, var(--accent), var(--gold));
+  box-shadow: 0 0 0 3px #150B14, 0 0 0 5px var(--accent-strong);
+}
+.profil__name { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; }
+.profil__handle { font-size: 0.75rem; color: var(--muted); margin-top: -0.35rem; }
+.profil__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.25rem; width: 100%; margin-top: 0.2rem; }
+.profil__stats strong { display: block; font-size: 0.9rem; font-weight: 800; }
+.profil__stats span { display: block; font-size: 0.625rem; color: var(--muted); }
+.profil__folgen { margin-top: 0.15rem; padding: 0.42rem 1.75rem; border-radius: 8px; background: var(--accent-strong); color: #FFFFFF; font-weight: 800; font-size: 0.8125rem; }
+.profil__bio { font-size: 0.72rem; line-height: 1.35; color: var(--fg); max-width: 13rem; }
+.profil__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; width: calc(100% + 1.8rem); margin: 0.35rem -0.9rem 0; }
+.profil__grid span { aspect-ratio: 3 / 4; display: grid; place-items: end start; padding: 0.3rem; color: rgba(255, 255, 255, 0.85); }
+.profil__grid span:nth-child(1) { background: linear-gradient(160deg, rgba(var(--pink-rgb), 0.7), rgba(var(--glanz2-rgb), 0.35)); }
+.profil__grid span:nth-child(2) { background: linear-gradient(160deg, #1E4FA8, #0E2147); }
+.profil__grid span:nth-child(3) { background: linear-gradient(160deg, rgba(var(--glanz3-rgb), 0.65), rgba(var(--pink-rgb), 0.35)); }
+.profil__grid span:nth-child(4) { background: linear-gradient(160deg, rgba(var(--glanz2-rgb), 0.6), #2A1427); }
+.profil__grid span:nth-child(5) { background: linear-gradient(160deg, rgba(var(--pink-rgb), 0.45), #3A1530); }
+.profil__grid span:nth-child(6) { background: linear-gradient(160deg, #2F6BD8, rgba(var(--glanz-rgb), 0.35)); }
+.profil__grid svg { width: 0.8rem; height: 0.8rem; }
+
+/* Kooperationen */
+.koop-cta { margin-top: 1.75rem; }
+
 /* Unterstützen */
 .spenden {
-  position: relative; overflow: hidden; display: grid; gap: 1.5rem; padding: 1.85rem;
-  border-radius: 28px; border: 1px solid var(--line-strong);
+  position: relative; overflow: hidden; display: grid; gap: 1.6rem; padding: clamp(1.25rem, 3vw, 2.25rem);
+  border-radius: 32px; border: 1.5px solid transparent;
   background:
-    radial-gradient(34rem 18rem at 0% 0%, rgba(var(--glanz-rgb), 0.2), transparent 70%),
-    radial-gradient(26rem 16rem at 100% 100%, rgba(var(--glanz3-rgb), 0.16), transparent 70%),
-    var(--surface-solid);
+    radial-gradient(36rem 18rem at 0% 0%, rgba(var(--pink-rgb), 0.2), transparent 70%) padding-box,
+    radial-gradient(28rem 16rem at 100% 100%, rgba(var(--glanz3-rgb), 0.16), transparent 70%) padding-box,
+    linear-gradient(var(--surface-solid), var(--surface-solid)) padding-box,
+    conic-gradient(from var(--winkel), rgba(var(--pink-rgb), 0.95), rgba(var(--glanz3-rgb), 0.7), rgba(var(--glanz2-rgb), 0.75), rgba(var(--pink-rgb), 0.95)) border-box;
 }
 .spenden > * { position: relative; }
-.spenden__stern { position: absolute; width: 11rem; height: 11rem; right: -2.5rem; top: -2.5rem; color: rgba(var(--glanz3-rgb), 0.1); pointer-events: none; }
-.betraege { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.65rem; }
+.spenden__stern { position: absolute; width: 12rem; height: 12rem; right: -3rem; top: -3rem; color: rgba(var(--glanz3-rgb), 0.1); pointer-events: none; }
+.betraege { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.7rem; }
 .betraege button {
-  font: inherit; cursor: pointer; display: grid; gap: 0.1rem; justify-items: center;
-  padding: 0.85rem 0.5rem; border-radius: 18px; border: 1.5px solid var(--line-strong);
-  background: rgba(0, 0, 0, 0.25); color: var(--fg); transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  font: inherit; cursor: pointer; display: grid; gap: 0.15rem; justify-items: center;
+  padding: 1rem 0.5rem; border-radius: 20px; border: 1.5px solid var(--line-strong);
+  background: rgba(0, 0, 0, 0.28); color: var(--fg); transition: border-color 0.2s, background 0.2s, transform 0.2s;
 }
-.betraege button:hover { transform: translateY(-2px); border-color: var(--accent); }
-.betraege strong { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
+.betraege button:hover { transform: translateY(-3px); border-color: var(--accent); }
+.betraege strong { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.03em; }
 .betraege span { font-size: 0.8125rem; color: var(--muted); }
-.betraege button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 4px rgba(var(--glanz-rgb), 0.14); }
+.betraege button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 4px rgba(var(--glanz-rgb), 0.16); }
 .betraege button[aria-pressed="true"] strong { color: var(--accent); }
-.spenden__wege { display: flex; flex-wrap: wrap; gap: 0.65rem; }
-@container col (max-width: 540px) { .betraege { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@container col (max-width: 560px) {
-  .steckbrief { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .steckbrief div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.spenden__wege { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.funke-teil {
+  position: fixed; left: 0; top: 0; z-index: 60; width: 0.5rem; height: 0.5rem; margin: -0.25rem 0 0 -0.25rem;
+  border-radius: 50%; pointer-events: none; background: var(--c, var(--accent));
+  animation: funkenflug 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
 
 /* Kontakt */
-.kontakt dl { margin: 0; display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.75rem 1.5rem; max-width: 40rem; }
-.kontakt dt { font-family: var(--font-label); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding-top: 0.2rem; }
-.kontakt dd { margin: 0; overflow-wrap: anywhere; font-weight: 600; }
+.kontakt-gross { display: grid; gap: 2rem; }
+.mail { font-size: clamp(1.6rem, 4.6vw, 3.25rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; overflow-wrap: anywhere; }
+.kontakt-fakten { margin: 0; display: flex; flex-wrap: wrap; gap: 1rem 3.5rem; }
+.kontakt-fakten dt { font-family: var(--font-label); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
+.kontakt-fakten dd { margin: 0.25rem 0 0; font-weight: 700; font-size: 1.125rem; }
+.riesig h2 { font-size: clamp(2.8rem, 9vw, 7.25rem); }
 
-footer { border-top: 1px solid var(--line); padding-top: 1.75rem; display: grid; gap: 1.25rem; color: var(--muted); font-size: 0.9rem; }
+footer { padding-block: 2.5rem 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+footer .wrap { display: grid; gap: 1.5rem; }
 footer h2 { font-size: 1rem; color: var(--fg); }
 footer .recht { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-width: 0; }
 .fuss { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
 
 /* ---------- Bewegung (nur wenn erwünscht) ---------- */
+@keyframes fuellen { to { transform: scaleX(1); } }
+@keyframes treiben { 0% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(9vmax, 6vmax, 0) scale(1.12); } 100% { transform: translate3d(-6vmax, 12vmax, 0) scale(0.92); } }
 @keyframes schimmer { to { background-position: 200% center; } }
-@keyframes funkeln { 0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.75; } 50% { transform: scale(1.12) rotate(45deg); opacity: 1; } }
-@keyframes markieren { from { background-size: 0% 42%; } to { background-size: 100% 42%; } }
+@keyframes aufziehen { from { clip-path: inset(100% -10% -25% -10%); transform: translateY(35%); } to { clip-path: inset(-25% -10% -25% -10%); transform: none; } }
+@keyframes hoch { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes reinzoomen { from { opacity: 0; scale: 0.88; } to { opacity: 1; scale: 1; } }
+@keyframes pop { from { opacity: 0; scale: 0.5; } to { opacity: 1; scale: 1; } }
+@keyframes schweben { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+@keyframes pulsieren { 0%, 100% { scale: 1; opacity: 0.85; } 50% { scale: 1.12; opacity: 1; } }
 @keyframes drehen { to { --winkel: 360deg; } }
 @keyframes kreisen { to { transform: rotate(360deg); } }
 @keyframes laufen { to { transform: translateX(-50%); } }
-@keyframes hoch { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
-@keyframes auftauchen { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+@keyframes weg { to { opacity: 0; visibility: hidden; } }
+@keyframes hupf { 0%, 100% { translate: 0 0; opacity: 0.5; } 50% { translate: 0 -4px; opacity: 1; } }
+@keyframes da { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes markieren { from { background-size: 0% 42%; } to { background-size: 100% 42%; } }
+@keyframes herzpop { 0% { scale: 0; } 60% { scale: 1.35; } 100% { scale: 1; } }
+@keyframes runter { 0%, 100% { translate: 0 0; } 50% { translate: 0 6px; } }
+@keyframes auftauchen { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: none; } }
+@keyframes wort-an { from { opacity: 0.16; } to { opacity: 1; } }
+@keyframes funkenflug {
+  from { transform: translate(var(--x0), var(--y0)) scale(1); opacity: 1; }
+  to { transform: translate(calc(var(--x0) + var(--dx)), calc(var(--y0) + var(--dy))) scale(0.2); opacity: 0; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
-  .verlauf-text { animation: schimmer 9s linear infinite; }
-  .funke { animation: funkeln 3.2s ease-in-out infinite; }
-  .spruch mark { animation: markieren 1.1s 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .rahmen { animation: drehen 12s linear infinite; }
+  .aurora span:nth-child(1) { animation: treiben 30s ease-in-out infinite alternate; }
+  .aurora span:nth-child(2) { animation: treiben 36s -12s ease-in-out infinite alternate; }
+  .aurora span:nth-child(3) { animation: treiben 42s -20s ease-in-out infinite alternate; }
+  .verlauf-text { animation: schimmer 8s linear infinite; }
+  .hero__kicker, .kommi, .kurz, .folge, .facts { animation: hoch 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .kommi { animation-delay: 0.35s; }
+  .kurz { animation-delay: 0.5s; }
+  .folge { animation-delay: 0.62s; }
+  .facts { animation-delay: 0.8s; }
+  .name__vor { animation: aufziehen 1.1s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both, schimmer 8s 1.2s linear infinite; }
+  .name__nach { animation: aufziehen 1.1s 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .hero__bild { animation: reinzoomen 1.2s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .orb { animation: pulsieren 7s ease-in-out infinite; }
+  .rahmen, .kanal, .spenden { animation: drehen 8s linear infinite; }
   .stempel { animation: kreisen 24s linear infinite; }
   .spenden__stern { animation: kreisen 40s linear infinite; }
-  .band__spur { animation: laufen 40s linear infinite; }
-  .band:hover .band__spur { animation-play-state: paused; }
-  .hero__text > *, .foto, .facts, .band { animation: hoch 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .hero__text > :nth-child(2) { animation-delay: 0.08s; }
-  .hero__text > :nth-child(3) { animation-delay: 0.16s; }
-  .hero__text > :nth-child(4) { animation-delay: 0.24s; }
-  .foto { animation-delay: 0.12s; }
-  .facts { animation-delay: 0.32s; }
-  .band { animation-delay: 0.4s; }
-  /* Beim Scrollen sanft einblenden (nur wo der Browser das kann; sonst sofort sichtbar) */
+  .sticker { animation: pop 0.6s var(--d, 1s) cubic-bezier(0.3, 1.4, 0.5, 1) both, schweben 6s var(--d, 1s) ease-in-out infinite; }
+  .sticker--1 { --d: 1.2s; }
+  .sticker--2 { --d: 1.5s; }
+  .sticker--3 { --d: 1.8s; }
+  .sticker--4 { --d: 2.1s; }
+  .kommi__tippen { display: flex; animation: weg 0.3s 1.5s forwards; }
+  .kommi__tippen i { animation: hupf 1s ease-in-out infinite; }
+  .kommi__tippen i:nth-child(2) { animation-delay: 0.15s; }
+  .kommi__tippen i:nth-child(3) { animation-delay: 0.3s; }
+  .kommi__text { animation: da 0.5s 1.6s both; }
+  .kommi__text mark { animation: markieren 1s 2.1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .kommi__herz svg { animation: herzpop 0.7s 2.4s both; }
+  .scroll-hinweis svg { animation: runter 1.6s ease-in-out infinite; }
+  .band--hell .band__spur { animation: laufen 34s linear infinite; }
+  .band--dunkel .band__spur { animation: laufen 40s linear infinite reverse; }
+  .baender:hover .band__spur { animation-play-state: paused; }
+  .handy { animation: schweben 7s ease-in-out infinite; }
   @supports (animation-timeline: view()) {
-    main section > :not(.kacheln):not(.kanaele):not(.steckbrief),
-    .zitat > *, .kacheln > li, .kanaele > li, .steckbrief > div {
+    .abschnitt .sec-head, .ueber__text > *, .stats > li, .kanaele > li, .kacheln > li,
+    .handy-buehne, .koop-cta, .kontakt-gross > *, .zitat blockquote, .zitat figcaption, .betraege, .spenden__wege {
       animation: auftauchen linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
     }
+    .woerter .wort { animation: wort-an linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .aurora span { animation: none; }
 }
 
 /* ---------- Tablet und Handy ---------- */
-@media (max-width: 1099px) { section { scroll-margin-top: 4.5rem; } }
-@media (max-width: 720px) {
-  .hero {
-    grid-template-columns: 7.25rem minmax(0, 1fr);
-    grid-template-areas: "foto name" "spruch spruch" "kurz kurz" "folge folge";
-    gap: 1.1rem 1.25rem; padding-block: 1.25rem 1.75rem;
-  }
-  .hero__text { display: contents; }
-  .name { grid-area: name; align-self: center; font-size: clamp(3.5rem, 18vw, 5.25rem); }
-  .spruch { grid-area: spruch; font-size: clamp(1.45rem, 6.6vw, 1.75rem); margin-top: 0.4rem; }
-  .kurz { grid-area: kurz; }
-  .folge { grid-area: folge; }
-  .foto { grid-area: foto; }
-  .foto::before { inset: -8px; filter: blur(16px); }
-  .rahmen { padding: 3px; border-radius: 22px; }
-  .foto__bild { border-radius: 19px; padding: 0.4rem; font-size: 0.625rem; }
-  .mono { font-size: 3.5rem; }
-  .stempel { width: 3.75rem; height: 3.75rem; left: auto; right: -1.1rem; bottom: -1rem; }
-  .sec-head { padding-right: 3.75rem; }
+@media (max-width: 1100px) {
+  .sticker--3, .sticker--4 { display: none; }
+  .sticker--1 { left: -18%; }
+  .sticker--2 { right: -14%; }
+}
+@media (max-width: 980px) {
+  .nav__links { display: none; }
+  .menu { display: block; }
+  .nav__apps { margin-left: auto; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts .facts__hobbys { grid-column: 1 / -1; }
+  .folge-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .ueber { grid-template-columns: minmax(0, 1fr); }
+  .ueber .sec-head { position: static; }
+}
+@media (max-width: 820px) {
+  .hero { padding-block: 6rem 5rem; }
+  .hero__in { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
+  .name { font-size: clamp(4.25rem, 22vw, 7.5rem); }
+  .name__nach { -webkit-text-stroke-width: 3px; }
+  .hero__bild { width: min(78%, 19rem); }
+  .stempel { width: 6rem; height: 6rem; left: -2.25rem; }
+  .sticker { font-size: 0.78rem; padding: 0.45rem 0.75rem; }
+  .sticker--1 { top: -7%; left: -8%; }
+  .sticker--2 { top: auto; bottom: -7%; right: -10%; }
+  .band--dunkel { margin-top: -1rem; }
+  .scroll-hinweis { display: none; }
+  .stats { grid-template-columns: minmax(0, 1fr); }
+  .stats li { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.25rem; padding: 1.1rem 1.4rem; }
 }
 @media (max-width: 560px) {
-  .kontakt dl { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
-  .kontakt dd { margin-bottom: 0.8rem; }
-  section, .zitat { padding-block: 2.5rem; }
-  .spenden { padding: 1.25rem; border-radius: 22px; }
-  .draft { font-size: 0.75rem; padding: 0.45rem 0.7rem; }
-}
-@media (max-width: 480px) {
-  .folge .actions .btn { flex: 1 1 calc(50% - 0.65rem); }
+  .betraege { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .spenden__wege .btn { flex: 1 1 100%; }
+  .folge .actions .btn { flex: 1 1 calc(50% - 0.7rem); }
+  .nav__in { padding-left: 0.95rem; gap: 0.5rem; }
+  .kommi { padding: 0.85rem 1rem 0.85rem 0.85rem; }
+  .kommi__avatar { width: 2.35rem; height: 2.35rem; font-size: 1.2rem; }
 }
-@media (min-width: 1100px) {
-  .top { display: none; }
-  .layout { max-width: 81rem; display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 0 4rem; }
-  .side {
-    display: flex; flex-direction: column; gap: 2rem;
-    position: sticky; top: 1rem; align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto;
-    padding: 1.5rem 1.5rem 1.5rem 0; border-right: 1px solid var(--line);
-  }
+@media (max-width: 420px) {
+  .nav__nach { display: none; }
 }
 @media print {
-  #glanz, .aurora, .korn, .band, .top { display: none; }
+  #glanz, .aurora, .korn, .baender, .nav, .cursor, .fortschritt, .sticker, .scroll-hinweis { display: none; }
   * { animation: none !important; }
 }
 </style>
@@ -556,16 +687,16 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
 
   2) PLATZHALTER stehen in eckigen Klammern und sind mit class="ph" gestrichelt markiert.
 
-  3) FOTO: foto.jpg (Hochformat 4:5) in denselben Ordner legen und im Einstieg den Inhalt von
-     <div class="foto__bild"> ersetzen durch:
-       <img src="foto.jpg" width="560" height="700" alt="Porträtfoto von Lani">
+  3) FOTO: foto.jpg (Hochformat 4:5) in denselben Ordner legen und im Einstieg im Block
+     <div class="foto__bild"> das <span class="mono"> und das [Foto folgt] ersetzen durch:
+       <img src="foto.jpg" width="560" height="700" alt="Porträtfoto von Lani Stoll">
 
-  4) HINTERGRUND: Farbwolken (CSS), feines Korn und aufsteigende Lichtpunkte (Canvas), die um den
-     Mauszeiger heller werden. Reine Dekoration ohne externe Bibliothek; die Mausposition wird
-     nicht gespeichert oder gesendet. Bei "Bewegung reduzieren" steht alles still.
+  4) BEWEGUNG: Farbwolken, Lichtpunkte, Laufbänder, schwebende Sprechblasen, Mauszeiger-Ring,
+     Kippeffekt der Fotokarte und Einblenden beim Scrollen. Alles reine Dekoration ohne externe
+     Bibliothek. Bei "Bewegung reduzieren" steht alles still.
 
   5) DATENSCHUTZ: Alles hier ist öffentlich. Private Adresse oder private Nummer gehören nur ins
-     Impressum (soweit Pflicht) und nicht in den Steckbrief.
+     Impressum (soweit Pflicht).
 -->
 
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -575,21 +706,34 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
   <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></symbol>
   <symbol id="i-stern" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C12.9 7.2 16.8 11.1 24 12C16.8 12.9 12.9 16.8 12 24C11.1 16.8 7.2 12.9 0 12C7.2 11.1 11.1 7.2 12 0Z"/></symbol>
   <symbol id="i-pfeil" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M8 7h9v9"/></symbol>
-  <symbol id="i-kommi" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
-  <symbol id="i-herz" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+  <symbol id="i-runter" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v15M5 12l7 7 7-7"/></symbol>
+  <symbol id="i-herz-voll" viewBox="0 0 24 24"><path fill="currentColor" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></symbol>
   <symbol id="i-hantel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></symbol>
   <symbol id="i-video" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></g></symbol>
-  <symbol id="i-ort" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+  <symbol id="i-ort" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></g></symbol>
 </svg>
 
+<div class="fortschritt" aria-hidden="true"></div>
 <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
 <div class="korn" aria-hidden="true"></div>
 <canvas id="glanz" aria-hidden="true"></canvas>
+<div class="cursor" aria-hidden="true"></div>
 
-<header class="top">
-  <div class="top__in wrap">
-    <a class="brand verlauf-text" href="#inhalt">Lani</a>
-    <div class="top__apps">
+<header class="nav">
+  <div class="nav__in">
+    <a class="nav__brand" href="#inhalt"><span class="verlauf-text">Lani</span><span class="nav__nach"> Stoll</span></a>
+    <span class="nav__entwurf" title="Inhalte in eckigen Klammern sind Platzhalter">Entwurf</span>
+    <nav class="nav__links" aria-label="Hauptnavigation">
+      <ul class="snav">
+        <li><a href="#ueber-mich">Über mich</a></li>
+        <li><a href="#folge-mir">Folge mir</a></li>
+        <li><a href="#kooperationen">Kooperationen</a></li>
+        <li><a href="#unterstuetzen">Unterstützen</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+    <div class="nav__apps">
       <a class="app-rund" data-kanal="tiktok" href="#folge-mir" aria-label="Lani auf TikTok"><svg class="ico-tiktok" aria-hidden="true"><use href="#i-tiktok"/></svg></a>
       <a class="app-rund" data-kanal="whatsapp" href="#folge-mir" aria-label="Lani auf WhatsApp"><svg class="ico-wa" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
     </div>
@@ -598,8 +742,6 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
       <nav aria-label="Menü">
         <ul>
           <li><a href="#ueber-mich">Über mich</a></li>
-          <li><a href="#steckbrief">Steckbrief</a></li>
-          <li><a href="#erwartung">Was dich erwartet</a></li>
           <li><a href="#folge-mir">Folge mir</a></li>
           <li><a href="#kooperationen">Kooperationen</a></li>
           <li><a href="#unterstuetzen">Unterstützen</a></li>
@@ -610,38 +752,24 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
   </div>
 </header>
 
-<div class="layout">
-  <aside class="side">
-    <div>
-      <p class="side__name verlauf-text">Lani</p>
-      <p class="side__rolle">Berlin · Herthaseele · Fitness</p>
-    </div>
-    <nav aria-label="Hauptnavigation">
-      <ul class="snav">
-        <li><a href="#ueber-mich">Über mich</a></li>
-        <li><a href="#steckbrief">Steckbrief</a></li>
-        <li><a href="#erwartung">Was dich erwartet</a></li>
-        <li><a href="#folge-mir">Folge mir</a></li>
-        <li><a href="#kooperationen">Kooperationen</a></li>
-        <li><a href="#unterstuetzen">Unterstützen</a></li>
-        <li><a href="#kontakt">Kontakt</a></li>
-      </ul>
-    </nav>
-    <div class="side__apps">
-      <a class="app-rund" data-kanal="tiktok" href="#folge-mir" aria-label="Lani auf TikTok"><svg class="ico-tiktok" aria-hidden="true"><use href="#i-tiktok"/></svg></a>
-      <a class="app-rund" data-kanal="whatsapp" href="#folge-mir" aria-label="Lani auf WhatsApp"><svg class="ico-wa" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
-    </div>
-    <a class="btn btn--primary" href="#unterstuetzen">Gib einen aus</a>
-  </aside>
+<main id="inhalt">
 
-  <div class="col">
-  <p class="draft"><strong>Entwurf</strong> <span>Inhalte in eckigen Klammern sind Platzhalter und werden nach und nach ersetzt.</span></p>
-  <main id="inhalt">
-
-    <div class="hero">
+  <div class="hero">
+    <div class="hero__in wrap">
       <div class="hero__text">
-        <h1 class="name"><span class="verlauf-text">Lani</span><svg class="funke" aria-hidden="true"><use href="#i-stern"/></svg></h1>
-        <p class="spruch">Du bist nur hier, weil mein <mark>Kommi</mark> dir nicht passt.</p>
+        <p class="hero__kicker label">Berlin · Herthaseele · Fitness</p>
+        <h1 class="name"><span class="name__vor verlauf-text">Lani</span> <span class="name__nach">Stoll</span></h1>
+        <figure class="kommi">
+          <span class="kommi__avatar" aria-hidden="true">L</span>
+          <div class="kommi__body">
+            <p class="kommi__kopf"><strong>Lani Stoll</strong><span>gerade eben</span></p>
+            <div class="kommi__inhalt">
+              <span class="kommi__tippen" aria-hidden="true"><i></i><i></i><i></i></span>
+              <p class="kommi__text">Du bist nur hier, weil mein <mark>Kommi</mark> dir nicht passt.</p>
+            </div>
+            <p class="kommi__fuss" aria-hidden="true"><span>Antworten</span><span class="kommi__herz"><svg><use href="#i-herz-voll"/></svg>Gefällt dir. Gib’s zu.</span></p>
+          </div>
+        </figure>
         <p class="kurz">Keine Sorge, ich beiße nicht. Ich kommentiere nur. Und wenn du schon mal da bist: Hier gibt’s Berlin, ganz viel Hertha und Fitness ohne Ausreden. Vielleicht änderst du deine Meinung über mich. Vielleicht auch nicht. Folgen darfst du trotzdem.</p>
         <div class="folge">
           <p class="label">Folge mir auf</p>
@@ -652,149 +780,148 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
           <p class="nebenlink">Oder du <a href="#unterstuetzen">gibst einen aus</a>. Ich nehm’s dir nicht übel.</p>
         </div>
       </div>
-      <figure class="foto">
-        <div class="rahmen">
-          <div class="foto__bild"><span class="mono" aria-hidden="true">L</span><span>[Foto folgt]</span></div>
-        </div>
-        <svg class="stempel" viewBox="0 0 120 120" aria-hidden="true">
-          <circle cx="60" cy="60" r="58" fill="#1C111A" stroke="rgba(244,169,198,0.45)" stroke-width="1"/>
-          <path id="stempel-kreis" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" fill="none"/>
-          <text font-size="10.5" font-weight="700" fill="#F4A9C6" font-family="ui-monospace, Menlo, Consolas, monospace"><textPath href="#stempel-kreis" textLength="274" lengthAdjust="spacing">BERLIN • HERTHASEELE • FITNESS • </textPath></text>
-          <use href="#i-stern" x="48" y="48" width="24" height="24" style="color:#EBCB9F"/>
-        </svg>
-      </figure>
-    </div>
 
+      <div class="hero__bild">
+        <div class="orb" aria-hidden="true"></div>
+        <figure class="karte" id="karte">
+          <div class="rahmen">
+            <div class="foto__bild">
+              <span class="karte__ort"><svg aria-hidden="true"><use href="#i-ort"/></svg>Berlin</span>
+              <span class="mono" aria-hidden="true">L</span>
+              <span>[Foto folgt]</span>
+              <span class="karte__name">Lani Stoll<span>Herthaseele</span></span>
+            </div>
+          </div>
+        </figure>
+        <svg class="stempel" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="58" fill="#1A0F18" stroke="rgba(255,156,198,0.5)" stroke-width="1"/>
+          <path id="stempel-kreis" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" fill="none"/>
+          <text font-size="10" font-weight="700" fill="#FF9CC6" font-family="ui-monospace, Menlo, Consolas, monospace"><textPath href="#stempel-kreis" textLength="274" lengthAdjust="spacing">LANI STOLL • BERLIN • HERTHASEELE • </textPath></text>
+          <use href="#i-stern" x="48" y="48" width="24" height="24" style="color:#F2C98F"/>
+        </svg>
+        <span class="sticker sticker--1" aria-hidden="true">Erst lesen, dann aufregen.</span>
+        <span class="sticker sticker--2" aria-hidden="true">Blau-weiß bis ins Grab.</span>
+        <span class="sticker sticker--3" aria-hidden="true">Ausreden zählen nicht als Satz.</span>
+        <span class="sticker sticker--4" aria-hidden="true">Kannst du anders sehen. Ist dann halt falsch.</span>
+      </div>
+    </div>
+    <a class="scroll-hinweis" href="#ueber-mich"><span>Scroll</span><svg aria-hidden="true"><use href="#i-runter"/></svg></a>
+  </div>
+
+  <div class="facts-wrap wrap">
     <dl class="facts">
       <div><dt>Ort</dt><dd>Berlin</dd></div>
-      <div><dt>Themen</dt><dd class="themen"><span class="thema thema--hertha">Herthaseele</span><span class="thema thema--fit">Fitness</span></dd></div>
+      <div><dt>Themen</dt><dd class="chips"><span class="thema thema--hertha">Herthaseele</span><span class="thema">Fitness</span></dd></div>
+      <div class="facts__hobbys"><dt>Hobbys</dt><dd class="chips"><span class="thema">Training</span><span class="thema">Stadion</span><span class="thema thema--leer">[Hobby]</span><span class="thema thema--leer">[Hobby]</span></dd></div>
       <div><dt>TikTok-Community</dt><dd><span class="zahl" data-follower>–</span><span class="klein" data-follower-hinweis>Live-Zahl kommt, sobald TikTok verknüpft ist</span></dd></div>
       <div><dt>Meinung</dt><dd>Habe ich. Immer.</dd></div>
     </dl>
+  </div>
 
-    <div class="band" aria-hidden="true">
+  <div class="baender" aria-hidden="true">
+    <div class="band band--hell">
       <div class="band__spur">
-        <div class="band__teil"><span>Berlin</span><svg><use href="#i-stern"/></svg><span>Herthaseele</span><svg><use href="#i-stern"/></svg><span>Fitness</span><svg><use href="#i-stern"/></svg><span>Kommis mit Meinung</span><svg><use href="#i-stern"/></svg></div>
-        <div class="band__teil"><span>Berlin</span><svg><use href="#i-stern"/></svg><span>Herthaseele</span><svg><use href="#i-stern"/></svg><span>Fitness</span><svg><use href="#i-stern"/></svg><span>Kommis mit Meinung</span><svg><use href="#i-stern"/></svg></div>
+        <div class="band__teil"><span>Lani Stoll</span><svg><use href="#i-stern"/></svg><span>Berlin</span><svg><use href="#i-stern"/></svg><span>Herthaseele</span><svg><use href="#i-stern"/></svg><span>Fitness</span><svg><use href="#i-stern"/></svg></div>
+        <div class="band__teil"><span>Lani Stoll</span><svg><use href="#i-stern"/></svg><span>Berlin</span><svg><use href="#i-stern"/></svg><span>Herthaseele</span><svg><use href="#i-stern"/></svg><span>Fitness</span><svg><use href="#i-stern"/></svg></div>
       </div>
     </div>
+    <div class="band band--dunkel">
+      <div class="band__spur">
+        <div class="band__teil"><span>Kommis mit Meinung</span><svg><use href="#i-stern"/></svg><span>Lieber ehrlich als beliebt</span><svg><use href="#i-stern"/></svg><span>Folg mir</span><svg><use href="#i-stern"/></svg><span>Keine Ausreden</span><svg><use href="#i-stern"/></svg></div>
+        <div class="band__teil"><span>Kommis mit Meinung</span><svg><use href="#i-stern"/></svg><span>Lieber ehrlich als beliebt</span><svg><use href="#i-stern"/></svg><span>Folg mir</span><svg><use href="#i-stern"/></svg><span>Keine Ausreden</span><svg><use href="#i-stern"/></svg></div>
+      </div>
+    </div>
+  </div>
 
-    <section id="ueber-mich" aria-labelledby="h-ueber">
+  <section class="abschnitt" id="ueber-mich" data-wort="LANI" aria-labelledby="h-ueber">
+    <div class="wrap ueber">
       <div class="sec-head">
-        <p class="label">Über mich</p>
+        <p class="label"><span class="nr" aria-hidden="true"></span>Über mich</p>
         <h2 id="h-ueber">Kurz zu mir, <em>bevor</em> du antwortest.</h2>
       </div>
-      <div class="text">
-        <p class="lead">Ich bin Lani. Berlinerin, große Klappe, noch größeres Herz. Wenn ich was denke, sag ich’s. Meistens in den Kommentaren, manchmal laut im Stadion, immer mit einem Grinsen.</p>
+      <div class="ueber__text">
+        <p class="lead" data-woerter>Ich bin Lani. Berlinerin, große Klappe, noch größeres Herz. Wenn ich was denke, sag ich’s. Meistens in den Kommentaren, manchmal laut im Stadion, immer mit einem Grinsen.</p>
         <p>Mein Herz schlägt blau-weiß. Hertha ist für mich kein Verein, sondern ein Lebensgefühl. Auch in den Jahren, in denen es wehtut. Gerade dann.</p>
         <p>Wenn ich nicht gerade diskutiere, trainiere ich. Fitness ist mein Ausgleich und der Grund, warum mir beim Diskutieren nie die Puste ausgeht.</p>
         <p class="schluss">Du musst mich nicht mögen. Aber du kommst wieder. Wetten?</p>
       </div>
-    </section>
+    </div>
+    <div class="wrap">
+      <ul class="stats">
+        <li><span class="stat__zahl"><span data-zaehlen="100">100</span>&nbsp;%</span><span class="stat__text">Herthaseele</span></li>
+        <li><span class="stat__zahl">0</span><span class="stat__text">Ausreden beim Training</span></li>
+        <li><span class="stat__zahl">24/7</span><span class="stat__text">Meinung, gratis dazu</span></li>
+      </ul>
+    </div>
+  </section>
 
-    <figure class="zitat">
+  <figure class="zitat">
+    <div class="wrap">
       <span class="zitat__zeichen" aria-hidden="true">“</span>
       <blockquote><p>Lieber ehrlich als beliebt. <strong class="verlauf-text">Am liebsten beides.</strong></p></blockquote>
       <figcaption class="label">Lanis Motto</figcaption>
-    </figure>
+    </div>
+  </figure>
 
-    <section id="steckbrief" aria-labelledby="h-steckbrief">
-      <div class="sec-head">
-        <p class="label">Steckbrief</p>
-        <h2 id="h-steckbrief">Die Fakten. <em>Ohne Filter.</em></h2>
-        <p>Alles, was du wissen willst. Und ein bisschen mehr.</p>
-      </div>
-      <dl class="steckbrief">
-        <div><dt>Name</dt><dd>Lani</dd></div>
-        <div><dt>Zuhause</dt><dd>Berlin</dd></div>
-        <div><dt>Herz</dt><dd>Blau-weiß, Hertha BSC</dd></div>
-        <div><dt>Sport</dt><dd>Fitness. Ausreden gibt’s woanders.</dd></div>
-        <div><dt>Lieblingsplatz</dt><dd>Stadion oder Kommentarspalte</dd></div>
-        <div><dt>Superkraft</dt><dd>Das letzte Wort haben</dd></div>
-        <div><dt>Schwäche</dt><dd>Bei Hertha nicht objektiv</dd></div>
-        <div><dt>Alter</dt><dd><span class="ph">[Alter]</span></dd></div>
-        <div><dt>Sternzeichen</dt><dd><span class="ph">[Sternzeichen]</span></dd></div>
-      </dl>
-      <div class="vorlieben">
-        <div>
-          <h3>Mag ich</h3>
-          <ul class="tags">
-            <li>Hertha BSC</li>
-            <li>Training</li>
-            <li>Berlin</li>
-            <li>Ehrliche Meinungen</li>
-            <li>Leute, die zurückschreiben</li>
-          </ul>
+  <section class="abschnitt" id="folge-mir" data-wort="FOLG MIR" aria-labelledby="h-folge">
+    <div class="wrap folge-grid">
+      <div>
+        <div class="sec-head">
+          <p class="label"><span class="nr" aria-hidden="true"></span>Folge mir</p>
+          <h2 id="h-folge">Hier wird’s <em>laut.</em></h2>
+          <p>Kommis, Clips und Meinung gibt’s auf TikTok. Alles, was zu schnell für TikTok ist, kommt per WhatsApp.</p>
         </div>
-        <div>
-          <h3>Nervt mich</h3>
-          <ul class="tags tags--nein">
-            <li>Ausreden</li>
-            <li>Fake-Freundlichkeit</li>
-            <li>Kommis ohne Argument</li>
-            <li>Montage</li>
-          </ul>
+        <ul class="kanaele">
+          <li><a class="kachel kanal" data-kanal="tiktok" href="#folge-mir">
+            <div class="kanal__kopf">
+              <span class="kanal__logo kanal__logo--tiktok"><svg class="ico-tiktok" aria-hidden="true"><use href="#i-tiktok"/></svg></span>
+              <div><strong class="kanal__name">TikTok</strong><span class="kanal__handle" data-handle="tiktok"><span class="ph">[@benutzername]</span></span></div>
+              <span class="kanal__pfeil" aria-hidden="true"><svg><use href="#i-pfeil"/></svg></span>
+            </div>
+            <div class="kanal__stat"><span class="zahl" data-follower>–</span><span class="klein">Follower, live von TikTok</span></div>
+            <p class="meta">Hier passiert’s. Schau rein und beschwer dich in den Kommis.</p>
+            <span class="chip chip--offen" data-status="tiktok">Link folgt</span>
+          </a></li>
+          <li><a class="kachel kanal" data-kanal="whatsapp" href="#folge-mir">
+            <div class="kanal__kopf">
+              <span class="kanal__logo kanal__logo--wa"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
+              <div><strong class="kanal__name">WhatsApp</strong><span class="kanal__handle">Direkt aufs Handy</span></div>
+              <span class="kanal__pfeil" aria-hidden="true"><svg><use href="#i-pfeil"/></svg></span>
+            </div>
+            <div class="kanal__stat"><span class="zahl">1:1</span><span class="klein">näher geht’s nicht</span></div>
+            <p class="meta">Neues von mir, bevor es auf TikTok landet. Direkter geht’s nicht.</p>
+            <span class="chip chip--offen" data-status="whatsapp">Link folgt</span>
+          </a></li>
+        </ul>
+      </div>
+      <div class="handy-buehne" aria-hidden="true">
+        <div class="handy">
+          <span class="handy__notch"></span>
+          <div class="handy__screen">
+            <span class="profil__avatar">L</span>
+            <strong class="profil__name">Lani Stoll</strong>
+            <span class="profil__handle" data-handle="tiktok">[@benutzername]</span>
+            <div class="profil__stats">
+              <div><strong data-follower>–</strong><span>Follower</span></div>
+              <div><strong>Berlin</strong><span>Zuhause</span></div>
+              <div><strong>Hertha</strong><span>Herz</span></div>
+            </div>
+            <span class="profil__folgen">Folgen</span>
+            <p class="profil__bio">[Bio von TikTok]</p>
+            <div class="profil__grid">
+              <span><svg><use href="#i-play"/></svg></span><span><svg><use href="#i-play"/></svg></span><span><svg><use href="#i-play"/></svg></span>
+              <span><svg><use href="#i-play"/></svg></span><span><svg><use href="#i-play"/></svg></span><span><svg><use href="#i-play"/></svg></span>
+            </div>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="erwartung" aria-labelledby="h-erwartung">
+  <section class="abschnitt" id="kooperationen" data-wort="KOOPERATION" aria-labelledby="h-koop">
+    <div class="wrap">
       <div class="sec-head">
-        <p class="label">Was dich erwartet</p>
-        <h2 id="h-erwartung">Drei Gründe, <em>dranzubleiben.</em></h2>
-      </div>
-      <ul class="kacheln">
-        <li><article class="kachel">
-          <span class="ico"><svg aria-hidden="true"><use href="#i-kommi"/></svg></span>
-          <h3>Kommis mit Meinung</h3>
-          <p class="meta">Ich sag, was andere nur denken. Freundlich. Meistens.</p>
-        </article></li>
-        <li><article class="kachel">
-          <span class="ico ico--hertha"><svg aria-hidden="true"><use href="#i-herz"/></svg></span>
-          <h3>Herthaseele</h3>
-          <p class="meta">Blau-weiß durch jede Saison. Auch durch die, über die wir lieber nicht reden.</p>
-        </article></li>
-        <li><article class="kachel">
-          <span class="ico"><svg aria-hidden="true"><use href="#i-hantel"/></svg></span>
-          <h3>Fitness ohne Ausreden</h3>
-          <p class="meta">Training, Motivation und ehrliche Einblicke. Kein Filter, kein Fake, kein „morgen fang ich an“.</p>
-        </article></li>
-      </ul>
-    </section>
-
-    <section id="folge-mir" aria-labelledby="h-folge">
-      <div class="sec-head">
-        <p class="label">Folge mir</p>
-        <h2 id="h-folge">Hier wird’s <em>laut.</em></h2>
-        <p>Kommis, Clips und Meinung gibt’s auf TikTok. Alles, was zu schnell für TikTok ist, kommt per WhatsApp.</p>
-      </div>
-      <ul class="kanaele">
-        <li><a class="kachel kanal" data-kanal="tiktok" href="#folge-mir">
-          <div class="kanal__kopf">
-            <span class="kanal__logo kanal__logo--tiktok"><svg class="ico-tiktok" aria-hidden="true"><use href="#i-tiktok"/></svg></span>
-            <div><strong class="kanal__name">TikTok</strong><span class="kanal__handle" data-handle="tiktok"><span class="ph">[@benutzername]</span></span></div>
-            <span class="kanal__pfeil" aria-hidden="true"><svg><use href="#i-pfeil"/></svg></span>
-          </div>
-          <div class="kanal__stat"><span class="zahl" data-follower>–</span><span class="klein">Follower, live von TikTok</span></div>
-          <p class="meta">Hier passiert’s. Schau rein und beschwer dich in den Kommis.</p>
-          <div class="kanal__fuss"><span class="chip chip--offen" data-status="tiktok">Link folgt</span></div>
-        </a></li>
-        <li><a class="kachel kanal" data-kanal="whatsapp" href="#folge-mir">
-          <div class="kanal__kopf">
-            <span class="kanal__logo kanal__logo--wa"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
-            <div><strong class="kanal__name">WhatsApp</strong><span class="kanal__handle">Direkt aufs Handy</span></div>
-            <span class="kanal__pfeil" aria-hidden="true"><svg><use href="#i-pfeil"/></svg></span>
-          </div>
-          <div class="kanal__stat"><span class="zahl">1:1</span><span class="klein">näher geht’s nicht</span></div>
-          <p class="meta">Neues von mir, bevor es auf TikTok landet. Direkter geht’s nicht.</p>
-          <div class="kanal__fuss"><span class="chip chip--offen" data-status="whatsapp">Link folgt</span></div>
-        </a></li>
-      </ul>
-    </section>
-
-    <section id="kooperationen" aria-labelledby="h-koop">
-      <div class="sec-head">
-        <p class="label">Kooperationen</p>
+        <p class="label"><span class="nr" aria-hidden="true"></span>Kooperationen</p>
         <h2 id="h-koop">Marken <em>mit Mut</em> gesucht.</h2>
         <p>Du willst Reichweite, die nicht einschläft? Ich bringe Meinung, Persönlichkeit und eine Community mit, die hinschaut. Und kommentiert.</p>
       </div>
@@ -815,22 +942,24 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
           <p class="meta">Vor Ort, sichtbar, mit Meinung. Gerne auch im Stadion.</p>
         </article></li>
       </ul>
-      <div class="actions" style="margin-top: 1.5rem;">
+      <div class="actions koop-cta">
         <a class="btn btn--primary" href="#kontakt">Anfrage stellen</a>
         <span class="btn btn--offen">Mediakit als PDF folgt</span>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="unterstuetzen" aria-labelledby="h-spenden">
+  <section class="abschnitt" id="unterstuetzen" data-wort="DANKE" aria-labelledby="h-spenden">
+    <div class="wrap">
       <div class="sec-head">
-        <p class="label">Unterstützen</p>
+        <p class="label"><span class="nr" aria-hidden="true"></span>Unterstützen</p>
         <h2 id="h-spenden">Gib <em>einen aus.</em></h2>
         <p>Du hast bis hierhin gelesen. Das ist schon fast Zuneigung. Wenn du mehr davon willst, lass einen kleinen Beitrag da. Jeder Euro wird zu neuen Clips, mehr Training und ganz viel Blau-Weiß.</p>
       </div>
       <div class="spenden">
         <svg class="spenden__stern" aria-hidden="true"><use href="#i-stern"/></svg>
         <div>
-          <p class="label" id="betrag-label" style="margin-bottom: 0.8rem;">Betrag wählen</p>
+          <p class="label" id="betrag-label" style="margin-bottom: 0.9rem;">Betrag wählen</p>
           <div class="betraege" role="group" aria-labelledby="betrag-label">
             <button type="button" data-betrag="3" aria-pressed="false"><strong>3 €</strong><span>Kaffee</span></button>
             <button type="button" data-betrag="5" aria-pressed="true"><strong>5 €</strong><span>Proteinshake</span></button>
@@ -841,27 +970,34 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
         <div class="spenden__wege" id="spenden-wege"><!-- wird aus den EINSTELLUNGEN gefüllt --></div>
         <p class="klein">Die Zahlung läuft direkt über den jeweiligen Anbieter. Diese Seite speichert keine Zahlungsdaten. Unterstützungen sind freiwillige Zuwendungen und keine steuerlich absetzbaren Spenden.</p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="kontakt" aria-labelledby="h-kontakt">
-      <div class="sec-head">
-        <p class="label">Kontakt</p>
+  <section class="abschnitt" id="kontakt" data-wort="SCHREIB MIR" aria-labelledby="h-kontakt">
+    <div class="wrap">
+      <div class="sec-head riesig">
+        <p class="label"><span class="nr" aria-hidden="true"></span>Kontakt</p>
         <h2 id="h-kontakt">Schreib mir. <em>Trau dich.</em></h2>
         <p>Für Kooperationen, Presse und alles, was nicht in einen Kommentar passt.</p>
       </div>
-      <div class="kontakt">
-        <dl>
-          <dt>E-Mail</dt><dd><span class="ph">[geschaeftlich@beispiel.de]</span></dd>
-          <dt>WhatsApp</dt><dd><a data-kanal="whatsapp" href="#folge-mir">Schreib mir direkt</a></dd>
-          <dt>Ort</dt><dd>Berlin</dd>
-          <dt>Antwortzeit</dt><dd>Schneller als dein Konter</dd>
+      <div class="kontakt-gross">
+        <p class="mail"><span class="ph">[geschaeftlich@beispiel.de]</span></p>
+        <div class="actions">
+          <a class="btn btn--primary" data-kanal="whatsapp" href="#folge-mir"><svg class="ico-wa" aria-hidden="true"><use href="#i-whatsapp"/></svg>Per WhatsApp schreiben</a>
+          <a class="btn" data-kanal="tiktok" href="#folge-mir"><svg class="ico-tiktok" aria-hidden="true"><use href="#i-tiktok"/></svg>Auf TikTok kommentieren</a>
+        </div>
+        <dl class="kontakt-fakten">
+          <div><dt>Ort</dt><dd>Berlin</dd></div>
+          <div><dt>Antwortzeit</dt><dd>Schneller als dein Konter</dd></div>
         </dl>
       </div>
-    </section>
+    </div>
+  </section>
 
-  </main>
+</main>
 
-  <footer>
+<footer>
+  <div class="wrap">
     <div class="recht">
       <div id="impressum">
         <h2>Impressum</h2>
@@ -872,10 +1008,9 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
         <p><span class="ph">[Datenschutzerklärung wird vor der Veröffentlichung ergänzt.]</span></p>
       </div>
     </div>
-    <p class="fuss"><span>Stand: Dezember 2026</span><span>Gemacht in Berlin. Mit Meinung.</span></p>
-  </footer>
+    <p class="fuss"><span>Entwurf, Stand: Dezember 2026</span><span>Gemacht in Berlin. Mit Meinung.</span></p>
   </div>
-</div>
+</footer>
 
 <style id="schrift">
 @font-face {
@@ -904,31 +1039,33 @@ var SEITE = {
 };
 /* ========================================================================== */
 
+var RUHE = window.matchMedia("(prefers-reduced-motion: reduce)");
+var FEINER_ZEIGER = window.matchMedia("(hover: hover) and (pointer: fine)");
+
 /* Hintergrund: weiche Lichtpunkte in Rosé, Flieder und Gold, die langsam aufsteigen */
 (function () {
   var c = document.getElementById("glanz");
   if (!c || !c.getContext) return;
   var ctx = c.getContext("2d");
   var css = getComputedStyle(document.documentElement);
-  var farben = ["--glanz-rgb", "--glanz2-rgb", "--glanz3-rgb"].map(function (n) {
-    return css.getPropertyValue(n).trim() || "244, 169, 198";
+  var farben = ["--glanz-rgb", "--glanz2-rgb", "--glanz3-rgb", "--pink-rgb"].map(function (n) {
+    return css.getPropertyValue(n).trim() || "255, 156, 198";
   });
-  var ruhe = window.matchMedia("(prefers-reduced-motion: reduce)");
   var w = 0, h = 0, dpr = 1, punkte = [], laeuft = false, wartet = false;
   var zeiger = { x: -9999, y: -9999, an: 0, ziel: 0 };
-  var RADIUS = 180;
+  var RADIUS = 190;
 
   function zufall(a, b) { return a + Math.random() * (b - a); }
   function neuerPunkt(irgendwo) {
     var gross = Math.random() < 0.16;
     return {
       x: zufall(0, w), y: irgendwo ? zufall(0, h) : h + 30,
-      r: gross ? zufall(16, 38) : zufall(1, 2.6),
+      r: gross ? zufall(16, 40) : zufall(1, 2.8),
       gross: gross,
-      vy: gross ? zufall(0.05, 0.15) : zufall(0.12, 0.38),
+      vy: gross ? zufall(0.05, 0.15) : zufall(0.12, 0.4),
       phase: zufall(0, Math.PI * 2), tempo: zufall(0.004, 0.012),
       f: farben[Math.floor(Math.random() * farben.length)],
-      alpha: gross ? zufall(0.05, 0.12) : zufall(0.35, 0.8)
+      alpha: gross ? zufall(0.05, 0.12) : zufall(0.35, 0.85)
     };
   }
   function groesse() {
@@ -936,7 +1073,7 @@ var SEITE = {
     w = window.innerWidth; h = window.innerHeight;
     c.width = w * dpr; c.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var anzahl = Math.round(Math.min(120, (w * h) / 12000));
+    var anzahl = Math.round(Math.min(130, (w * h) / 11000));
     punkte = [];
     for (var i = 0; i < anzahl; i++) punkte.push(neuerPunkt(true));
   }
@@ -975,12 +1112,12 @@ var SEITE = {
     zeiger.an += (zeiger.ziel - zeiger.an) * 0.08;
   }
   function lauf() {
-    if (ruhe.matches) { laeuft = false; return; }
+    if (RUHE.matches) { laeuft = false; return; }
     schritt(); zeichnen();
     requestAnimationFrame(lauf);
   }
   function starten() {
-    if (ruhe.matches) { zeiger.an = 0; zeichnen(); return; }
+    if (RUHE.matches) { zeiger.an = 0; zeichnen(); return; }
     if (!laeuft) { laeuft = true; requestAnimationFrame(lauf); }
   }
   window.addEventListener("pointermove", function (e) { zeiger.x = e.clientX; zeiger.y = e.clientY; zeiger.ziel = 1; }, { passive: true });
@@ -995,12 +1132,12 @@ var SEITE = {
     wartet = true;
     requestAnimationFrame(function () { wartet = false; groesse(); if (!laeuft) zeichnen(); });
   });
-  if (ruhe.addEventListener) ruhe.addEventListener("change", starten);
+  if (RUHE.addEventListener) RUHE.addEventListener("change", starten);
   groesse();
   starten();
 })();
 
-/* Menü am Handy schließen, aktuellen Abschnitt in der Seitenleiste markieren */
+/* Menü am Handy schließen, aktuellen Abschnitt in der Leiste markieren */
 (function () {
   var menu = document.getElementById("menu");
   if (menu) {
@@ -1019,7 +1156,7 @@ var SEITE = {
       var a = karte[e.target.id];
       if (a) a.setAttribute("aria-current", "true");
     });
-  }, { rootMargin: "-25% 0px -65% 0px" });
+  }, { rootMargin: "-35% 0px -55% 0px" });
   Object.keys(karte).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
 })();
 
@@ -1047,7 +1184,6 @@ var SEITE = {
   var ziele = document.querySelectorAll("[data-follower]");
   var hinweise = document.querySelectorAll("[data-follower-hinweis]");
   if (!ziele.length || !SEITE.followerQuelle || !window.fetch) return;
-  var ruhe = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function format(n) {
     if (n >= 1e6) return new Intl.NumberFormat("de-DE", { notation: "compact", maximumFractionDigits: 1 }).format(n);
     return Math.round(n).toLocaleString("de-DE");
@@ -1061,7 +1197,7 @@ var SEITE = {
       hinweise.forEach(function (el) {
         el.textContent = "Live von TikTok" + (stand && !isNaN(stand) ? ", Stand " + stand.toLocaleDateString("de-DE") : "");
       });
-      if (ruhe) { ziele.forEach(function (z) { z.textContent = format(n); }); return; }
+      if (RUHE.matches) { ziele.forEach(function (z) { z.textContent = format(n); }); return; }
       var start = null, dauer = 1600;
       function tick(t) {
         if (start === null) start = t;
@@ -1074,7 +1210,7 @@ var SEITE = {
     .catch(function () { /* Zahl bleibt beim Platzhalter */ });
 })();
 
-/* Unterstützen: Betrag wählen, Knöpfe zu den Anbietern bauen */
+/* Unterstützen: Betrag wählen (mit Funken), Knöpfe zu den Anbietern bauen */
 (function () {
   var wege = document.getElementById("spenden-wege");
   if (!wege) return;
@@ -1102,12 +1238,30 @@ var SEITE = {
       wege.appendChild(el);
     });
   }
+  function funken(knopf) {
+    if (RUHE.matches) return;
+    var r = knopf.getBoundingClientRect(), x0 = r.left + r.width / 2, y0 = r.top + r.height / 2;
+    var farben = ["#FF9CC6", "#F2C98F", "#B99CFF", "#FF5FA2"];
+    for (var i = 0; i < 16; i++) {
+      var s = document.createElement("span");
+      var winkel = (Math.PI * 2 * i) / 16 + Math.random() * 0.4, weite = 45 + Math.random() * 55;
+      s.className = "funke-teil";
+      s.style.setProperty("--x0", x0 + "px");
+      s.style.setProperty("--y0", y0 + "px");
+      s.style.setProperty("--dx", (Math.cos(winkel) * weite).toFixed(1) + "px");
+      s.style.setProperty("--dy", (Math.sin(winkel) * weite).toFixed(1) + "px");
+      s.style.setProperty("--c", farben[i % farben.length]);
+      document.body.appendChild(s);
+      setTimeout(function (el) { return function () { el.remove(); }; }(s), 850);
+    }
+  }
   var knoepfe = document.querySelectorAll("[data-betrag]");
   knoepfe.forEach(function (b) {
     b.addEventListener("click", function () {
       betrag = Number(b.getAttribute("data-betrag"));
       knoepfe.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
       bauen();
+      funken(b);
     });
   });
   bauen();
@@ -1115,7 +1269,7 @@ var SEITE = {
 
 /* Lichtkegel auf den Kacheln folgt dem Mauszeiger */
 (function () {
-  if (!window.matchMedia("(hover: hover)").matches) return;
+  if (!FEINER_ZEIGER.matches) return;
   document.addEventListener("pointermove", function (e) {
     var k = e.target.closest && e.target.closest(".kachel");
     if (!k) return;
@@ -1123,6 +1277,86 @@ var SEITE = {
     k.style.setProperty("--mx", (e.clientX - r.left) + "px");
     k.style.setProperty("--my", (e.clientY - r.top) + "px");
   }, { passive: true });
+})();
+
+/* Fotokarte kippt leicht mit dem Mauszeiger */
+(function () {
+  var buehne = document.querySelector(".hero__bild"), karte = document.getElementById("karte");
+  if (!buehne || !karte || !FEINER_ZEIGER.matches || RUHE.matches) return;
+  buehne.addEventListener("pointermove", function (e) {
+    var r = karte.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    karte.style.setProperty("--ry", (x * 14).toFixed(2) + "deg");
+    karte.style.setProperty("--rx", (-y * 12).toFixed(2) + "deg");
+    karte.style.setProperty("--gx", ((x + 0.5) * 100).toFixed(1) + "%");
+    karte.style.setProperty("--gy", ((y + 0.5) * 100).toFixed(1) + "%");
+  });
+  buehne.addEventListener("pointerleave", function () {
+    karte.style.setProperty("--rx", "0deg");
+    karte.style.setProperty("--ry", "0deg");
+  });
+})();
+
+/* Leuchtender Ring folgt dem Mauszeiger (nur Maus, nicht bei "Bewegung reduzieren") */
+(function () {
+  var ring = document.querySelector(".cursor");
+  if (!ring) return;
+  if (!FEINER_ZEIGER.matches || RUHE.matches) { ring.remove(); return; }
+  var x = -100, y = -100, cx = -100, cy = -100, laeuft = false;
+  function lauf() {
+    cx += (x - cx) * 0.22; cy += (y - cy) * 0.22;
+    ring.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)";
+    if (Math.abs(x - cx) > 0.2 || Math.abs(y - cy) > 0.2) requestAnimationFrame(lauf);
+    else laeuft = false;
+  }
+  window.addEventListener("pointermove", function (e) {
+    if (e.pointerType && e.pointerType !== "mouse") return;
+    x = e.clientX; y = e.clientY;
+    ring.classList.add("an");
+    var ziel = e.target.closest && e.target.closest("a, button, summary, .kachel");
+    ring.classList.toggle("gross", !!ziel);
+    if (!laeuft) { laeuft = true; requestAnimationFrame(lauf); }
+  }, { passive: true });
+  document.documentElement.addEventListener("mouseleave", function () { ring.classList.remove("an"); });
+})();
+
+/* Großer Text leuchtet beim Scrollen Wort für Wort auf (nur wo der Browser das kann) */
+(function () {
+  if (!(window.CSS && CSS.supports && CSS.supports("animation-timeline: view()")) || RUHE.matches) return;
+  document.querySelectorAll("[data-woerter]").forEach(function (el) {
+    var teile = el.textContent.split(/(\s+)/);
+    el.textContent = "";
+    teile.forEach(function (t) {
+      if (!t) return;
+      if (/^\s+$/.test(t)) { el.appendChild(document.createTextNode(t)); return; }
+      var s = document.createElement("span");
+      s.className = "wort"; s.textContent = t;
+      el.appendChild(s);
+    });
+    el.classList.add("woerter");
+  });
+})();
+
+/* Zahlen zählen hoch, sobald sie sichtbar werden */
+(function () {
+  var els = document.querySelectorAll("[data-zaehlen]");
+  if (!els.length || !("IntersectionObserver" in window) || RUHE.matches) return;
+  els.forEach(function (el) { el.textContent = "0"; });
+  var io = new IntersectionObserver(function (eintraege) {
+    eintraege.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var ziel = Number(e.target.getAttribute("data-zaehlen")), start = null;
+      function tick(t) {
+        if (start === null) start = t;
+        var p = Math.min(1, (t - start) / 1400), w = 1 - Math.pow(1 - p, 3);
+        e.target.textContent = Math.round(ziel * w);
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.6 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 </script>
 </body>
