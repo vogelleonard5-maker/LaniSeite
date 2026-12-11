@@ -1,16 +1,16 @@
 # LaniSeite
 
-Persönliche Webseite von Lani: Berlin, Herthaseele, Liebe und Stadion. TikTok: [@lanibrauchtliebe](https://www.tiktok.com/@lanibrauchtliebe)
+Persönliche Webseite von Lani: Berlin, Herthanerin, Liebe und Stadion. TikTok: [@lanibrauchtliebe](https://www.tiktok.com/@lanibrauchtliebe)
 
 Die ganze Seite ist eine einzige Datei, `index.html`: HTML, CSS und JavaScript stehen inline, Schrift und Fotos sind eingebettet. Es gibt keine externen Skripte, Schriften oder Tracker.
 
 ## Anschauen
 
-`index.html` im Browser öffnen. Wie die Seite am Handy und am Desktop aussieht, zeigen die Bilder in `vorschau/` (zum Beispiel `v8-handy-komplett.jpg` für die ganze Seite am Handy).
+`index.html` im Browser öffnen. Wie die Seite am Handy und am Desktop aussieht, zeigen die Bilder in `vorschau/` (zum Beispiel `v9-handy-komplett.jpg` für die ganze Seite am Handy).
 
 ## Versionen
 
-Jede Version ist ein eigener Commit, dessen Nachricht mit der Versionsnummer beginnt (`v1: …` bis `v8: …`), und liegt zusätzlich unverändert in `versionen/`. Was sich jeweils geändert hat, steht in [VERSIONEN.md](VERSIONEN.md).
+Jede Version ist ein eigener Commit, dessen Nachricht mit der Versionsnummer beginnt (`v1: …` bis `v9: …`), und liegt zusätzlich unverändert in `versionen/`. Was sich jeweils geändert hat, steht in [VERSIONEN.md](VERSIONEN.md).
 
 ## Ändern
 
