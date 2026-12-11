@@ -1036,8 +1036,9 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
        - links.tiktok:    z. B. "https://www.tiktok.com/@benutzername"
        - links.whatsapp:  zurzeit "#denkste" = Witz-Fenster „Ja, denkste.“ statt echtem Kontakt.
                           Später echt: Kanal ("https://whatsapp.com/channel/…") oder Chat ("https://wa.me/49…")
-       - links.topclip:   direkter Link zum Top-Clip (658,5K Aufrufe). Leer: Alle Top-Clip-Links führen
-                          zum TikTok-Profil, dort ist der Clip oben angepinnt.
+       - links.topclip:   direkter Link zum Top-Clip (zurzeit der Clip mit 658,5K Aufrufen).
+                          Neuer Top-Clip: Link hier tauschen und nach "658,5K" suchen.
+                          Leer: Alle Top-Clip-Links führen zum TikTok-Profil.
        - followerQuelle:  Adresse, die {"follower": 29100, "likes": 946200, "stand": "2026-12-11"} liefert.
                           Solange sie leer ist, gelten die Zahlen, die fest im HTML stehen
                           (29,1K Follower, 946,2K Likes, Top-Clip 658,5K, Stand 11.12.2026).
@@ -1092,7 +1093,7 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
 <header class="nav">
   <div class="nav__in">
     <a class="nav__brand" href="#inhalt"><span class="verlauf-text">Lani</span></a>
-    <span class="nav__entwurf" title="Version 9 vom 11.12.2026. Inhalte in eckigen Klammern sind Platzhalter"><span class="nav__entwurf-wort">Entwurf </span>v9</span>
+    <span class="nav__entwurf" title="Version 10 vom 11.12.2026. Inhalte in eckigen Klammern sind Platzhalter"><span class="nav__entwurf-wort">Entwurf </span>v10</span>
     <nav class="nav__links" aria-label="Hauptnavigation">
       <ul class="snav">
         <li><a href="#steckbrief">Steckbrief</a></li>
@@ -1453,7 +1454,7 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
         <p><span class="ph">[Datenschutzerklärung wird vor der Veröffentlichung ergänzt.]</span></p>
       </div>
     </div>
-    <p class="fuss"><span>Entwurf v9, Stand: 11.12.2026</span><span>Gemacht in Berlin. Mit Meinung.</span></p>
+    <p class="fuss"><span>Entwurf v10, Stand: 11.12.2026</span><span>Gemacht in Berlin. Mit Meinung.</span></p>
   </div>
 </footer>
 
@@ -1506,7 +1507,7 @@ document.documentElement.classList.add("js");
 var SEITE = {
   links: {
     tiktok: "https://www.tiktok.com/@lanibrauchtliebe",
-    topclip: "",          // direkter Link zum Top-Clip (658,5K). Leer: TikTok-Profil, dort ist er oben angepinnt
+    topclip: "https://www.tiktok.com/@lanibrauchtliebe/video/7624186860033625376",  // Top-Clip (658,5K). Leer: TikTok-Profil
     whatsapp: "#denkste"  // Witz-Fenster. Echt: Kanal "https://whatsapp.com/channel/…" oder Chat "https://wa.me/49…"
   },
   // Adresse, die aktuelle TikTok-Zahlen liefert, z. B. {"follower": 29100, "likes": 946200, "stand": "2026-12-11"}
