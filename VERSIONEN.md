@@ -1,6 +1,6 @@
 # Versionen von LaniSeite
 
-Die neueste Version ist immer `index.html`. Jede Version ist ein Git-Tag (`v1`, `v2` …) und liegt zusätzlich unverändert in `versionen/`. Vorschaubilder für Handy und Desktop liegen in `vorschau/`.
+Die neueste Version ist immer `index.html`. Jede Version ist ein eigener Commit (Nachricht beginnt mit `v1:`, `v2:` …) und liegt zusätzlich unverändert in `versionen/`. Vorschaubilder für Handy und Desktop liegen in `vorschau/`.
 
 | Version | Datum | Was sich geändert hat | Vorschau |
 |---|---|---|---|
