@@ -8,6 +8,18 @@ Die ganze Seite ist eine einzige Datei, `index.html`: HTML, CSS und JavaScript s
 
 `index.html` im Browser öffnen. Wie die Seite am Handy und am Desktop aussieht, zeigen die Bilder in `vorschau/` (zum Beispiel `v11-handy-komplett.jpg` für die ganze Seite am Handy, `v11-handy-quiz.png` für das Quiz).
 
+## Online und QR-Code
+
+Die Seite läuft über GitHub Pages unter **https://vogelleonard5-maker.github.io/LaniSeite/**. Alles, was auf `main` landet, ist kurz darauf dort online, auch die Dateien in `versionen/` und `vorschau/`.
+
+Der QR-Code zu dieser Adresse liegt in `qr/`:
+
+- `lani-qr.png`: 1960 × 1960 px, zum Drucken bis etwa 16 cm Kantenlänge (300 dpi)
+- `lani-qr.svg`: Vektor, für Druckereien und jede Größe
+- `lani-qr-karte.png`: Karte im Look der Seite, 1600 × 2000 px (Vorlage: `vorlagen/qr-karte.html`)
+
+Gedruckt sollte der Code mindestens 3 × 3 cm groß sein, als Faustregel gilt Scanabstand geteilt durch 10. Er funktioniert, solange die Seite unter dieser Adresse erreichbar ist. Ändert sich die Adresse, braucht es einen neuen Code.
+
 ## Versionen
 
 Jede Version ist ein eigener Commit, dessen Nachricht mit der Versionsnummer beginnt (`v1: …` bis `v11: …`), und liegt zusätzlich unverändert in `versionen/`. Was sich jeweils geändert hat, steht in [VERSIONEN.md](VERSIONEN.md).
