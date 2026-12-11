@@ -131,7 +131,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
   width: min(76rem, calc(100% - 1.5rem));
 }
 .nav__in {
-  display: flex; align-items: center; gap: 0.6rem 1rem;
+  position: relative; display: flex; align-items: center; gap: 0.6rem 1rem;
   padding: 0.45rem 0.5rem 0.45rem 1.15rem; border-radius: 999px;
   background: rgba(6, 18, 46, 0.66); border: 1px solid var(--line);
   backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
@@ -141,6 +141,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .nav__entwurf {
   font-family: var(--font-label); font-size: 0.625rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
   padding: 0.2rem 0.5rem; border-radius: 999px; background: var(--open-bg); color: var(--open-fg); border: 1px solid var(--open-line);
+  white-space: nowrap;
 }
 .nav__links { margin-left: auto; }
 .snav { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.15rem; }
@@ -158,7 +159,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 }
 .app-rund:hover { border-color: var(--accent); transform: translateY(-2px); }
 .app-rund svg { width: 1.1rem; height: 1.1rem; }
-.menu { position: relative; display: none; }
+.menu { display: none; }
 .menu summary {
   list-style: none; cursor: pointer; font-size: 0.9rem; font-weight: 650; color: var(--fg);
   display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.4rem;
@@ -172,12 +173,17 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .menu[open] summary { border-color: var(--accent); color: var(--accent); }
 .menu[open] summary::after { margin-top: 0.2rem; transform: rotate(225deg); }
 .menu nav {
-  position: absolute; right: 0; top: calc(100% + 0.6rem); min-width: 14rem;
-  background: var(--surface-solid); border: 1px solid var(--line-strong); border-radius: 20px; padding: 0.45rem;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  position: absolute; left: 0; right: 0; top: calc(100% + 0.55rem);
+  background: rgba(11, 29, 68, 0.96); border: 1px solid var(--line-strong); border-radius: 26px; padding: 0.5rem;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 24px 60px -10px rgba(0, 0, 0, 0.7);
 }
-.menu ul { list-style: none; margin: 0; padding: 0; display: grid; }
-.menu a { display: block; padding: 0.7rem 0.9rem; border-radius: 12px; color: var(--fg); text-decoration: none; }
+.menu ul { list-style: none; margin: 0; padding: 0; display: grid; counter-reset: menupunkt; }
+.menu a {
+  display: flex; align-items: center; gap: 0.9rem; padding: 0.85rem 1rem; border-radius: 16px;
+  color: var(--fg); text-decoration: none; font-size: 1.1rem; font-weight: 650; letter-spacing: -0.01em;
+}
+.menu a::before { counter-increment: menupunkt; content: counter(menupunkt, decimal-leading-zero); font-family: var(--font-label); font-size: 0.75rem; font-weight: 400; color: var(--accent); }
 .menu a:hover, .menu a:focus-visible { background: var(--accent-soft); color: var(--accent); }
 
 /* ---------- Knöpfe ---------- */
@@ -566,6 +572,42 @@ a.kanal:hover .kanal__pfeil { transform: rotate(45deg); background: var(--accent
 .betraege button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 4px rgba(var(--glanz-rgb), 0.16); }
 .betraege button[aria-pressed="true"] strong { color: var(--accent); }
 .spenden__wege { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+/* WhatsApp-Witz: „Ja, denkste.“ */
+html.gesperrt, html.gesperrt body { overflow: hidden; }
+.denkste {
+  position: fixed; inset: 0; z-index: 100; display: none; place-items: center; padding: 1.25rem;
+  background: rgba(3, 9, 24, 0.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+html:not(.js) .denkste:target, .denkste.offen { display: grid; }
+.denkste__hinter { position: absolute; inset: 0; }
+.denkste__box {
+  position: relative; width: min(100%, 27rem); max-height: calc(100dvh - 2.5rem); overflow: auto;
+  display: grid; gap: 1.1rem; padding: 1.6rem 1.4rem 1.4rem; border-radius: 30px;
+  background:
+    radial-gradient(22rem 14rem at 0% 0%, rgba(var(--blau-rgb), 0.3), transparent 70%),
+    var(--surface-solid);
+  border: 1.5px solid var(--line-strong); box-shadow: 0 40px 100px -30px rgba(var(--blau-rgb), 0.75);
+}
+.denkste__titel { font-size: clamp(3rem, 13vw, 4.25rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; }
+.denkste__titel em { color: var(--accent); letter-spacing: -0.03em; }
+.sticker--haha { --r: 9deg; --d: 0.55s; top: 1.3rem; right: 1.2rem; font-size: 1rem; }
+.chat { border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: #081631; }
+.chat__kopf { display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem 0.9rem; background: rgba(255, 255, 255, 0.05); border-bottom: 1px solid var(--line); }
+.chat__avatar { width: 2.4rem; height: 2.4rem; border-radius: 50%; flex: none; background: var(--avatar) center / cover no-repeat, var(--accent-soft); }
+.chat__kopf p { display: grid; line-height: 1.25; }
+.chat__kopf strong { font-size: 0.95rem; }
+.chat__kopf span { font-size: 0.75rem; color: var(--accent); }
+.chat__verlauf { display: grid; gap: 0.65rem; padding: 1.1rem 0.9rem 1rem; background: radial-gradient(circle at 15% 0%, rgba(var(--blau-rgb), 0.2), transparent 60%); }
+.blase {
+  justify-self: end; max-width: 86%; padding: 0.55rem 0.8rem 0.35rem; border-radius: 18px 18px 5px 18px;
+  background: var(--eis); color: var(--dunkel-text); font-size: 0.975rem; font-weight: 550; line-height: 1.35;
+}
+.blase__zeit { display: flex; justify-content: flex-end; align-items: center; gap: 0.2rem; margin-top: 0.1rem; font-size: 0.6875rem; color: #4D6A99; }
+.blase__zeit svg { width: 1.1rem; height: 1.1rem; color: var(--accent-strong); }
+.chat__hinweis { justify-self: center; padding: 0.25rem 0.8rem; border-radius: 999px; background: rgba(255, 255, 255, 0.07); color: var(--muted); font-size: 0.78rem; font-weight: 650; }
+.denkste__text { color: var(--muted); font-size: 1.05rem; }
+.denkste__knoepfe .btn { flex: 1 1 auto; }
+
 .funke-teil {
   position: fixed; left: 0; top: 0; z-index: 60; width: 0.5rem; height: 0.5rem; margin: -0.25rem 0 0 -0.25rem;
   border-radius: 50%; pointer-events: none; background: var(--c, var(--accent));
@@ -608,6 +650,8 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
 @keyframes runter { 0%, 100% { translate: 0 0; } 50% { translate: 0 6px; } }
 @keyframes auftauchen { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: none; } }
 @keyframes wort-an { from { opacity: 0.16; } to { opacity: 1; } }
+@keyframes einblenden { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hochgleiten { from { opacity: 0; transform: translateY(48px) scale(0.97); } to { opacity: 1; transform: none; } }
 @keyframes funkenflug {
   from { transform: translate(var(--x0), var(--y0)) scale(1); opacity: 1; }
   to { transform: translate(calc(var(--x0) + var(--dx)), calc(var(--y0) + var(--dy))) scale(0.2); opacity: 0; }
@@ -646,6 +690,11 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
   .band--dunkel .band__spur { animation: laufen 40s linear infinite reverse; }
   .baender:hover .band__spur { animation-play-state: paused; }
   .handy { animation: schweben 7s ease-in-out infinite; }
+  .menu[open] nav { animation: da 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .denkste.offen { animation: einblenden 0.25s both; }
+  .denkste.offen .denkste__box { animation: hochgleiten 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .denkste.offen .blase { animation: da 0.4s 0.35s both; }
+  .denkste.offen .chat__hinweis { animation: da 0.4s 1.1s both; }
   @supports (animation-timeline: view()) {
     .abschnitt .sec-head, .ueber__text > *, .stats > li, .kanaele > li, .kacheln > li, .steckbrief > div,
     .handy-buehne, .koop-cta, .kontakt-gross > *, .zitat blockquote, .zitat figcaption, .betraege, .spenden__wege {
@@ -676,15 +725,23 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
   .ueber .sec-head { position: static; }
 }
 @media (max-width: 820px) {
-  .hero { padding-block: 6rem 5rem; }
-  .hero__in { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
-  .name { font-size: clamp(4.25rem, 22vw, 7.5rem); }
+  .hero { padding-block: 6.5rem 3.5rem; align-items: start; }
+  .hero__in { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .hero__text { display: contents; }
+  .hero__bild { order: 1; width: min(74%, 20rem); justify-self: end; margin-right: 0.35rem; }
+  .name { order: 2; position: relative; z-index: 6; margin-top: -5.75rem; font-size: clamp(4.25rem, 22vw, 7.5rem); }
+  .name__vor { filter: drop-shadow(0 6px 22px rgba(3, 9, 24, 0.7)); }
   .name__nach { -webkit-text-stroke-width: 3px; }
-  .hero__bild { width: min(78%, 19rem); }
-  .stempel { width: 6rem; height: 6rem; left: -2.25rem; }
+  .hero__kicker { order: 3; margin-top: 1.1rem; }
+  .kommi { order: 4; margin-top: 1.4rem; }
+  .kurz { order: 5; margin-top: 1.5rem; }
+  .folge { order: 6; margin-top: 1.75rem; }
+  .karte__name { display: none; }
+  .karte__ort { left: auto; right: 0.85rem; top: 0.85rem; }
+  .stempel { width: 5.5rem; height: 5.5rem; left: -2.4rem; top: -1.6rem; }
   .sticker { font-size: 0.78rem; padding: 0.45rem 0.75rem; }
-  .sticker--1 { top: -7%; left: -8%; }
-  .sticker--2 { top: auto; bottom: -7%; right: -10%; }
+  .sticker--1 { top: 24%; left: -35%; right: auto; bottom: auto; }
+  .sticker--2 { top: 55%; left: -33%; right: auto; bottom: auto; }
   .band--dunkel { margin-top: -1rem; }
   .scroll-hinweis { display: none; }
   .stats { grid-template-columns: minmax(0, 1fr); }
@@ -695,6 +752,17 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
   .spenden__wege .btn { flex: 1 1 100%; }
   .folge .actions .btn { flex: 1 1 calc(50% - 0.7rem); }
   .nav__in { padding-left: 0.95rem; gap: 0.5rem; }
+  .app-rund { width: 2.75rem; height: 2.75rem; }
+  .menu summary { min-height: 2.75rem; padding-inline: 1rem; }
+  .handy { width: min(17.5rem, 68vw); }
+  .denkste { place-items: end stretch; padding: 0; }
+  .denkste__box {
+    width: 100%; max-height: 92dvh; border-radius: 28px 28px 0 0; border-bottom: 0;
+    padding: 1.1rem 1.15rem max(1.25rem, env(safe-area-inset-bottom));
+  }
+  .denkste__box::before { content: ""; justify-self: center; width: 2.6rem; height: 0.3rem; border-radius: 999px; background: var(--line-strong); }
+  .sticker--haha { top: 2.2rem; }
+  .denkste__knoepfe .btn { flex: 1 1 100%; }
   .kommi { padding: 0.85rem 1rem 0.85rem 0.85rem; }
   .kommi__avatar { width: 2.35rem; height: 2.35rem; }
   .sb { padding: 1.05rem 1.05rem 1.15rem; border-radius: 20px; }
@@ -703,6 +771,7 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
 }
 @media (max-width: 420px) {
   .nav__nach { display: none; }
+  .nav__entwurf-wort { display: none; }
 }
 @media print {
   #glanz, .aurora, .korn, .baender, .nav, .cursor, .fortschritt, .sticker, .scroll-hinweis { display: none; }
@@ -717,7 +786,8 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
   1) LINKS, FOLLOWER-ZAHL UND SPENDEN stehen gesammelt ganz unten im Skript unter
      "EINSTELLUNGEN" (var SEITE = { … }). Nur dort eintragen, die Seite verteilt sie selbst:
        - links.tiktok:    z. B. "https://www.tiktok.com/@benutzername"
-       - links.whatsapp:  WhatsApp-Kanal ("https://whatsapp.com/channel/…") oder Chat ("https://wa.me/49…")
+       - links.whatsapp:  zurzeit "#denkste" = Witz-Fenster „Ja, denkste.“ statt echtem Kontakt.
+                          Später echt: Kanal ("https://whatsapp.com/channel/…") oder Chat ("https://wa.me/49…")
        - followerQuelle:  Adresse, die {"follower": 12345, "stand": "2026-12-11"} liefert
        - spenden.paypal / kofi / coffee
      Leere Einträge ("") bleiben als "Link folgt" sichtbar.
@@ -749,6 +819,7 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
   <symbol id="i-runter" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v15M5 12l7 7 7-7"/></symbol>
   <symbol id="i-herz-voll" viewBox="0 0 24 24"><path fill="currentColor" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
   <symbol id="i-herz" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+  <symbol id="i-haken2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M1.5 13.5l4 4L15 7.5M10.5 17l.5.5L21 7.5"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></symbol>
   <symbol id="i-video" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></g></symbol>
   <symbol id="i-ort" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></g></symbol>
@@ -763,7 +834,7 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
 <header class="nav">
   <div class="nav__in">
     <a class="nav__brand" href="#inhalt"><span class="verlauf-text">Lani</span><span class="nav__nach"> Stoll</span></a>
-    <span class="nav__entwurf" title="Version 5 vom 11.12.2026. Inhalte in eckigen Klammern sind Platzhalter">Entwurf v5</span>
+    <span class="nav__entwurf" title="Version 6 vom 11.12.2026. Inhalte in eckigen Klammern sind Platzhalter"><span class="nav__entwurf-wort">Entwurf </span>v6</span>
     <nav class="nav__links" aria-label="Hauptnavigation">
       <ul class="snav">
         <li><a href="#steckbrief">Steckbrief</a></li>
@@ -776,7 +847,7 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
     </nav>
     <div class="nav__apps">
       <a class="app-rund" data-kanal="tiktok" href="#folge-mir" aria-label="Lani auf TikTok"><svg class="ico-tiktok" aria-hidden="true"><use href="#i-tiktok"/></svg></a>
-      <a class="app-rund" data-kanal="whatsapp" href="#folge-mir" aria-label="Lani auf WhatsApp"><svg class="ico-wa" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+      <a class="app-rund" data-kanal="whatsapp" href="#denkste" aria-label="Lani auf WhatsApp"><svg class="ico-wa" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
     </div>
     <details class="menu" id="menu">
       <summary>Menü</summary>
@@ -817,7 +888,7 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
           <p class="label">Folge mir auf</p>
           <div class="actions">
             <a class="btn btn--primary" data-kanal="tiktok" href="#folge-mir"><svg class="ico-tiktok" aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a>
-            <a class="btn" data-kanal="whatsapp" href="#folge-mir"><svg class="ico-wa" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+            <a class="btn" data-kanal="whatsapp" href="#denkste"><svg class="ico-wa" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
           </div>
           <p class="nebenlink">Oder du <a href="#unterstuetzen">gibst einen aus</a>. Ich nehm’s dir nicht übel.</p>
         </div>
@@ -948,7 +1019,7 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
             <p class="meta">Hier passiert’s. Schau rein und beschwer dich in den Kommis.</p>
             <span class="chip chip--ok" data-status="tiktok">Verknüpft</span>
           </a></li>
-          <li><a class="kachel kanal" data-kanal="whatsapp" href="#folge-mir">
+          <li><a class="kachel kanal" data-kanal="whatsapp" href="#denkste">
             <div class="kanal__kopf">
               <span class="kanal__logo kanal__logo--wa"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
               <div><strong class="kanal__name">WhatsApp</strong><span class="kanal__handle">Direkt aufs Handy</span></div>
@@ -956,7 +1027,7 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
             </div>
             <div class="kanal__stat"><span class="zahl">1:1</span><span class="klein">näher geht’s nicht</span></div>
             <p class="meta">Neues von mir, bevor es auf TikTok landet. Direkter geht’s nicht.</p>
-            <span class="chip chip--offen" data-status="whatsapp">Link folgt</span>
+            <span class="chip chip--ok" data-status="whatsapp">Nur für Auserwählte</span>
           </a></li>
         </ul>
       </div>
@@ -1049,7 +1120,7 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
       <div class="kontakt-gross">
         <p class="mail"><span class="ph">[geschaeftlich@beispiel.de]</span></p>
         <div class="actions">
-          <a class="btn btn--primary" data-kanal="whatsapp" href="#folge-mir"><svg class="ico-wa" aria-hidden="true"><use href="#i-whatsapp"/></svg>Per WhatsApp schreiben</a>
+          <a class="btn btn--primary" data-kanal="whatsapp" href="#denkste"><svg class="ico-wa" aria-hidden="true"><use href="#i-whatsapp"/></svg>Per WhatsApp schreiben</a>
           <a class="btn" data-kanal="tiktok" href="#folge-mir"><svg class="ico-tiktok" aria-hidden="true"><use href="#i-tiktok"/></svg>Auf TikTok kommentieren</a>
         </div>
         <dl class="kontakt-fakten">
@@ -1074,9 +1145,34 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
         <p><span class="ph">[Datenschutzerklärung wird vor der Veröffentlichung ergänzt.]</span></p>
       </div>
     </div>
-    <p class="fuss"><span>Entwurf v5, Stand: 11.12.2026</span><span>Gemacht in Berlin. Mit Meinung.</span></p>
+    <p class="fuss"><span>Entwurf v6, Stand: 11.12.2026</span><span>Gemacht in Berlin. Mit Meinung.</span></p>
   </div>
 </footer>
+
+<!-- WhatsApp-Witz: alle WhatsApp-Knöpfe öffnen dieses Fenster, solange links.whatsapp "#denkste" ist -->
+<div class="denkste" id="denkste" role="dialog" aria-modal="true" aria-labelledby="denkste-titel">
+  <a class="denkste__hinter" href="#folge-mir" tabindex="-1" aria-hidden="true"></a>
+  <div class="denkste__box">
+    <span class="sticker sticker--haha" aria-hidden="true">Haha.</span>
+    <p class="label">Direkt aufs Handy?</p>
+    <h2 class="denkste__titel" id="denkste-titel">Ja, <em>denkste.</em></h2>
+    <div class="chat">
+      <div class="chat__kopf">
+        <span class="chat__avatar" aria-hidden="true"></span>
+        <p><strong>Lani Stoll</strong><span>online</span></p>
+      </div>
+      <div class="chat__verlauf">
+        <p class="blase">Hey Lani, krieg ich deine Nummer?<span class="blase__zeit">09:41<svg role="img" aria-label="gelesen"><use href="#i-haken2"/></svg></span></p>
+        <p class="chat__hinweis">Gelesen. Antwort? Eher nicht.</p>
+      </div>
+    </div>
+    <p class="denkste__text">Meine Nummer gibt’s nicht für einen Klick. Folg mir erstmal auf TikTok, dann sehen wir weiter. Vielleicht.</p>
+    <div class="actions denkste__knoepfe">
+      <a class="btn btn--primary" data-kanal="tiktok" href="#folge-mir"><svg class="ico-tiktok" aria-hidden="true"><use href="#i-tiktok"/></svg>Na gut, dann TikTok</a>
+      <a class="btn denkste__zu" href="#folge-mir">Ich geh ja schon</a>
+    </div>
+  </div>
+</div>
 
 <style id="schrift">
 @font-face {
@@ -1089,11 +1185,12 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
 </style>
 
 <script>
+document.documentElement.classList.add("js");
 /* ================= EINSTELLUNGEN: nur hier etwas eintragen ================= */
 var SEITE = {
   links: {
     tiktok: "https://www.tiktok.com/@lanibrauchtliebe",
-    whatsapp: ""    // Kanal: "https://whatsapp.com/channel/…"  oder Chat: "https://wa.me/49…"
+    whatsapp: "#denkste"  // Witz-Fenster. Echt: Kanal "https://whatsapp.com/channel/…" oder Chat "https://wa.me/49…"
   },
   // Adresse, die die aktuelle Follower-Zahl liefert, z. B. {"follower": 12345, "stand": "2026-12-11"}
   followerQuelle: "",
@@ -1233,16 +1330,44 @@ var FEINER_ZEIGER = window.matchMedia("(hover: hover) and (pointer: fine)");
     var url = L[el.getAttribute("data-kanal")];
     if (!url) return;
     el.setAttribute("href", url);
+    if (url.charAt(0) === "#") return; /* Sprung innerhalb der Seite, z. B. der WhatsApp-Witz */
     el.setAttribute("target", "_blank");
     el.setAttribute("rel", "noopener noreferrer");
   });
   document.querySelectorAll("[data-status]").forEach(function (el) {
-    var ok = !!L[el.getAttribute("data-status")];
-    el.className = "chip " + (ok ? "chip--ok" : "chip--offen");
-    el.textContent = ok ? "Verknüpft" : "Link folgt";
+    var url = L[el.getAttribute("data-status")] || "";
+    el.className = "chip " + (url ? "chip--ok" : "chip--offen");
+    el.textContent = !url ? "Link folgt" : url.charAt(0) === "#" ? "Nur für Auserwählte" : "Verknüpft";
   });
   var m = /tiktok\.com\/@([A-Za-z0-9._]+)/.exec(L.tiktok || "");
   if (m) document.querySelectorAll('[data-handle="tiktok"]').forEach(function (el) { el.textContent = "@" + m[1]; });
+})();
+
+/* WhatsApp-Witz: Fenster „Ja, denkste.“ öffnen und schließen */
+(function () {
+  var box = document.getElementById("denkste");
+  if (!box) return;
+  var ausloeser = null;
+  function auf(e) {
+    if (e) e.preventDefault();
+    ausloeser = e ? e.currentTarget : null;
+    box.classList.add("offen");
+    document.documentElement.classList.add("gesperrt");
+    var zu = box.querySelector(".denkste__zu");
+    if (zu) zu.focus({ preventScroll: true });
+  }
+  function schliessen(e) {
+    if (e) e.preventDefault();
+    box.classList.remove("offen");
+    document.documentElement.classList.remove("gesperrt");
+    if (location.hash === "#denkste" && history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+    if (ausloeser) ausloeser.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('a[href="#denkste"]').forEach(function (a) { a.addEventListener("click", auf); });
+  box.querySelectorAll(".denkste__zu, .denkste__hinter").forEach(function (a) { a.addEventListener("click", schliessen); });
+  box.querySelectorAll('[data-kanal="tiktok"]').forEach(function (a) { a.addEventListener("click", function () { schliessen(); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && box.classList.contains("offen")) schliessen(); });
+  if (location.hash === "#denkste") auf();
 })();
 
 /* TikTok-Follower: aktuelle Zahl laden und hochzählen */

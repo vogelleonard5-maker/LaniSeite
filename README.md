@@ -10,7 +10,7 @@ Die ganze Seite ist eine einzige Datei, `index.html`: HTML, CSS und JavaScript s
 
 ## Versionen
 
-Jede Version ist ein Git-Tag (`v1`, `v2` …) und liegt zusätzlich unverändert in `versionen/`. Was sich jeweils geändert hat, steht in [VERSIONEN.md](VERSIONEN.md).
+Jede Version ist ein Git-Tag (`v1` bis `v6`) und liegt zusätzlich unverändert in `versionen/`. Was sich jeweils geändert hat, steht in [VERSIONEN.md](VERSIONEN.md).
 
 ## Ändern
 
