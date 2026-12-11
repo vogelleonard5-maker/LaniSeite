@@ -1,0 +1,21 @@
+# LaniSeite
+
+Persönliche Webseite von Lani Stoll: Berlin, Herthaseele, Liebe. TikTok: [@lanibrauchtliebe](https://www.tiktok.com/@lanibrauchtliebe)
+
+Die ganze Seite ist eine einzige Datei, `index.html`: HTML, CSS und JavaScript stehen inline, Schrift und Fotos sind eingebettet. Es gibt keine externen Skripte, Schriften oder Tracker.
+
+## Anschauen
+
+`index.html` im Browser öffnen. Wie die Seite am Handy und am Desktop aussieht, zeigen die Bilder in `vorschau/` (zum Beispiel `v6-handy-komplett.jpg` für die ganze Seite am Handy).
+
+## Versionen
+
+Jede Version ist ein Git-Tag (`v1`, `v2` …) und liegt zusätzlich unverändert in `versionen/`. Was sich jeweils geändert hat, steht in [VERSIONEN.md](VERSIONEN.md).
+
+## Ändern
+
+- **Links, Follower-Zahl, Spenden:** ganz unten in `index.html` unter `EINSTELLUNGEN` (`var SEITE = { … }`). Die Seite verteilt die Links selbst auf alle Knöpfe.
+- **WhatsApp:** zeigt absichtlich den Witz „Ja, denkste.“ (`links.whatsapp: "#denkste"`). Für einen echten Kanal oder Chat dort den Link eintragen.
+- **Farben:** oben im Stil unter `:root` (Hertha-Blau `#004D9E`, Weiß, Hellblau, Nachtblau).
+- **Foto:** die Originale liegen in `bilder/`. Die Anleitung steht als Kommentar am Anfang von `<body>`.
+- **Platzhalter** stehen in eckigen Klammern und sind gestrichelt markiert.
