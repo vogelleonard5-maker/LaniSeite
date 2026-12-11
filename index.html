@@ -6,6 +6,20 @@
 <title>Lani (@lanibrauchtliebe) – Berlin, Herthanerin, Liebe</title>
 <meta name="description" content="Du bist nur hier, weil dir mein Kommi nicht passt, wa? Lani aus Berlin: Herthanerin, Liebe, Stadion und ganz viel Meinung.">
 <meta name="theme-color" content="#050F26">
+<!-- Vorschau beim Teilen (WhatsApp, TikTok-Bio, Instagram …). Nach dem Hochladen bei og:image die volle Adresse
+     eintragen (z. B. https://deine-seite.de/teilen.jpg) und og:url ergänzen, siehe ANLEITUNG Punkt 9 -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Lani">
+<meta property="og:title" content="Lani (@lanibrauchtliebe)">
+<meta property="og:description" content="Du bist nur hier, weil dir mein Kommi nicht passt, wa? Berlin, Herthanerin, Liebe.">
+<meta property="og:image" content="teilen.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lani mit rosa Mütze, daneben ihr Spruch: Du bist nur hier, weil dir mein Kommi nicht passt, wa?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FFFFFF'/%3E%3Cstop offset='.5' stop-color='%239CCBFF'/%3E%3Cstop offset='1' stop-color='%232A78E4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23050F26'/%3E%3Cpath fill='url(%23g)' transform='translate(11 11.6) scale(1.75)' d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon-180.png">
 <style>
 /*
   Lani – persönliche Seite. Eine Datei, keine externen Schriften, Skripte oder Tracker.
@@ -354,7 +368,11 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .karte__clip i { display: inline-flex; align-items: center; gap: 0.15rem; font-style: normal; }
 .karte__clip i svg { width: 0.9em; height: 0.9em; }
 .karte__clip a:hover b { color: var(--accent); }
-.stempel { position: absolute; z-index: 4; width: 8rem; height: 8rem; left: -3.4rem; top: 54%; }
+.stempel {
+  position: absolute; z-index: 4; width: 8rem; height: 8rem; left: -3.4rem; top: 54%;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: scale 0.15s;
+}
+.stempel.tipp { scale: 1.12; } /* Easter Egg: jedes Antippen gibt einen kleinen Hüpfer */
 .sticker {
   position: absolute; z-index: 5; display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap;
   padding: 0.55rem 0.95rem; border-radius: 18px 18px 18px 5px;
@@ -581,6 +599,112 @@ main { counter-reset: abschnitt; }
 .stadion-fuss { display: flex; align-items: center; gap: 0.6rem; margin-top: 1.75rem; color: var(--muted); font-size: 1rem; }
 .stadion-fuss svg { width: 1.15rem; height: 1.15rem; flex: none; color: var(--accent); }
 
+/* Quiz: Karte mit Fragen, wird vom Skript gefüllt */
+.quiz-buehne { display: grid; grid-template-columns: minmax(0, 50rem) minmax(0, 1fr); gap: 2rem 3rem; align-items: center; }
+.quiz {
+  position: relative; overflow: hidden; isolation: isolate; display: grid; gap: 1.3rem; min-width: 0;
+  padding: clamp(1.25rem, 3.2vw, 2.4rem); border-radius: 32px; border: 1.5px solid transparent;
+  background:
+    radial-gradient(30rem 16rem at 100% 0%, rgba(var(--blau-rgb), 0.3), transparent 70%) padding-box,
+    linear-gradient(var(--surface-solid), var(--surface-solid)) padding-box,
+    conic-gradient(from var(--winkel), rgba(var(--blau-rgb), 0.95), rgba(var(--glanz2-rgb), 0.8), rgba(var(--glanz-rgb), 0.75), rgba(var(--blau-rgb), 0.95)) border-box;
+}
+.quiz::after {
+  content: "?"; position: absolute; z-index: -1; right: 0.2rem; top: -3.4rem; pointer-events: none;
+  font-family: var(--font-serif); font-style: italic; font-size: 16rem; line-height: 1; color: rgba(var(--glanz-rgb), 0.07);
+}
+.quiz [hidden] { display: none !important; }
+.quiz__inhalt { display: contents; }
+.quiz__ohne { color: var(--muted); }
+.quiz__kopf { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.quiz__zaehler { font-family: var(--font-label); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); }
+.quiz__striche { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; width: min(40%, 12rem); }
+.quiz__striche span { height: 0.35rem; border-radius: 999px; background: rgba(var(--glanz-rgb), 0.16); }
+.quiz__striche .jetzt { background: rgba(var(--glanz-rgb), 0.6); }
+.quiz__striche .richtig { background: linear-gradient(90deg, var(--himmel), var(--eis)); }
+.quiz__striche .falsch { background: repeating-linear-gradient(135deg, rgba(var(--glanz-rgb), 0.55) 0 3px, transparent 3px 6px); }
+.quiz__frage { font-size: clamp(1.75rem, 3.6vw, 2.6rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; max-width: 40rem; }
+.quiz__frage:focus:not(:focus-visible), .quiz__urteil:focus:not(:focus-visible) { outline: none; }
+.quiz__antworten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; }
+.quiz__antwort {
+  font: inherit; cursor: pointer; display: flex; align-items: center; gap: 0.75rem; min-height: 3.75rem; min-width: 0;
+  padding: 0.8rem 1rem 0.8rem 0.8rem; border-radius: 20px; border: 1.5px solid var(--line-strong); text-align: left;
+  background: rgba(0, 0, 0, 0.28); color: var(--fg); font-weight: 700; font-size: 1.05rem; line-height: 1.25;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s, opacity 0.2s;
+}
+.quiz__antwort:hover { transform: translateY(-3px); border-color: var(--accent); }
+.quiz__zeichen {
+  width: 2rem; height: 2rem; border-radius: 50%; flex: none; display: grid; place-items: center;
+  font-family: var(--font-label); font-size: 0.8rem; border: 1px solid var(--line-strong); color: var(--accent);
+}
+.quiz__zeichen svg { width: 1rem; height: 1rem; }
+.quiz__antwort[aria-disabled="true"] { cursor: default; transform: none; }
+.quiz__antwort[aria-disabled="true"]:not(.richtig):not(.falsch) { opacity: 0.4; border-color: var(--line); }
+.quiz__antwort.richtig { background: linear-gradient(100deg, var(--himmel), var(--accent) 55%, var(--eis)); color: var(--dunkel-text); border-color: transparent; }
+.quiz__antwort.richtig .quiz__zeichen { background: var(--dunkel-text); color: var(--eis); border-color: transparent; }
+.quiz__antwort.falsch { border-style: dashed; border-color: var(--accent); color: var(--muted); }
+.quiz__antwort.falsch .quiz__text { text-decoration: line-through; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+.quiz__antwort.falsch .quiz__zeichen { border-style: dashed; }
+.quiz__rueck:empty { position: absolute; }
+.quiz__lani { display: flex; align-items: flex-start; gap: 0.7rem; }
+.quiz__lani-bild { width: 2.5rem; height: 2.5rem; border-radius: 50%; flex: none; background: var(--avatar) center / cover no-repeat, var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-strong); }
+.quiz__blase {
+  padding: 0.65rem 1rem 0.7rem; border-radius: 6px 20px 20px 20px; max-width: 36rem;
+  background: rgba(255, 255, 255, 0.07); border: 1px solid var(--line); font-size: 1.05rem; line-height: 1.4;
+}
+.quiz__blase strong { color: var(--accent); }
+.quiz__weiter { justify-self: start; }
+.quiz__ergebnis { display: flex; align-items: baseline; gap: 0.25rem; font-size: clamp(5rem, 13vw, 8rem); font-weight: 800; letter-spacing: -0.06em; line-height: 0.9; }
+.quiz__ergebnis .verlauf-text { padding-right: 0.04em; }
+.quiz__von { font-size: 0.42em; color: var(--muted); letter-spacing: -0.03em; }
+.quiz__urteil { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.18; max-width: 34rem; }
+.quiz__tipp { color: var(--muted); font-size: 0.95rem; }
+.quiz__tipp a { font-weight: 700; }
+.quiz-seite { display: grid; gap: 1.5rem; justify-items: start; align-content: center; }
+.quiz-seite .sticker { position: relative; }
+.sticker--q1 { --r: 4deg; --d: 0.3s; }
+.sticker--q2 { --r: -3deg; --d: 0.5s; margin-left: 2.5rem; }
+.sticker--q3 { --r: 2deg; --d: 0.7s; margin-left: 0.75rem; }
+
+/* Hall of Fame: Kommentare wie unter einem Clip, ohne Namen */
+.ruhm { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+.ruhm > li { display: grid; min-width: 0; }
+.ruhm__kommi {
+  position: relative; display: grid; gap: 0.8rem; min-width: 0; padding: 1.35rem 1.35rem 1.25rem;
+  border-radius: 24px 24px 24px 6px; border: 1px solid var(--line-strong);
+  background: rgba(11, 29, 68, 0.82); rotate: var(--r, 0deg);
+  box-shadow: 0 24px 50px -24px rgba(var(--blau-rgb), 0.6);
+  transition: rotate 0.3s, translate 0.3s, border-color 0.3s;
+}
+.ruhm > li:nth-child(1) .ruhm__kommi { --r: -1.2deg; }
+.ruhm > li:nth-child(2) .ruhm__kommi { --r: 0.9deg; margin-top: 1.75rem; }
+.ruhm > li:nth-child(3) .ruhm__kommi { --r: -0.5deg; margin-top: 0.6rem; }
+.ruhm__kommi:hover { rotate: 0deg; translate: 0 -4px; border-color: var(--accent); }
+.ruhm__platz {
+  position: absolute; top: -0.85rem; right: 1.1rem; padding: 0.18rem 0.7rem; border-radius: 999px;
+  font-family: var(--font-label); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em;
+  background: linear-gradient(100deg, var(--himmel), var(--accent) 55%, var(--eis)); color: var(--dunkel-text);
+  box-shadow: 0 8px 20px -8px rgba(var(--blau-rgb), 0.9);
+}
+.ruhm__kopf { display: flex; align-items: center; gap: 0.6rem; font-size: 0.875rem; }
+.ruhm__avatar {
+  width: 2.2rem; height: 2.2rem; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: linear-gradient(135deg, #1E4FA8, #0E2147); border: 1px solid var(--line-strong);
+  color: var(--accent); font-weight: 800; font-size: 0.95rem;
+}
+.ruhm__name { font-weight: 750; color: var(--muted); }
+.ruhm__kommi blockquote { margin: 0; font-size: 1.2rem; font-weight: 650; line-height: 1.35; letter-spacing: -0.01em; }
+.ruhm__fuss { display: flex; align-items: center; gap: 1.1rem; font-size: 0.8125rem; font-weight: 650; color: var(--muted); }
+.ruhm__herz { display: inline-flex; align-items: center; gap: 0.35rem; }
+.ruhm__herz svg { width: 1rem; height: 1rem; color: var(--accent); }
+.ruhm__antwort {
+  display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.6rem 0.8rem 0.65rem;
+  border-left: 2px solid var(--accent-strong); border-radius: 0 14px 14px 0; background: rgba(255, 255, 255, 0.05); font-size: 0.95rem; line-height: 1.4;
+}
+.ruhm__lani { width: 1.6rem; height: 1.6rem; border-radius: 50%; flex: none; background: var(--avatar) center / cover no-repeat, var(--accent-soft); box-shadow: 0 0 0 1.5px var(--accent-strong); }
+.ruhm__antwort strong { color: var(--accent); margin-right: 0.3rem; }
+.ruhm-fuss .ico-tiktok { color: var(--fg); }
+
 /* Folge mir */
 .folge-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 3rem 4rem; align-items: center; }
 .kanaele { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
@@ -605,21 +729,40 @@ main { counter-reset: abschnitt; }
 }
 .kanal__pfeil svg { width: 1.05rem; height: 1.05rem; }
 a.kanal:hover .kanal__pfeil { transform: rotate(45deg); background: var(--accent-soft); }
-.clip-knopf {
-  display: flex; align-items: center; gap: 0.9rem; margin-top: 1rem; padding: 0.8rem 0.9rem 0.8rem 0.8rem;
-  border-radius: 22px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); text-decoration: none;
-  transition: border-color 0.2s, transform 0.2s;
+.top3 { display: grid; gap: 0.75rem; max-width: 34rem; margin-top: 1.5rem; }
+.top3__kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.top3__kopf strong { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; }
+.top3__kopf span { font-family: var(--font-label); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.top3__liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+.top3__liste > li { display: grid; min-width: 0; }
+.clip {
+  position: relative; overflow: hidden; isolation: isolate; display: block; aspect-ratio: 3 / 4;
+  border-radius: 18px; border: 1px solid var(--line-strong); color: #FFFFFF; text-decoration: none;
+  box-shadow: 0 18px 40px -20px rgba(var(--blau-rgb), 0.8);
+  transition: transform 0.25s, border-color 0.25s;
 }
-.clip-knopf:hover { border-color: var(--accent); transform: translateY(-2px); }
-.clip-knopf:hover .kanal__pfeil { transform: rotate(45deg); background: var(--accent-soft); }
-.clip-knopf__play {
-  width: 3rem; height: 3rem; border-radius: 50%; flex: none; display: grid; place-items: center; color: var(--dunkel-text);
-  background: linear-gradient(135deg, var(--himmel), var(--eis)); box-shadow: 0 10px 26px -10px rgba(var(--blau-rgb), 0.9);
+.clip:hover { transform: translateY(-4px); border-color: var(--accent); }
+.clip__bild { position: absolute; inset: 0; z-index: -1; background: center / cover no-repeat; }
+.clip__bild::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(5, 15, 38, 0.85), transparent 45%), linear-gradient(to bottom, rgba(5, 15, 38, 0.3), transparent 30%);
 }
-.clip-knopf__play svg { width: 1.3rem; height: 1.3rem; margin-left: 0.15rem; }
-.clip-knopf__text { display: grid; min-width: 0; line-height: 1.3; }
-.clip-knopf__text strong { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.01em; }
-.clip-knopf__text span { font-size: 0.875rem; color: var(--muted); }
+.top3__liste > li:nth-child(1) .clip__bild { background-image: radial-gradient(circle at 70% 20%, rgba(255, 255, 255, 0.35), transparent 55%), linear-gradient(160deg, var(--himmel), var(--accent-strong) 55%, var(--hertha)); }
+.top3__liste > li:nth-child(2) .clip__bild { background-image: radial-gradient(circle at 25% 15%, rgba(var(--glanz-rgb), 0.4), transparent 55%), linear-gradient(160deg, #1E4FA8, #0E2147); }
+.top3__liste > li:nth-child(3) .clip__bild { background-image: linear-gradient(160deg, rgba(5, 15, 38, 0.2), rgba(5, 15, 38, 0.6)), var(--karo), #0C3F94; }
+.clip__platz {
+  position: absolute; top: 0.5rem; left: 0.5rem; padding: 0.08rem 0.42rem; border-radius: 6px;
+  background: #FFFFFF; color: var(--hertha); font-family: var(--font-label); font-size: 0.75rem; font-weight: 800;
+}
+.clip__play {
+  position: absolute; inset: 0; margin: auto; width: 2.9rem; height: 2.9rem; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background 0.2s, scale 0.2s;
+}
+.clip__play svg { width: 1.2rem; height: 1.2rem; margin-left: 0.15rem; }
+.clip:hover .clip__play { background: rgba(255, 255, 255, 0.32); scale: 1.08; }
+.clip__aufrufe { position: absolute; left: 0.55rem; bottom: 0.5rem; display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.9rem; font-weight: 800; letter-spacing: -0.01em; }
+.clip__aufrufe svg { width: 0.72rem; height: 0.72rem; }
 .kanal__stat { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 0.6rem; }
 .kanal__stat .zahl { font-size: 2.4rem; }
 .chip {
@@ -743,9 +886,29 @@ html:not(.js) .denkste:target, .denkste.offen { display: grid; }
   animation: funkenflug 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
 
+/* Konfetti in Blau-Weiß und „Ha Ho He!“ (Easter Egg am Stempel, volle Punktzahl im Quiz) */
+.konfetti-teil {
+  position: fixed; left: 0; top: 0; z-index: 96; width: 0.5rem; height: 0.8rem; margin: -0.4rem 0 0 -0.25rem;
+  border-radius: 2px; pointer-events: none; background: var(--c, var(--accent));
+  box-shadow: 0 0 0 1px rgba(5, 15, 38, 0.25);
+  animation: konfetti 1.7s linear forwards;
+}
+.konfetti-teil.rund { width: 0.55rem; height: 0.55rem; border-radius: 50%; }
+.hahohe {
+  position: fixed; left: 50%; top: 42%; z-index: 95; translate: -50% -50%; pointer-events: none;
+  display: grid; justify-items: center; gap: 0.4rem; width: max-content; max-width: calc(100% - 2rem); text-align: center;
+  padding: 1.1rem 1.7rem 1.25rem; border-radius: 28px;
+  background: rgba(9, 24, 58, 0.94); border: 1.5px solid var(--line-strong);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 30px 80px -20px rgba(var(--blau-rgb), 0.85);
+}
+.hahohe strong { font-size: clamp(2.8rem, 12vw, 4.75rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; padding: 0 0.04em 0.06em; }
+.hahohe span { color: var(--muted); font-size: 0.95rem; font-weight: 650; }
+
 /* Kontakt */
 .kontakt-gross { display: grid; gap: 2rem; }
 .mail { font-size: clamp(1.6rem, 4.6vw, 3.25rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; overflow-wrap: anywhere; }
+.mail a { color: inherit; text-decoration-thickness: 3px; text-decoration-color: var(--accent); text-underline-offset: 0.14em; }
 .kontakt-fakten { margin: 0; display: flex; flex-wrap: wrap; gap: 1rem 3.5rem; }
 .kontakt-fakten dt { font-family: var(--font-label); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
 .kontakt-fakten dd { margin: 0.25rem 0 0; font-weight: 700; font-size: 1.125rem; }
@@ -754,8 +917,26 @@ html:not(.js) .denkste:target, .denkste.offen { display: grid; }
 footer { padding-block: 2.5rem 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
 footer .wrap { display: grid; gap: 1.5rem; }
 footer h2 { font-size: 1rem; color: var(--fg); }
-footer .recht { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
-footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-width: 0; }
+footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); align-items: start; }
+.recht__box { min-width: 0; border: 1px solid var(--line); border-radius: 22px; background: rgba(11, 29, 68, 0.45); }
+.recht__box summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  min-height: 3.25rem; padding: 0.85rem 1.2rem; border-radius: 22px;
+}
+.recht__box summary::-webkit-details-marker { display: none; }
+.recht__box summary::after {
+  content: ""; width: 0.45rem; height: 0.45rem; margin-top: -0.25rem; flex: none;
+  border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg); transition: transform 0.2s, margin 0.2s;
+}
+.recht__box[open] summary::after { margin-top: 0.25rem; transform: rotate(225deg); }
+.recht__box summary:hover h2 { color: var(--accent); }
+.recht__inhalt { display: grid; gap: 0.5rem; padding: 0 1.2rem 1.3rem; line-height: 1.55; overflow-wrap: break-word; }
+.recht__inhalt h3 {
+  margin-top: 0.55rem; font-family: var(--font-label); font-size: 0.6875rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.09em; color: var(--fg); line-height: 1.4;
+}
+.recht__hinweis { padding: 0.55rem 0.8rem; border-radius: 12px; border: 1px dashed var(--open-line); background: var(--open-bg); color: var(--open-fg); font-size: 0.85rem; }
+.recht__stand { font-size: 0.8125rem; }
 .fuss { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
 
 /* ---------- Bewegung (nur wenn erwünscht) ---------- */
@@ -781,6 +962,12 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
 @keyframes wort-an { from { opacity: 0.16; } to { opacity: 1; } }
 @keyframes einblenden { from { opacity: 0; } to { opacity: 1; } }
 @keyframes hochgleiten { from { opacity: 0; transform: translateY(48px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes konfetti {
+  0% { transform: translate(var(--x0), var(--y0)) rotate(0deg); opacity: 1; animation-timing-function: cubic-bezier(0.2, 0.75, 0.4, 1); }
+  32% { transform: translate(calc(var(--x0) + var(--dx) * 0.6), calc(var(--y0) + var(--hoch))) rotate(calc(var(--dreh) * 0.35)); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.6); }
+  80% { opacity: 1; }
+  100% { transform: translate(calc(var(--x0) + var(--dx)), calc(var(--y0) + var(--fall))) rotate(var(--dreh)); opacity: 0; }
+}
 @keyframes funkenflug {
   from { transform: translate(var(--x0), var(--y0)) scale(1); opacity: 1; }
   to { transform: translate(calc(var(--x0) + var(--dx)), calc(var(--y0) + var(--dy))) scale(0.2); opacity: 0; }
@@ -800,7 +987,7 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
   .name__nach { animation: aufziehen 1.1s 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
   .hero__bild { animation: reinzoomen 1.2s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
   .orb { animation: pulsieren 7s ease-in-out infinite; }
-  .rahmen, .kanal, .spenden { animation: drehen 8s linear infinite; }
+  .rahmen, .kanal, .spenden, .quiz { animation: drehen 8s linear infinite; }
   .stempel { animation: kreisen 24s linear infinite; }
   .spenden__stern { animation: kreisen 40s linear infinite; }
   .sticker { animation: pop 0.6s var(--d, 1s) cubic-bezier(0.3, 1.4, 0.5, 1) both, schweben 6s var(--d, 1s) ease-in-out infinite; }
@@ -825,10 +1012,14 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
   .denkste.offen .denkste__box { animation: hochgleiten 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
   .denkste.offen .blase { animation: da 0.4s 0.35s both; }
   .denkste.offen .chat__hinweis { animation: da 0.4s 1.1s both; }
+  .hahohe { animation: pop 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both, weg 0.4s 2.3s forwards; }
+  .quiz__lani { animation: da 0.35s both; }
+  .quiz__weiter { animation: da 0.35s 0.15s both; }
+  .quiz__antwort.richtig .quiz__zeichen, .quiz__antwort.falsch .quiz__zeichen { animation: herzpop 0.45s both; }
   @supports (animation-timeline: view()) {
     .abschnitt .sec-head, .ueber__text > *, .stats > li, .kanaele > li, .kacheln > li, .steckbrief > div,
     .handy-buehne, .koop-cta, .kontakt-gross > *, .zitat blockquote, .zitat figcaption, .betraege, .spenden__wege,
-    .tickets > li, .stadion-fuss, .clip-knopf {
+    .tickets > li, .stadion-fuss, .quiz-buehne, .top3, .ruhm > li, .ruhm-fuss {
       animation: auftauchen linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
@@ -848,12 +1039,17 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
 }
 @media (max-width: 980px) {
   .folge-grid { grid-template-columns: minmax(0, 1fr); }
+  .quiz-buehne { grid-template-columns: minmax(0, 1fr); }
+  .quiz-seite { display: none; }
 }
 @media (max-width: 900px) {
   .steckbrief { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
   .sb--breit { grid-column: 1 / -1; }
   .tickets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tickets > li:last-child { grid-column: 1 / -1; }
+  .ruhm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ruhm > li:last-child { grid-column: 1 / -1; }
+  .ruhm > li:nth-child(n) .ruhm__kommi { margin-top: 0; }
   .ueber { grid-template-columns: minmax(0, 1fr); }
   .ueber .sec-head { position: static; }
 }
@@ -881,6 +1077,7 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
   .name__vor { filter: drop-shadow(0 6px 22px rgba(3, 9, 24, 0.7)); }
   .name__nach { margin-left: 0; -webkit-text-stroke-width: 3px; }
   .name--kurz { font-size: clamp(4.4rem, 26vw, 7.5rem); margin-top: calc(-0.88em - 1.05rem - 3px); }
+  .name { pointer-events: none; } /* Der Stempel unter dem Namen bleibt antippbar (Easter Egg) */
   .hero__profil { display: grid; order: 3; margin-top: 1rem; gap: 0.8rem; animation-delay: 0.3s; }
   .hero__handle { display: flex; }
   .zahlen { max-width: none; }
@@ -994,6 +1191,38 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
   .handy-buehne { display: none; }
   .kanal { padding: 1.25rem; gap: 0.9rem; }
   .kanal__stat .zahl { font-size: 2rem; }
+  .top3 { max-width: none; margin-top: 1.25rem; gap: 0.6rem; }
+  .top3__liste { gap: 0.5rem; }
+  .clip { border-radius: 14px; }
+  .clip__play { width: 2.5rem; height: 2.5rem; }
+  .clip__play svg { width: 1.05rem; height: 1.05rem; }
+  .clip__aufrufe { font-size: 0.8125rem; left: 0.45rem; bottom: 0.4rem; }
+
+  /* Quiz: Antworten untereinander */
+  .quiz { border-radius: 26px; padding: 1.15rem 1.1rem 1.25rem; gap: 1.05rem; }
+  .quiz::after { font-size: 11rem; top: -2.4rem; right: -0.2rem; }
+  .quiz__frage { font-size: 1.65rem; }
+  .quiz__antworten { grid-template-columns: minmax(0, 1fr); gap: 0.55rem; }
+  .quiz__antwort { min-height: 3.4rem; font-size: 1rem; padding: 0.65rem 0.9rem 0.65rem 0.7rem; border-radius: 18px; }
+  .quiz__antwort:hover { transform: none; }
+  .quiz__blase { font-size: 1rem; }
+  .quiz__weiter { justify-self: stretch; }
+  .quiz__knoepfe .btn { flex: 1 1 0; min-width: 0; }
+  .quiz__ergebnis { font-size: 5.25rem; }
+  .quiz__urteil { font-size: 1.55rem; }
+
+  /* Hall of Fame zum Wischen */
+  .ruhm {
+    display: flex; gap: 0.8rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; align-items: stretch;
+    margin-inline: calc(-1 * var(--rand-l)) calc(-1 * var(--rand-r));
+    padding: 1.1rem var(--rand-r) 1.25rem var(--rand-l); scroll-padding-inline: var(--rand-l);
+    scrollbar-width: none;
+  }
+  .ruhm::-webkit-scrollbar { display: none; }
+  .ruhm > li { flex: 0 0 min(84%, 20rem); scroll-snap-align: start; animation: none; }
+  .ruhm > li:nth-child(n) .ruhm__kommi { rotate: 0deg; margin-top: 0; }
+  .ruhm__kommi { padding: 1.2rem 1.15rem 1.1rem; }
+  .ruhm__kommi blockquote { font-size: 1.1rem; }
 
   /* Kooperationen zum Wischen */
   .kacheln {
@@ -1034,11 +1263,18 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
   1) LINKS, FOLLOWER-ZAHL UND SPENDEN stehen gesammelt ganz unten im Skript unter
      "EINSTELLUNGEN" (var SEITE = { … }). Nur dort eintragen, die Seite verteilt sie selbst:
        - links.tiktok:    z. B. "https://www.tiktok.com/@benutzername"
-       - links.whatsapp:  zurzeit "#denkste" = Witz-Fenster „Ja, denkste.“ statt echtem Kontakt.
-                          Später echt: Kanal ("https://whatsapp.com/channel/…") oder Chat ("https://wa.me/49…")
+       - links.whatsapp:  Knopf „Nachricht“ und die Leiste unten. Zurzeit "#denkste" = Witz-Fenster
+                          „Ja, denkste.“ statt echtem Kontakt. Echt wäre ein Chat ("https://wa.me/49…").
+       - links.whatsappKanal: Link zum WhatsApp-Kanal ("https://whatsapp.com/channel/…"). Gilt für die
+                          Kanal-Kachel unter „Folge mir“ und das WhatsApp-Symbol oben. Leer: auch dort der Witz.
        - links.topclip:   direkter Link zum Top-Clip (zurzeit der Clip mit 658,5K Aufrufen).
                           Neuer Top-Clip: Link hier tauschen und nach "658,5K" suchen.
                           Leer: Alle Top-Clip-Links führen zum TikTok-Profil.
+       - links.clip2 / links.clip3: Links zu Platz 2 (192,7K) und Platz 3 (144,8K) der Top 3.
+                          Leer: TikTok-Profil, dort sind die Clips angepinnt.
+       - clipBilder:      Vorschaubilder der Top 3, z. B. "clip1.jpg" (Hochformat 3:4, neben die Seite legen).
+                          Leer: farbige Kacheln.
+       - mail:            geschäftliche E-Mail. Erscheint dann unter Kontakt und im Impressum als Link.
        - followerQuelle:  Adresse, die {"follower": 29100, "likes": 946200, "stand": "2026-12-11"} liefert.
                           Solange sie leer ist, gelten die Zahlen, die fest im HTML stehen
                           (29,1K Follower, 946,2K Likes, Top-Clip 658,5K, Stand 11.12.2026).
@@ -1065,6 +1301,25 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
      und Orte kommender Spiele und Fahrten. Fotos und Clips lieber hinterher posten.
      Fürs Impressum eine Geschäftsadresse statt der Wohnadresse nutzen (z. B. über einen
      Impressum-Service) und vor dem Start prüfen lassen.
+
+  7) QUIZ: Fragen und Lanis Reaktionen stehen im Skript unter "var QUIZ". Jede Antwort ist
+     ["Antwort", "Lanis Reaktion", true] – das true steht nur bei der richtigen. Die Sprüche fürs
+     Ergebnis stehen darunter in QUIZ_URTEIL.
+
+  8) HALL OF FAME: Die drei Kommentare stehen im Abschnitt id="kommis" als Platzhalter in eckigen
+     Klammern. Nur den Text übernehmen, keine Namen und keine Profilbilder.
+
+  9) TEILEN UND MEDIAKIT: teilen.jpg (Vorschau beim Teilen, 1200 × 630), icon-180.png (Symbol auf dem
+     Home-Bildschirm) und mediakit.pdf liegen neben dieser Datei und gehören mit auf den Server.
+     Nach dem Hochladen oben im <head> bei og:image die volle Adresse eintragen
+     (z. B. "https://deine-seite.de/teilen.jpg") und <meta property="og:url" content="https://…"> ergänzen.
+     Neu erstellen: vorlagen/teilen.html und vorlagen/mediakit.html im Browser öffnen. Das Mediakit
+     über Drucken → „Als PDF speichern“ (A4, Ränder: keine, Hintergrundgrafiken an).
+
+ 10) IMPRESSUM UND DATENSCHUTZ: Entwürfe ganz unten in der Fußzeile. Platzhalter ausfüllen
+     (Geschäftsadresse statt Wohnadresse), Hoster eintragen und vor dem Start prüfen lassen.
+
+ 11) EASTER EGG: Fünfmal schnell auf den runden Stempel am Foto tippen.
 -->
 
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -1082,6 +1337,9 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
   <symbol id="i-video" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></g></symbol>
   <symbol id="i-ort" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></g></symbol>
   <symbol id="i-saltire" viewBox="0 0 30 18"><rect width="30" height="18" fill="#005EB8"/><path d="M0 0L30 18M30 0L0 18" stroke="#FFFFFF" stroke-width="3.4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v11.5M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-haken" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="i-kreuz" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
 </svg>
 
 <div class="fortschritt" aria-hidden="true"></div>
@@ -1093,12 +1351,13 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
 <header class="nav">
   <div class="nav__in">
     <a class="nav__brand" href="#inhalt"><span class="verlauf-text">Lani</span></a>
-    <span class="nav__entwurf" title="Version 10 vom 11.12.2026. Inhalte in eckigen Klammern sind Platzhalter"><span class="nav__entwurf-wort">Entwurf </span>v10</span>
+    <span class="nav__entwurf" title="Version 11 vom 11.12.2026. Inhalte in eckigen Klammern sind Platzhalter"><span class="nav__entwurf-wort">Entwurf </span>v11</span>
     <nav class="nav__links" aria-label="Hauptnavigation">
       <ul class="snav">
         <li><a href="#steckbrief">Steckbrief</a></li>
         <li><a href="#ueber-mich">Über mich</a></li>
         <li><a href="#stadion">Stadion</a></li>
+        <li><a href="#quiz">Quiz</a></li>
         <li><a href="#folge-mir">Folge mir</a></li>
         <li><a href="#kooperationen">Kooperationen</a></li>
         <li><a href="#unterstuetzen">Unterstützen</a></li>
@@ -1107,7 +1366,7 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
     </nav>
     <div class="nav__apps">
       <a class="app-rund" data-kanal="tiktok" href="#folge-mir" aria-label="Lani auf TikTok"><svg class="ico-tiktok" aria-hidden="true"><use href="#i-tiktok"/></svg></a>
-      <a class="app-rund" data-kanal="whatsapp" href="#denkste" aria-label="Lani auf WhatsApp"><svg class="ico-wa" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+      <a class="app-rund" data-kanal="whatsappKanal" href="#denkste" aria-label="Lanis WhatsApp-Kanal"><svg class="ico-wa" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
     </div>
     <details class="menu" id="menu">
       <summary>Menü</summary>
@@ -1116,6 +1375,7 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
           <li><a href="#steckbrief">Steckbrief</a></li>
           <li><a href="#ueber-mich">Über mich</a></li>
           <li><a href="#stadion">Stadion</a></li>
+          <li><a href="#quiz">Quiz</a></li>
           <li><a href="#folge-mir">Folge mir</a></li>
           <li><a href="#kooperationen">Kooperationen</a></li>
           <li><a href="#unterstuetzen">Unterstützen</a></li>
@@ -1305,13 +1565,34 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
     </div>
   </section>
 
+  <section class="abschnitt" id="quiz" data-wort="QUIZ" aria-labelledby="h-quiz">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label"><span class="nr" aria-hidden="true"></span>Quiz</p>
+        <h2 id="h-quiz">Wie gut kennst du <em>Lani?</em></h2>
+        <p>Fünf Fragen. Wer den Steckbrief gelesen hat, ist klar im Vorteil. Wer nur wegen dem Kommi hier ist, eher nicht.</p>
+      </div>
+      <div class="quiz-buehne">
+        <div class="quiz" id="quiz-karte">
+          <!-- Wird vom Skript gefüllt (Fragen unter "var QUIZ"). Ohne Skript bleibt dieser Satz stehen -->
+          <p class="quiz__ohne">Das Quiz braucht JavaScript. Bis dahin: Lies den <a href="#steckbrief">Steckbrief</a>, da steht alles drin.</p>
+        </div>
+        <div class="quiz-seite" aria-hidden="true">
+          <span class="sticker sticker--q1">Kein Googeln.</span>
+          <span class="sticker sticker--q2">Ich merk, wenn du schummelst.</span>
+          <span class="sticker sticker--q3">Spickzettel? Scroll hoch.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="abschnitt" id="folge-mir" data-wort="FOLG MIR" aria-labelledby="h-folge">
     <div class="wrap folge-grid">
       <div>
         <div class="sec-head">
           <p class="label"><span class="nr" aria-hidden="true"></span>Folge mir</p>
           <h2 id="h-folge">Hier wird’s <em>laut.</em></h2>
-          <p>Outfits, Musik, Stadion und ganz viel Meinung gibt’s auf TikTok. Alles, was zu schnell für TikTok ist, kommt per WhatsApp.</p>
+          <p>Outfits, Musik, Stadion und ganz viel Meinung gibt’s auf TikTok. Alles, was zu schnell für TikTok ist, kommt in meinen WhatsApp-Kanal.</p>
         </div>
         <ul class="kanaele">
           <li><a class="kachel kanal" data-kanal="tiktok" href="#folge-mir">
@@ -1324,22 +1605,40 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
             <p class="meta">Hier passiert’s. Schau rein und beschwer dich in den Kommis.</p>
             <span class="chip chip--ok" data-status="tiktok">Verknüpft</span>
           </a></li>
-          <li><a class="kachel kanal" data-kanal="whatsapp" href="#denkste">
+          <li><a class="kachel kanal" data-kanal="whatsappKanal" href="#denkste">
             <div class="kanal__kopf">
               <span class="kanal__logo kanal__logo--wa"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
-              <div><strong class="kanal__name">WhatsApp</strong><span class="kanal__handle">Direkt aufs Handy</span></div>
+              <div><strong class="kanal__name">WhatsApp</strong><span class="kanal__handle">Mein Kanal</span></div>
               <span class="kanal__pfeil" aria-hidden="true"><svg><use href="#i-pfeil"/></svg></span>
             </div>
-            <div class="kanal__stat"><span class="zahl">1:1</span><span class="klein">näher geht’s nicht</span></div>
-            <p class="meta">Neues von mir, bevor es auf TikTok landet. Direkter geht’s nicht.</p>
-            <span class="chip chip--ok" data-status="whatsapp">Nur für Auserwählte</span>
+            <div class="kanal__stat"><span class="zahl">Zuerst</span><span class="klein">bevor’s auf TikTok landet</span></div>
+            <p class="meta">Für alles, was zu schnell für TikTok ist. Deine Nummer bleibt privat. Meine auch.</p>
+            <span class="chip chip--ok" data-status="whatsappKanal">Nur für Auserwählte</span>
           </a></li>
         </ul>
-        <a class="clip-knopf" data-kanal="topclip" href="#folge-mir">
-          <span class="clip-knopf__play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-          <span class="clip-knopf__text"><strong>Top-Clip ansehen</strong><span>658,5K Aufrufe</span></span>
-          <span class="kanal__pfeil" aria-hidden="true"><svg><use href="#i-pfeil"/></svg></span>
-        </a>
+        <div class="top3">
+          <p class="top3__kopf"><strong>Meine Top 3</strong><span>nach Aufrufen</span></p>
+          <ol class="top3__liste">
+            <li><a class="clip" data-kanal="topclip" href="#folge-mir" aria-label="Platz 1: Clip mit 658,5K Aufrufen auf TikTok ansehen">
+              <span class="clip__bild" data-cover="topclip" aria-hidden="true"></span>
+              <span class="clip__platz" aria-hidden="true">#1</span>
+              <span class="clip__play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              <span class="clip__aufrufe" aria-hidden="true"><svg><use href="#i-play"/></svg>658,5K</span>
+            </a></li>
+            <li><a class="clip" data-kanal="clip2" href="#folge-mir" aria-label="Platz 2: Clip mit 192,7K Aufrufen auf TikTok ansehen">
+              <span class="clip__bild" data-cover="clip2" aria-hidden="true"></span>
+              <span class="clip__platz" aria-hidden="true">#2</span>
+              <span class="clip__play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              <span class="clip__aufrufe" aria-hidden="true"><svg><use href="#i-play"/></svg>192,7K</span>
+            </a></li>
+            <li><a class="clip" data-kanal="clip3" href="#folge-mir" aria-label="Platz 3: Clip mit 144,8K Aufrufen auf TikTok ansehen">
+              <span class="clip__bild" data-cover="clip3" aria-hidden="true"></span>
+              <span class="clip__platz" aria-hidden="true">#3</span>
+              <span class="clip__play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              <span class="clip__aufrufe" aria-hidden="true"><svg><use href="#i-play"/></svg>144,8K</span>
+            </a></li>
+          </ol>
+        </div>
       </div>
       <div class="handy-buehne" aria-hidden="true">
         <div class="handy">
@@ -1362,6 +1661,40 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="kommis" data-wort="KOMMIS" aria-labelledby="h-kommis">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="label"><span class="nr" aria-hidden="true"></span>Hall of Fame</p>
+        <h2 id="h-kommis">Die besten Kommis. <em>Über mich.</em></h2>
+        <p>Ihr schreibt, ich lese alles. Hier landen die besten Kommentare unter meinen Clips. Namen lass ich weg, ich bin ja nicht so.</p>
+      </div>
+      <ol class="ruhm">
+        <li><article class="ruhm__kommi" aria-label="Platz 1">
+          <span class="ruhm__platz" aria-hidden="true">#1</span>
+          <p class="ruhm__kopf"><span class="ruhm__avatar" aria-hidden="true">?</span><span class="ruhm__name">Jemand aus den Kommis</span></p>
+          <blockquote><p><span class="ph">[Bester Kommentar unter einem Clip]</span></p></blockquote>
+          <p class="ruhm__fuss"><span class="ruhm__herz"><svg aria-hidden="true"><use href="#i-herz-voll"/></svg><span class="ph">[Likes]</span></span><span aria-hidden="true">Antworten</span></p>
+          <p class="ruhm__antwort"><span class="ruhm__lani" aria-hidden="true"></span><span><strong>Lani</strong><span class="ph">[Deine Antwort darauf, falls es eine gab]</span></span></p>
+        </article></li>
+        <li><article class="ruhm__kommi" aria-label="Platz 2">
+          <span class="ruhm__platz" aria-hidden="true">#2</span>
+          <p class="ruhm__kopf"><span class="ruhm__avatar" aria-hidden="true">?</span><span class="ruhm__name">Jemand aus den Kommis</span></p>
+          <blockquote><p><span class="ph">[Zweitbester Kommentar]</span></p></blockquote>
+          <p class="ruhm__fuss"><span class="ruhm__herz"><svg aria-hidden="true"><use href="#i-herz-voll"/></svg><span class="ph">[Likes]</span></span><span aria-hidden="true">Antworten</span></p>
+          <p class="ruhm__antwort"><span class="ruhm__lani" aria-hidden="true"></span><span><strong>Lani</strong><span class="ph">[Deine Antwort darauf, falls es eine gab]</span></span></p>
+        </article></li>
+        <li><article class="ruhm__kommi" aria-label="Platz 3">
+          <span class="ruhm__platz" aria-hidden="true">#3</span>
+          <p class="ruhm__kopf"><span class="ruhm__avatar" aria-hidden="true">?</span><span class="ruhm__name">Jemand aus den Kommis</span></p>
+          <blockquote><p><span class="ph">[Drittbester Kommentar]</span></p></blockquote>
+          <p class="ruhm__fuss"><span class="ruhm__herz"><svg aria-hidden="true"><use href="#i-herz-voll"/></svg><span class="ph">[Likes]</span></span><span aria-hidden="true">Antworten</span></p>
+          <p class="ruhm__antwort"><span class="ruhm__lani" aria-hidden="true"></span><span><strong>Lani</strong><span class="ph">[Deine Antwort darauf, falls es eine gab]</span></span></p>
+        </article></li>
+      </ol>
+      <p class="stadion-fuss ruhm-fuss"><svg class="ico-tiktok" aria-hidden="true"><use href="#i-tiktok"/></svg><span>Du willst hier rein? Dann schreib was Gutes unter meine Clips. Beleidigungen zählen nicht, die sind zu einfach.</span></p>
     </div>
   </section>
 
@@ -1391,7 +1724,7 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
       </ul>
       <div class="actions koop-cta">
         <a class="btn btn--primary" href="#kontakt">Anfrage stellen</a>
-        <span class="btn btn--offen">Mediakit als PDF folgt</span>
+        <a class="btn" href="mediakit.pdf" download="Lani-Mediakit.pdf"><svg aria-hidden="true"><use href="#i-download"/></svg>Mediakit als PDF</a>
       </div>
     </div>
   </section>
@@ -1428,7 +1761,7 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
         <p>Für Kooperationen, Presse und alles, was nicht in einen Kommentar passt.</p>
       </div>
       <div class="kontakt-gross">
-        <p class="mail"><span class="ph">[geschaeftlich@beispiel.de]</span></p>
+        <p class="mail" data-mail data-betreff="Kooperation mit Lani"><span class="ph">[geschaeftlich@beispiel.de]</span></p>
         <div class="actions">
           <a class="btn btn--primary" data-kanal="tiktok" href="#folge-mir"><svg class="ico-tiktok" aria-hidden="true"><use href="#i-tiktok"/></svg>Auf TikTok kommentieren</a>
         </div>
@@ -1445,16 +1778,39 @@ footer .recht > div { display: grid; align-content: start; gap: 0.4rem; min-widt
 <footer>
   <div class="wrap">
     <div class="recht">
-      <div id="impressum">
-        <h2>Impressum</h2>
-        <p><span class="ph">[Name, ladungsfähige Anschrift und E-Mail. Für die Privatsphäre eine Geschäftsadresse statt der Wohnadresse, z. B. über einen Impressum-Service. Wird vor der Veröffentlichung ergänzt und geprüft.]</span></p>
-      </div>
-      <div id="datenschutz">
-        <h2>Datenschutz</h2>
-        <p><span class="ph">[Datenschutzerklärung wird vor der Veröffentlichung ergänzt.]</span></p>
-      </div>
+      <details class="recht__box" id="impressum">
+        <summary><h2>Impressum</h2></summary>
+        <div class="recht__inhalt">
+          <p class="recht__hinweis">Entwurf: vor der Veröffentlichung ausfüllen und kurz prüfen lassen. Für die Privatsphäre eine Geschäftsadresse statt der Wohnadresse, z. B. über einen Impressum-Service.</p>
+          <h3>Angaben gemäß § 5 DDG</h3>
+          <p><span class="ph">[Vorname Nachname]</span><br><span class="ph">[c/o Impressum-Service, Straße und Hausnummer]</span><br><span class="ph">[PLZ Ort]</span></p>
+          <h3>Kontakt</h3>
+          <p>E-Mail: <span data-mail><span class="ph">[geschaeftlich@beispiel.de]</span></span></p>
+          <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
+          <p><span class="ph">[Vorname Nachname, Anschrift wie oben]</span></p>
+        </div>
+      </details>
+      <details class="recht__box" id="datenschutz">
+        <summary><h2>Datenschutz</h2></summary>
+        <div class="recht__inhalt">
+          <p class="recht__hinweis">Entwurf: Hoster und Angaben ergänzen und vor der Veröffentlichung prüfen lassen.</p>
+          <h3>Kurz gesagt</h3>
+          <p>Diese Seite setzt keine Cookies, nutzt kein Tracking und keine Analyse-Tools und lädt nichts von fremden Servern. Schrift, Bilder und Skripte liegen auf der Seite selbst. Das Quiz und alle Spielereien laufen nur in deinem Browser, gespeichert wird nichts.</p>
+          <h3>Verantwortlich</h3>
+          <p><span class="ph">[Vorname Nachname, Anschrift wie im Impressum]</span>, E-Mail: <span data-mail><span class="ph">[geschaeftlich@beispiel.de]</span></span></p>
+          <h3>Hosting und Server-Logfiles</h3>
+          <p>Damit die Seite bei dir ankommt, verarbeitet der Hoster <span class="ph">[Name und Anschrift des Hosters]</span> technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit, aufgerufene Seite und Browser. Das dient dem sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Die Logfiles werden nach <span class="ph">[Speicherdauer laut Hoster]</span> gelöscht. Mit dem Hoster besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO).</p>
+          <h3>Kontakt per E-Mail</h3>
+          <p>Wenn du mir schreibst, verarbeite ich deine Angaben, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b DSGVO bei Kooperationsanfragen, sonst lit. f). Ich lösche die Nachricht, wenn alles erledigt ist und keine Aufbewahrungspflicht besteht.</p>
+          <h3>Links zu TikTok, WhatsApp und Zahlungsanbietern</h3>
+          <p>Das sind normale Links. Erst wenn du draufklickst, verlässt du diese Seite, und es gelten die Datenschutzregeln des jeweiligen Anbieters. Vorher wird nichts an sie übertragen.</p>
+          <h3>Deine Rechte</h3>
+          <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit sowie ein Widerspruchsrecht (Art. 15 bis 18, 20 und 21 DSGVO). Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), z. B. bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit.</p>
+          <p class="recht__stand">Stand: 11.12.2026 (Entwurf)</p>
+        </div>
+      </details>
     </div>
-    <p class="fuss"><span>Entwurf v10, Stand: 11.12.2026</span><span>Gemacht in Berlin. Mit Meinung.</span></p>
+    <p class="fuss"><span>Entwurf v11, Stand: 11.12.2026</span><span>Gemacht in Berlin. Mit Meinung.</span></p>
   </div>
 </footer>
 
@@ -1508,8 +1864,14 @@ var SEITE = {
   links: {
     tiktok: "https://www.tiktok.com/@lanibrauchtliebe",
     topclip: "https://www.tiktok.com/@lanibrauchtliebe/video/7624186860033625376",  // Top-Clip (658,5K). Leer: TikTok-Profil
-    whatsapp: "#denkste"  // Witz-Fenster. Echt: Kanal "https://whatsapp.com/channel/…" oder Chat "https://wa.me/49…"
+    clip2: "",             // Platz 2 der Top 3 (192,7K). Leer: TikTok-Profil
+    clip3: "",             // Platz 3 der Top 3 (144,8K). Leer: TikTok-Profil
+    whatsapp: "#denkste",  // Knopf „Nachricht“ und Leiste unten: Witz-Fenster. Echt wäre ein Chat "https://wa.me/49…"
+    whatsappKanal: ""      // WhatsApp-Kanal "https://whatsapp.com/channel/…". Leer: auch dort der Witz
   },
+  mail: "",                // geschäftliche E-Mail, z. B. "kooperation@beispiel.de" (Kontakt und Impressum)
+  // Vorschaubilder der Top 3 (Hochformat 3:4), z. B. "clip1.jpg". Leer: farbige Kacheln
+  clipBilder: { topclip: "", clip2: "", clip3: "" },
   // Adresse, die aktuelle TikTok-Zahlen liefert, z. B. {"follower": 29100, "likes": 946200, "stand": "2026-12-11"}
   // Leer: Es bleiben die Zahlen aus dem HTML (Stand 11.12.2026)
   followerQuelle: "",
@@ -1523,6 +1885,27 @@ var SEITE = {
 
 var RUHE = window.matchMedia("(prefers-reduced-motion: reduce)");
 var FEINER_ZEIGER = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+/* Konfetti in Blau-Weiß, z. B. konfetti(x, y, 46). Bei "Bewegung reduzieren" gibt es keins */
+function konfetti(x0, y0, anzahl) {
+  if (RUHE.matches) return;
+  var farben = ["#FFFFFF", "#9CCBFF", "#2A78E4", "#004D9E", "#EAF3FF"];
+  var breite = Math.min(280, window.innerWidth * 0.46);
+  for (var i = 0; i < anzahl; i++) {
+    var s = document.createElement("span");
+    s.className = "konfetti-teil" + (i % 3 === 0 ? " rund" : "");
+    s.style.setProperty("--x0", x0.toFixed(1) + "px");
+    s.style.setProperty("--y0", y0.toFixed(1) + "px");
+    s.style.setProperty("--dx", ((Math.random() * 2 - 1) * breite).toFixed(1) + "px");
+    s.style.setProperty("--hoch", (-(80 + Math.random() * 200)).toFixed(1) + "px");
+    s.style.setProperty("--fall", (120 + Math.random() * 260).toFixed(1) + "px");
+    s.style.setProperty("--dreh", ((Math.random() * 2 - 1) * 720).toFixed(0) + "deg");
+    s.style.setProperty("--c", farben[i % farben.length]);
+    s.style.animationDuration = (1.3 + Math.random() * 0.8).toFixed(2) + "s";
+    document.body.appendChild(s);
+    setTimeout(function (el) { return function () { el.remove(); }; }(s), 2300);
+  }
+}
 
 /* Hintergrund: weiche Lichtpunkte in Hellblau, Weiß und Himmelblau, die langsam aufsteigen */
 (function () {
@@ -1642,12 +2025,17 @@ var FEINER_ZEIGER = window.matchMedia("(hover: hover) and (pointer: fine)");
   Object.keys(karte).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
 })();
 
-/* App-Links (TikTok, WhatsApp) überall auf der Seite setzen */
+/* App-Links (TikTok, WhatsApp, Clips) überall auf der Seite setzen */
 (function () {
   var L = SEITE.links;
+  function adresse(kanal) {
+    if (L[kanal]) return L[kanal];
+    if (kanal === "whatsappKanal") return L.whatsapp || "";  /* noch kein Kanal: Witz-Fenster */
+    if (kanal === "topclip" || /^clip\d$/.test(kanal)) return L.tiktok || "";  /* Clip ohne eigenen Link: Profil, dort ist er angepinnt */
+    return "";
+  }
   document.querySelectorAll("[data-kanal]").forEach(function (el) {
-    var kanal = el.getAttribute("data-kanal");
-    var url = L[kanal] || (kanal === "topclip" ? L.tiktok : ""); /* Top-Clip ohne eigenen Link: Profil, dort ist er angepinnt */
+    var url = adresse(el.getAttribute("data-kanal"));
     if (!url) return;
     el.setAttribute("href", url);
     if (url.charAt(0) === "#") return; /* Sprung innerhalb der Seite, z. B. der WhatsApp-Witz */
@@ -1655,12 +2043,43 @@ var FEINER_ZEIGER = window.matchMedia("(hover: hover) and (pointer: fine)");
     el.setAttribute("rel", "noopener noreferrer");
   });
   document.querySelectorAll("[data-status]").forEach(function (el) {
-    var url = L[el.getAttribute("data-status")] || "";
+    var url = adresse(el.getAttribute("data-status"));
     el.className = "chip " + (url ? "chip--ok" : "chip--offen");
     el.textContent = !url ? "Link folgt" : url.charAt(0) === "#" ? "Nur für Auserwählte" : "Verknüpft";
   });
+  var bilder = SEITE.clipBilder || {};
+  document.querySelectorAll("[data-cover]").forEach(function (el) {
+    var bild = bilder[el.getAttribute("data-cover")];
+    if (bild) el.style.backgroundImage = 'url("' + String(bild).replace(/["\\]/g, "") + '")';
+  });
   var m = /tiktok\.com\/@([A-Za-z0-9._]+)/.exec(L.tiktok || "");
   if (m) document.querySelectorAll('[data-handle="tiktok"]').forEach(function (el) { el.textContent = "@" + m[1]; });
+})();
+
+/* Geschäftliche E-Mail unter Kontakt und im Impressum einsetzen */
+(function () {
+  var mail = String(SEITE.mail || "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return;
+  document.querySelectorAll("[data-mail]").forEach(function (el) {
+    var a = document.createElement("a");
+    var betreff = el.getAttribute("data-betreff");
+    a.href = "mailto:" + mail + (betreff ? "?subject=" + encodeURIComponent(betreff) : "");
+    a.textContent = mail;
+    el.textContent = "";
+    el.appendChild(a);
+  });
+})();
+
+/* Impressum und Datenschutz aufklappen, wenn ein Link oder die Adresse auf sie zeigt */
+(function () {
+  function aufklappen() {
+    var id = location.hash.slice(1);
+    if (id !== "impressum" && id !== "datenschutz") return;
+    var box = document.getElementById(id);
+    if (box && !box.open) { box.open = true; box.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", aufklappen);
+  aufklappen();
 })();
 
 /* WhatsApp-Witz: Fenster „Ja, denkste.“ öffnen und schließen */
@@ -1884,6 +2303,215 @@ var FEINER_ZEIGER = window.matchMedia("(hover: hover) and (pointer: fine)");
     });
   }, { threshold: 0.6 });
   els.forEach(function (el) { io.observe(el); });
+})();
+/* Easter Egg: fünfmal schnell auf den Stempel am Foto tippen. Ha Ho He, Hertha BSC! */
+(function () {
+  var stempel = document.querySelector(".hero .stempel");
+  if (!stempel) return;
+  var zahl = 0, zuletzt = 0, toast = null;
+  stempel.addEventListener("click", function () {
+    var jetzt = Date.now();
+    zahl = jetzt - zuletzt < 1200 ? zahl + 1 : 1;
+    zuletzt = jetzt;
+    stempel.classList.add("tipp");
+    setTimeout(function () { stempel.classList.remove("tipp"); }, 140);
+    if (zahl < 5) return;
+    zahl = 0;
+    var r = stempel.getBoundingClientRect();
+    konfetti(r.left + r.width / 2, r.top + r.height / 2, 46);
+    if (toast) toast.remove();
+    var t = toast = document.createElement("div");
+    t.className = "hahohe";
+    t.setAttribute("role", "status");
+    t.innerHTML = '<strong class="verlauf-text">Ha Ho He!</strong><span>Hertha BSC. Du hast den Stempel gefunden.</span>';
+    document.body.appendChild(t);
+    setTimeout(function () { t.remove(); if (toast === t) toast = null; }, 2800);
+  });
+})();
+
+/* Quiz „Wie gut kennst du Lani?“. Jede Antwort: ["Antwort", "Lanis Reaktion", true bei der richtigen] */
+var QUIZ = [
+  { frage: "Welches Sternzeichen hat Lani?", antworten: [
+    ["Jungfrau", "Widder. Und ja, das erklärt einiges."],
+    ["Widder", "Widder. Erklärt einiges.", true],
+    ["Skorpion", "Widder. Und ja, das erklärt einiges."]
+  ] },
+  { frage: "Wo wohnt Lanis zweites Herz?", antworten: [
+    ["Mallorca", "Mallorca? Nee. Schottland natürlich."],
+    ["München", "München? Raus hier. Schottland natürlich."],
+    ["Schottland", "Schottland. Aye.", true]
+  ] },
+  { frage: "Was ist Lanis Superkraft?", antworten: [
+    ["Das letzte Wort haben", "Das letzte Wort hab ich sowieso.", true],
+    ["Pünktlich sein", "Pünktlich? Netter Versuch. Das letzte Wort haben."],
+    ["Leise sein", "Leise? Ich? Der war gut. Das letzte Wort haben."]
+  ] },
+  { frage: "Was verliert Lani nie?", antworten: [
+    ["Ihre Stimme", "Die verlier ich ständig, im Stadion. Diskussionen nie."],
+    ["Eine Diskussion", "Diskussionen verlier ich nie. Nur meine Stimme.", true],
+    ["Den Überblick", "Den auch nicht. Gemeint war aber: eine Diskussion."]
+  ] },
+  { frage: "Wo sitzt Lani im Stadion?", antworten: [
+    ["Haupttribüne", "Sitzen? Nie. Ich steh. Wo genau, verrat ich nicht."],
+    ["VIP-Loge", "VIP-Loge? Ich bin doch nicht zum Sekttrinken da."],
+    ["Sitzen? Nie.", "Genau. Und den Block verrat ich trotzdem nicht.", true]
+  ] }
+];
+/* Spruch fürs Ergebnis: [ab so vielen Punkten, Spruch], von oben nach unten geprüft */
+var QUIZ_URTEIL = [
+  [5, "Stalker-Level erreicht. Ich bin beeindruckt. Und ein bisschen beunruhigt."],
+  [3, "Nicht schlecht. Du hast aufgepasst. Fast."],
+  [0, "Du bist eindeutig nur wegen dem Kommi hier."]
+];
+(function () {
+  var box = document.getElementById("quiz-karte");
+  if (!box || !QUIZ.length) return;
+  var nr = 0, punkte = 0, verlauf = [], beantwortet = false, fertig = false;
+  function mach(tag, klasse, text) {
+    var e = document.createElement(tag);
+    if (klasse) e.className = klasse;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  var inhalt = mach("div", "quiz__inhalt");
+  var rueck = mach("div", "quiz__rueck");
+  rueck.setAttribute("aria-live", "polite");
+  var weiter = mach("button", "btn btn--primary quiz__weiter");
+  weiter.type = "button";
+  weiter.hidden = true;
+  weiter.addEventListener("click", function () {
+    nr++;
+    if (nr < QUIZ.length) zeigen(true); else ende();
+  });
+  box.textContent = "";
+  box.appendChild(inhalt);
+  box.appendChild(rueck);
+  box.appendChild(weiter);
+
+  function striche() {
+    var s = mach("div", "quiz__striche");
+    s.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < QUIZ.length; i++) {
+      var t = mach("span");
+      if (verlauf[i] === true) t.className = "richtig";
+      else if (verlauf[i] === false) t.className = "falsch";
+      else if (i === nr && !fertig) t.className = "jetzt";
+      s.appendChild(t);
+    }
+    return s;
+  }
+  /* Holt ein Element ins Bild (oben: Kartenanfang, sonst unten über der Leiste). true, wenn gescrollt wurde */
+  function insBild(el, oben) {
+    var r = el.getBoundingClientRect();
+    var raus = oben ? r.top < 72 : r.bottom > window.innerHeight - 96;
+    if (raus) el.scrollIntoView({ block: oben ? "start" : "center", behavior: RUHE.matches ? "auto" : "smooth" });
+    return raus;
+  }
+  function zeigen(fokus) {
+    var f = QUIZ[nr];
+    beantwortet = false; fertig = false;
+    inhalt.textContent = ""; rueck.textContent = ""; weiter.hidden = true;
+    var kopf = mach("div", "quiz__kopf");
+    kopf.appendChild(mach("p", "quiz__zaehler", "Frage " + (nr + 1) + " von " + QUIZ.length));
+    kopf.appendChild(striche());
+    var h = mach("h3", "quiz__frage", f.frage);
+    h.id = "quiz-frage";
+    h.tabIndex = -1;
+    var gruppe = mach("div", "quiz__antworten");
+    gruppe.setAttribute("role", "group");
+    gruppe.setAttribute("aria-labelledby", "quiz-frage");
+    f.antworten.forEach(function (a, i) {
+      var b = mach("button", "quiz__antwort");
+      b.type = "button";
+      var z = mach("span", "quiz__zeichen", "ABCDEF".charAt(i));
+      z.setAttribute("aria-hidden", "true");
+      b.appendChild(z);
+      b.appendChild(mach("span", "quiz__text", a[0]));
+      b.addEventListener("click", function () { waehlen(i, b, gruppe); });
+      gruppe.appendChild(b);
+    });
+    inhalt.appendChild(kopf);
+    inhalt.appendChild(h);
+    inhalt.appendChild(gruppe);
+    weiter.textContent = nr + 1 < QUIZ.length ? "Nächste Frage" : "Ergebnis zeigen";
+    if (fokus) { h.focus({ preventScroll: true }); insBild(box, true); }
+  }
+  function waehlen(i, knopf, gruppe) {
+    if (beantwortet) return;
+    beantwortet = true;
+    var f = QUIZ[nr], gut = f.antworten[i][2] === true;
+    verlauf[nr] = gut;
+    if (gut) punkte++;
+    gruppe.querySelectorAll(".quiz__antwort").forEach(function (b, j) {
+      var richtig = f.antworten[j][2] === true;
+      b.setAttribute("aria-disabled", "true");
+      if (richtig) b.classList.add("richtig");
+      else if (b === knopf) b.classList.add("falsch");
+      if (richtig || b === knopf) {
+        b.querySelector(".quiz__zeichen").innerHTML = '<svg><use href="#' + (richtig ? "i-haken" : "i-kreuz") + '"/></svg>';
+        b.appendChild(mach("span", "vh", richtig ? (b === knopf ? ", deine Antwort, richtig" : ", richtige Antwort") : ", deine Antwort, falsch"));
+      }
+    });
+    var alt = inhalt.querySelector(".quiz__striche");
+    if (alt) alt.parentNode.replaceChild(striche(), alt);
+    var zeile = mach("div", "quiz__lani");
+    var bild = mach("span", "quiz__lani-bild");
+    bild.setAttribute("aria-hidden", "true");
+    var blase = mach("p", "quiz__blase");
+    blase.appendChild(mach("strong", "", gut ? "Richtig! " : "Daneben. "));
+    blase.appendChild(document.createTextNode(f.antworten[i][1]));
+    zeile.appendChild(bild);
+    zeile.appendChild(blase);
+    rueck.appendChild(zeile);
+    weiter.hidden = false;
+    insBild(weiter, false);
+  }
+  function ende() {
+    fertig = true;
+    inhalt.textContent = ""; rueck.textContent = ""; weiter.hidden = true;
+    var kopf = mach("div", "quiz__kopf");
+    kopf.appendChild(mach("p", "quiz__zaehler", "Dein Ergebnis"));
+    kopf.appendChild(striche());
+    var zahl = mach("p", "quiz__ergebnis");
+    var wert = mach("span", "verlauf-text", String(punkte));
+    var von = mach("span", "quiz__von", "/" + QUIZ.length);
+    von.setAttribute("aria-hidden", "true");
+    zahl.appendChild(wert);
+    zahl.appendChild(von);
+    zahl.appendChild(mach("span", "vh", " von " + QUIZ.length + " richtig"));
+    var spruch = "";
+    for (var i = 0; i < QUIZ_URTEIL.length; i++) if (punkte >= QUIZ_URTEIL[i][0]) { spruch = QUIZ_URTEIL[i][1]; break; }
+    var urteil = mach("h3", "quiz__urteil", spruch);
+    urteil.tabIndex = -1;
+    var knoepfe = mach("div", "actions quiz__knoepfe");
+    var folgen = mach("a", "btn btn--primary");
+    folgen.href = SEITE.links.tiktok || "#folge-mir";
+    if (SEITE.links.tiktok) { folgen.target = "_blank"; folgen.rel = "noopener noreferrer"; }
+    folgen.innerHTML = '<svg class="ico-tiktok" aria-hidden="true"><use href="#i-tiktok"/></svg>Folgen<span class="vh"> auf TikTok</span>';
+    var nochmal = mach("button", "btn", "Nochmal");
+    nochmal.type = "button";
+    nochmal.addEventListener("click", function () { nr = 0; punkte = 0; verlauf = []; zeigen(true); });
+    knoepfe.appendChild(folgen);
+    knoepfe.appendChild(nochmal);
+    inhalt.appendChild(kopf);
+    inhalt.appendChild(zahl);
+    inhalt.appendChild(urteil);
+    inhalt.appendChild(knoepfe);
+    if (punkte < QUIZ.length) {
+      var tipp = mach("p", "quiz__tipp");
+      tipp.innerHTML = 'Spickzettel für den nächsten Versuch: der <a href="#steckbrief">Steckbrief</a>.';
+      inhalt.appendChild(tipp);
+    }
+    urteil.focus({ preventScroll: true });
+    var gescrollt = insBild(box, true);
+    if (punkte === QUIZ.length) {
+      setTimeout(function () {
+        var r = wert.getBoundingClientRect();
+        konfetti(r.left + r.width / 2, r.top + r.height / 2, 46);
+      }, gescrollt && !RUHE.matches ? 450 : 60);
+    }
+  }
+  zeigen(false);
 })();
 </script>
 </body>
