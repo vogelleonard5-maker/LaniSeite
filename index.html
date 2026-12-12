@@ -742,27 +742,67 @@ a.kanal:hover .kanal__pfeil { transform: rotate(45deg); background: var(--accent
   transition: transform 0.25s, border-color 0.25s;
 }
 .clip:hover { transform: translateY(-4px); border-color: var(--accent); }
+.top3__liste > li:nth-child(1) .clip { border-color: rgba(156, 203, 255, 0.75); box-shadow: 0 0 0 1px rgba(156, 203, 255, 0.22), 0 22px 46px -18px rgba(var(--blau-rgb), 0.95); }
+/* Cover: echtes Vorschaubild aus clipBilder. Solange keins da ist, setzt das Skript das Foto vom Einstieg
+   in drei Looks ein (Klasse clip--foto): 1 in Farbe, 2 in Blau, 3 in Blau mit Schottenkaro.
+   Ohne Skript bleiben die Farbverläufe. */
 .clip__bild { position: absolute; inset: 0; z-index: -1; background: center / cover no-repeat; }
 .clip__bild::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(5, 15, 38, 0.85), transparent 45%), linear-gradient(to bottom, rgba(5, 15, 38, 0.3), transparent 30%);
+  background: linear-gradient(to top, rgba(5, 15, 38, 0.92), rgba(5, 15, 38, 0.32) 34%, transparent 56%), linear-gradient(to bottom, rgba(5, 15, 38, 0.5), transparent 26%);
 }
 .top3__liste > li:nth-child(1) .clip__bild { background-image: radial-gradient(circle at 70% 20%, rgba(255, 255, 255, 0.35), transparent 55%), linear-gradient(160deg, var(--himmel), var(--accent-strong) 55%, var(--hertha)); }
 .top3__liste > li:nth-child(2) .clip__bild { background-image: radial-gradient(circle at 25% 15%, rgba(var(--glanz-rgb), 0.4), transparent 55%), linear-gradient(160deg, #1E4FA8, #0E2147); }
-.top3__liste > li:nth-child(3) .clip__bild { background-image: linear-gradient(160deg, rgba(5, 15, 38, 0.2), rgba(5, 15, 38, 0.6)), var(--karo), #0C3F94; }
+.top3__liste > li:nth-child(3) .clip__bild { background-image: linear-gradient(160deg, rgba(5, 15, 38, 0.2), rgba(5, 15, 38, 0.6)), var(--karo); background-color: #0C3F94; }
+.top3__liste > li:nth-child(1) .clip--foto .clip__bild {
+  background-image: var(--foto); background-size: 132%; background-position: 50% 24%;
+}
+.top3__liste > li:nth-child(2) .clip--foto .clip__bild {
+  background-image: var(--foto), linear-gradient(165deg, #D6EBFF, var(--himmel) 42%, #0E2A66);
+  background-blend-mode: luminosity, normal; background-size: 160%, cover; background-position: 50% 27%, center;
+}
+.top3__liste > li:nth-child(3) .clip--foto .clip__bild {
+  background-image: var(--karo), var(--foto), linear-gradient(165deg, var(--accent), var(--accent-strong) 45%, #061433);
+  background-blend-mode: soft-light, soft-light, luminosity, normal;
+  background-size: auto, auto, 112%, cover; background-position: 0 0, 0 0, 50% 30%, center;
+}
 .clip__platz {
-  position: absolute; top: 0.5rem; left: 0.5rem; padding: 0.08rem 0.42rem; border-radius: 6px;
+  position: absolute; z-index: 1; top: 0.5rem; left: 0.5rem; display: inline-flex; align-items: center; gap: 0.18rem;
+  padding: 0.08rem 0.42rem; border-radius: 6px;
   background: #FFFFFF; color: var(--hertha); font-family: var(--font-label); font-size: 0.75rem; font-weight: 800;
 }
-.clip__play {
-  position: absolute; inset: 0; margin: auto; width: 2.9rem; height: 2.9rem; border-radius: 50%; display: grid; place-items: center;
-  background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background 0.2s, scale 0.2s;
+.clip__platz svg { width: 0.82rem; height: 0.82rem; margin-left: -0.06rem; }
+/* Spruch auf dem Cover im Stil eines TikTok-Textes */
+.clip__spruch {
+  position: absolute; z-index: 1; left: 0.6rem; right: 0.6rem; top: 55%; margin: 0; pointer-events: none;
+  text-align: center; font-size: 0.875rem; font-weight: 800; line-height: 1.6; letter-spacing: -0.01em; rotate: -4deg;
 }
-.clip__play svg { width: 1.2rem; height: 1.2rem; margin-left: 0.15rem; }
-.clip:hover .clip__play { background: rgba(255, 255, 255, 0.32); scale: 1.08; }
-.clip__aufrufe { position: absolute; left: 0.55rem; bottom: 0.5rem; display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.9rem; font-weight: 800; letter-spacing: -0.01em; }
+.clip__spruch span {
+  padding: 0.14em 0.45em; border-radius: 6px; background: #FFFFFF; color: #061433;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.6);
+}
+.top3__liste > li:nth-child(2) .clip__spruch { rotate: 3deg; }
+.top3__liste > li:nth-child(2) .clip__spruch span { background: var(--accent-strong); color: #FFFFFF; }
+.top3__liste > li:nth-child(3) .clip__spruch { rotate: -2deg; }
+.top3__liste > li:nth-child(3) .clip__spruch span { background: var(--eis); color: var(--hertha); }
+/* Play-Knopf nur beim Drüberfahren, Aufrufe und Fortschrittsbalken wie bei TikTok */
+.clip__play {
+  position: absolute; z-index: 1; top: 0.45rem; right: 0.45rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  opacity: 0; scale: 0.8; transition: opacity 0.2s, scale 0.2s;
+}
+.clip__play svg { width: 0.9rem; height: 0.9rem; margin-left: 0.12rem; }
+.clip:hover .clip__play, .clip:focus-visible .clip__play { opacity: 1; scale: 1; }
+.clip__aufrufe { position: absolute; z-index: 1; left: 0.6rem; bottom: 0.7rem; display: inline-flex; align-items: center; gap: 0.22rem; font-size: 0.95rem; font-weight: 800; letter-spacing: -0.01em; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45); }
 .clip__aufrufe svg { width: 0.72rem; height: 0.72rem; }
+.clip::after {
+  content: ""; position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 3px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.95) var(--lauf, 40%), rgba(255, 255, 255, 0.22) 0);
+}
+.top3__liste > li:nth-child(1) .clip { --lauf: 74%; }
+.top3__liste > li:nth-child(2) .clip { --lauf: 47%; }
+.top3__liste > li:nth-child(3) .clip { --lauf: 31%; }
 .kanal__stat { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 0.6rem; }
 .kanal__stat .zahl { font-size: 2.4rem; }
 .chip {
@@ -816,6 +856,29 @@ a.kanal:hover .kanal__pfeil { transform: rotate(45deg); background: var(--accent
 .profil__grid span:nth-child(5) { background: linear-gradient(160deg, var(--hertha), #061433); }
 .profil__grid span:nth-child(6) { background: linear-gradient(160deg, #2F6BD8, rgba(var(--glanz-rgb), 0.35)); }
 .profil__grid svg { width: 0.6rem; height: 0.6rem; }
+/* Mit Skript zeigen die Kacheln im Handy das Foto in denselben Looks wie die Top 3
+   (angepinnt: 658,5K = Platz 1, 144,8K = Platz 3, 192,7K = Platz 2) */
+.profil__grid.mit-foto span { background-repeat: no-repeat; }
+.profil__grid.mit-foto span::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5, 15, 38, 0.8), transparent 55%); }
+.profil__grid.mit-foto i { position: relative; }
+.profil__grid.mit-foto span:nth-child(1) { background-image: var(--foto); background-size: 132%; background-position: 50% 24%; }
+.profil__grid.mit-foto span:nth-child(2) {
+  background-image: var(--karo), var(--foto), linear-gradient(165deg, var(--accent), var(--accent-strong) 45%, #061433);
+  background-blend-mode: soft-light, soft-light, luminosity, normal; background-size: auto, auto, 112%, cover; background-position: 0 0, 0 0, 50% 30%, center;
+}
+.profil__grid.mit-foto span:nth-child(3) {
+  background-image: var(--foto), linear-gradient(165deg, #D6EBFF, var(--himmel) 42%, #0E2A66);
+  background-blend-mode: luminosity, normal; background-size: 160%, cover; background-position: 50% 27%, center;
+}
+.profil__grid.mit-foto span:nth-child(4) {
+  background-image: var(--foto), linear-gradient(165deg, #E4ECF7, #5B6E8E 55%, #1B2742);
+  background-blend-mode: luminosity, normal; background-size: 210%, cover; background-position: 50% 72%, center;
+}
+.profil__grid.mit-foto span:nth-child(5) {
+  background-image: var(--foto), linear-gradient(165deg, var(--accent), var(--hertha));
+  background-blend-mode: luminosity, normal; background-size: 150%, cover; background-position: 25% 40%, center;
+}
+.profil__grid.mit-foto span:nth-child(6) { background-image: var(--foto); background-size: 230%; background-position: 62% 18%; }
 
 /* Kooperationen */
 .koop-cta { margin-top: 1.75rem; }
@@ -1194,9 +1257,11 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
   .top3 { max-width: none; margin-top: 1.25rem; gap: 0.6rem; }
   .top3__liste { gap: 0.5rem; }
   .clip { border-radius: 14px; }
-  .clip__play { width: 2.5rem; height: 2.5rem; }
-  .clip__play svg { width: 1.05rem; height: 1.05rem; }
-  .clip__aufrufe { font-size: 0.8125rem; left: 0.45rem; bottom: 0.4rem; }
+  .clip__platz { top: 0.4rem; left: 0.4rem; padding: 0.04rem 0.32rem; font-size: 0.6875rem; }
+  .clip__platz svg { width: 0.72rem; height: 0.72rem; }
+  .clip__spruch { left: 0.3rem; right: 0.3rem; top: 52%; font-size: 0.6875rem; line-height: 1.62; }
+  .clip__spruch span { padding: 0.12em 0.36em; border-radius: 5px; }
+  .clip__aufrufe { font-size: 0.8125rem; left: 0.45rem; bottom: 0.55rem; }
 
   /* Quiz: Antworten untereinander */
   .quiz { border-radius: 26px; padding: 1.15rem 1.1rem 1.25rem; gap: 1.05rem; }
@@ -1273,7 +1338,8 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
        - links.clip2 / links.clip3: Links zu Platz 2 (192,7K) und Platz 3 (144,8K) der Top 3.
                           Leer: TikTok-Profil, dort sind die Clips angepinnt.
        - clipBilder:      Vorschaubilder der Top 3, z. B. "clip1.jpg" (Hochformat 3:4, neben die Seite legen).
-                          Leer: farbige Kacheln.
+                          Leer: Cover mit dem Foto vom Einstieg in drei Looks (Farbe, Blau, Schottenkaro).
+                          Die Sprüche auf den Covern stehen im HTML bei class="clip__spruch".
        - mail:            geschäftliche E-Mail. Erscheint dann unter Kontakt und im Impressum als Link.
        - followerQuelle:  Adresse, die {"follower": 29100, "likes": 946200, "stand": "2026-12-11"} liefert.
                           Solange sie leer ist, gelten die Zahlen, die fest im HTML stehen
@@ -1334,6 +1400,7 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
   <symbol id="i-herz" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
   <symbol id="i-haken2" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M1.5 13.5l4 4L15 7.5M10.5 17l.5.5L21 7.5"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></symbol>
+  <symbol id="i-krone" viewBox="0 0 24 24"><path fill="currentColor" d="M2.8 7.6l4.9 3.9L12 4.6l4.3 6.9 4.9-3.9-1.8 10.6H4.6zM4.7 19.6h14.6v1.9H4.7z"/></symbol>
   <symbol id="i-video" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></g></symbol>
   <symbol id="i-ort" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></g></symbol>
   <symbol id="i-saltire" viewBox="0 0 30 18"><rect width="30" height="18" fill="#005EB8"/><path d="M0 0L30 18M30 0L0 18" stroke="#FFFFFF" stroke-width="3.4"/></symbol>
@@ -1351,7 +1418,7 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
 <header class="nav">
   <div class="nav__in">
     <a class="nav__brand" href="#inhalt"><span class="verlauf-text">Lani</span></a>
-    <span class="nav__entwurf" title="Version 11 vom 11.12.2026. Inhalte in eckigen Klammern sind Platzhalter"><span class="nav__entwurf-wort">Entwurf </span>v11</span>
+    <span class="nav__entwurf" title="Version 12 vom 12.12.2026. Inhalte in eckigen Klammern sind Platzhalter"><span class="nav__entwurf-wort">Entwurf </span>v12</span>
     <nav class="nav__links" aria-label="Hauptnavigation">
       <ul class="snav">
         <li><a href="#steckbrief">Steckbrief</a></li>
@@ -1621,20 +1688,23 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
           <ol class="top3__liste">
             <li><a class="clip" data-kanal="topclip" href="#folge-mir" aria-label="Platz 1: Clip mit 658,5K Aufrufen auf TikTok ansehen">
               <span class="clip__bild" data-cover="topclip" aria-hidden="true"></span>
-              <span class="clip__platz" aria-hidden="true">#1</span>
+              <span class="clip__platz" aria-hidden="true"><svg><use href="#i-krone"/></svg>#1</span>
               <span class="clip__play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              <span class="clip__spruch" aria-hidden="true"><span>Ging durch die Decke.</span></span>
               <span class="clip__aufrufe" aria-hidden="true"><svg><use href="#i-play"/></svg>658,5K</span>
             </a></li>
             <li><a class="clip" data-kanal="clip2" href="#folge-mir" aria-label="Platz 2: Clip mit 192,7K Aufrufen auf TikTok ansehen">
               <span class="clip__bild" data-cover="clip2" aria-hidden="true"></span>
               <span class="clip__platz" aria-hidden="true">#2</span>
               <span class="clip__play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              <span class="clip__spruch" aria-hidden="true"><span>Silber. Kein Drama.</span></span>
               <span class="clip__aufrufe" aria-hidden="true"><svg><use href="#i-play"/></svg>192,7K</span>
             </a></li>
             <li><a class="clip" data-kanal="clip3" href="#folge-mir" aria-label="Platz 3: Clip mit 144,8K Aufrufen auf TikTok ansehen">
               <span class="clip__bild" data-cover="clip3" aria-hidden="true"></span>
               <span class="clip__platz" aria-hidden="true">#3</span>
               <span class="clip__play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              <span class="clip__spruch" aria-hidden="true"><span>Bronze? Frechheit.</span></span>
               <span class="clip__aufrufe" aria-hidden="true"><svg><use href="#i-play"/></svg>144,8K</span>
             </a></li>
           </ol>
@@ -1810,7 +1880,7 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
         </div>
       </details>
     </div>
-    <p class="fuss"><span>Entwurf v11, Stand: 11.12.2026</span><span>Gemacht in Berlin. Mit Meinung.</span></p>
+    <p class="fuss"><span>Entwurf v12, Stand: 12.12.2026</span><span>Gemacht in Berlin. Mit Meinung.</span></p>
   </div>
 </footer>
 
@@ -2048,10 +2118,24 @@ function konfetti(x0, y0, anzahl) {
     el.textContent = !url ? "Link folgt" : url.charAt(0) === "#" ? "Nur für Auserwählte" : "Verknüpft";
   });
   var bilder = SEITE.clipBilder || {};
+  var foto = document.querySelector("#karte img");
+  var fotoSrc = foto ? String(foto.getAttribute("src") || "").replace(/["\\]/g, "") : "";
   document.querySelectorAll("[data-cover]").forEach(function (el) {
     var bild = bilder[el.getAttribute("data-cover")];
-    if (bild) el.style.backgroundImage = 'url("' + String(bild).replace(/["\\]/g, "") + '")';
+    var clip = el.closest(".clip");
+    if (bild) {
+      el.style.backgroundImage = 'url("' + String(bild).replace(/["\\]/g, "") + '")';
+    } else if (fotoSrc && clip) {
+      /* Noch kein Vorschaubild: Foto vom Einstieg in drei Looks (.clip--foto im Stil) */
+      clip.style.setProperty("--foto", 'url("' + fotoSrc + '")');
+      clip.classList.add("clip--foto");
+    }
   });
+  var raster = document.querySelector(".profil__grid");
+  if (raster && fotoSrc) {
+    raster.style.setProperty("--foto", 'url("' + fotoSrc + '")');
+    raster.classList.add("mit-foto");
+  }
   var m = /tiktok\.com\/@([A-Za-z0-9._]+)/.exec(L.tiktok || "");
   if (m) document.querySelectorAll('[data-handle="tiktok"]').forEach(function (el) { el.textContent = "@" + m[1]; });
 })();

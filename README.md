@@ -6,7 +6,7 @@ Die ganze Seite ist eine einzige Datei, `index.html`: HTML, CSS und JavaScript s
 
 ## Anschauen
 
-`index.html` im Browser öffnen. Wie die Seite am Handy und am Desktop aussieht, zeigen die Bilder in `vorschau/` (zum Beispiel `v11-handy-komplett.jpg` für die ganze Seite am Handy, `v11-handy-quiz.png` für das Quiz).
+`index.html` im Browser öffnen. Wie die Seite am Handy und am Desktop aussieht, zeigen die Bilder in `vorschau/` (zum Beispiel `v12-handy-komplett.jpg` für die ganze Seite am Handy, `v12-handy-top3.png` für die Top 3).
 
 ## Online und QR-Code
 
@@ -22,13 +22,13 @@ Gedruckt sollte der Code mindestens 3 × 3 cm groß sein, als Faustregel gilt Sc
 
 ## Versionen
 
-Jede Version ist ein eigener Commit, dessen Nachricht mit der Versionsnummer beginnt (`v1: …` bis `v11: …`), und liegt zusätzlich unverändert in `versionen/`. Was sich jeweils geändert hat, steht in [VERSIONEN.md](VERSIONEN.md).
+Jede Version ist ein eigener Commit, dessen Nachricht mit der Versionsnummer beginnt (`v1: …` bis `v12: …`), und liegt zusätzlich unverändert in `versionen/`. Was sich jeweils geändert hat, steht in [VERSIONEN.md](VERSIONEN.md).
 
 ## Ändern
 
 - **Links, E-Mail, Follower-Zahl, Spenden:** ganz unten in `index.html` unter `EINSTELLUNGEN` (`var SEITE = { … }`). Die Seite verteilt alles selbst auf die Knöpfe. Die geschäftliche E-Mail kommt bei `mail` rein und erscheint dann unter Kontakt und im Impressum.
 - **TikTok-Zahlen:** stehen fest im HTML (29,1K Follower, 946,2K Likes, Stand 11.12.2026). Zum Ändern nach `29,1K`, `946,2K` und `11.12.2026` suchen. Sobald es eine Quelle gibt, die `{"follower": …, "likes": …, "stand": "…"}` liefert, trägt man sie bei `followerQuelle` ein, dann aktualisieren sich alle Zahlen selbst.
-- **Top 3:** `links.topclip` zeigt auf den Clip mit 658,5K Aufrufen, `links.clip2` und `links.clip3` sind Platz 2 (192,7K) und 3 (144,8K). Leere Links führen zum TikTok-Profil. Vorschaubilder der Clips (Hochformat 3:4, z. B. `clip1.jpg`) neben `index.html` legen und bei `clipBilder` eintragen.
+- **Top 3:** `links.topclip` zeigt auf den Clip mit 658,5K Aufrufen, `links.clip2` und `links.clip3` sind Platz 2 (192,7K) und 3 (144,8K). Leere Links führen zum TikTok-Profil. Vorschaubilder der Clips (Hochformat 3:4, z. B. `clip1.jpg`) neben `index.html` legen und bei `clipBilder` eintragen. Solange sie fehlen, zeigen die Cover das Foto vom Einstieg in drei Looks, jeweils mit einem Spruch (im HTML bei `class="clip__spruch"`).
 - **WhatsApp:** Der Knopf „Nachricht“ und die Leiste unten zeigen absichtlich den Witz „Ja, denkste.“ (`links.whatsapp: "#denkste"`). Für den WhatsApp-Kanal den Link bei `links.whatsappKanal` eintragen, dann öffnen die Kanal-Kachel bei Folge mir und das WhatsApp-Symbol oben den Kanal.
 - **Quiz:** Fragen und Lanis Reaktionen im Skript unter `var QUIZ`, die Sprüche fürs Ergebnis darunter in `QUIZ_URTEIL`.
 - **Hall of Fame:** die drei Platzhalter im Abschnitt `id="kommis"` durch echte Kommentare ersetzen, ohne Namen und Profilbilder.
