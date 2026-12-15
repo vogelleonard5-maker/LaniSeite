@@ -6,7 +6,17 @@ Die ganze Seite ist eine einzige Datei, `index.html`: HTML, CSS und JavaScript s
 
 ## Anschauen
 
-`index.html` im Browser öffnen. Wie die Seite am Handy und am Desktop aussieht, zeigen die Bilder in `vorschau/` (zum Beispiel `v12-handy-komplett.jpg` für die ganze Seite am Handy, `v12-handy-top3.png` für die Top 3).
+`index.html` im Browser öffnen. Wie die Seite am Handy und am Desktop aussieht, zeigen die Bilder in `vorschau/` (zum Beispiel `v13-handy-komplett.jpg` für die ganze Seite am Handy, `v12-v13-vergleich-handy.jpg` für vorher und nachher).
+
+## Aufbau
+
+Einstieg mit Foto, Zahlen und Spruch, ein Laufband, dann drei Kapitel:
+
+- **Wer ich bin:** Steckbrief, Über mich, Quiz. Danach Lanis Motto als Zitat.
+- **Was ich mache:** Stadion mit den drei Eintrittskarten, Folge mir mit den Top 3, Hall of Fame.
+- **Zusammenarbeit:** Kooperationen mit Mediakit und Kontakt. „Unterstützen“ erscheint hier erst, wenn ein Spendenlink eingetragen ist.
+
+Alte Sprungmarken wie `#steckbrief`, `#quiz`, `#folge-mir` oder `#kontakt` funktionieren weiter.
 
 ## Online und QR-Code
 
@@ -22,14 +32,14 @@ Gedruckt sollte der Code mindestens 3 × 3 cm groß sein, als Faustregel gilt Sc
 
 ## Versionen
 
-Jede Version ist ein eigener Commit, dessen Nachricht mit der Versionsnummer beginnt (`v1: …` bis `v12: …`), und liegt zusätzlich unverändert in `versionen/`. Was sich jeweils geändert hat, steht in [VERSIONEN.md](VERSIONEN.md).
+Jede Version ist ein eigener Commit, dessen Nachricht mit der Versionsnummer beginnt (`v1: …` bis `v13: …`), und liegt zusätzlich unverändert in `versionen/`. Was sich jeweils geändert hat, steht in [VERSIONEN.md](VERSIONEN.md).
 
 ## Ändern
 
-- **Links, E-Mail, Follower-Zahl, Spenden:** ganz unten in `index.html` unter `EINSTELLUNGEN` (`var SEITE = { … }`). Die Seite verteilt alles selbst auf die Knöpfe. Die geschäftliche E-Mail kommt bei `mail` rein und erscheint dann unter Kontakt und im Impressum.
-- **TikTok-Zahlen:** stehen fest im HTML (29,1K Follower, 946,2K Likes, Stand 11.12.2026). Zum Ändern nach `29,1K`, `946,2K` und `11.12.2026` suchen. Sobald es eine Quelle gibt, die `{"follower": …, "likes": …, "stand": "…"}` liefert, trägt man sie bei `followerQuelle` ein, dann aktualisieren sich alle Zahlen selbst.
+- **Links, E-Mail, Follower-Zahl, Spenden:** ganz unten in `index.html` unter `EINSTELLUNGEN` (`var SEITE = { … }`). Die Seite verteilt alles selbst auf die Knöpfe. Die geschäftliche E-Mail kommt bei `mail` rein und erscheint dann unter Kontakt und im Impressum. Solange kein Spendenlink eingetragen ist, sind „Unterstützen“, das Herz im Einstieg und „Oder du gibst einen aus“ ausgeblendet.
+- **TikTok-Zahlen:** stehen fest im HTML (29,1K Follower, 946,2K Likes, Stand 11.12.2026). Sie stehen nur im Einstieg (am Handy unter dem Foto, am Desktop auf der Fotokarte). Zum Ändern nach `29,1K` und `946,2K` suchen. Sobald es eine Quelle gibt, die `{"follower": …, "likes": …, "stand": "…"}` liefert, trägt man sie bei `followerQuelle` ein, dann aktualisieren sich alle Zahlen selbst.
 - **Top 3:** `links.topclip` zeigt auf den Clip mit 658,5K Aufrufen, `links.clip2` und `links.clip3` sind Platz 2 (192,7K) und 3 (144,8K). Leere Links führen zum TikTok-Profil. Vorschaubilder der Clips (Hochformat 3:4, z. B. `clip1.jpg`) neben `index.html` legen und bei `clipBilder` eintragen. Solange sie fehlen, zeigen die Cover das Foto vom Einstieg in drei Looks, jeweils mit einem Spruch (im HTML bei `class="clip__spruch"`).
-- **WhatsApp:** Der Knopf „Nachricht“ und die Leiste unten zeigen absichtlich den Witz „Ja, denkste.“ (`links.whatsapp: "#denkste"`). Für den WhatsApp-Kanal den Link bei `links.whatsappKanal` eintragen, dann öffnen die Kanal-Kachel bei Folge mir und das WhatsApp-Symbol oben den Kanal.
+- **WhatsApp:** Der Knopf „Nachricht“ und die Leiste unten zeigen absichtlich den Witz „Ja, denkste.“ (`links.whatsapp: "#denkste"`). Für den WhatsApp-Kanal den Link bei `links.whatsappKanal` eintragen, dann öffnen die WhatsApp-Kachel bei Folge mir und das WhatsApp-Symbol oben den Kanal.
 - **Quiz:** Fragen und Lanis Reaktionen im Skript unter `var QUIZ`, die Sprüche fürs Ergebnis darunter in `QUIZ_URTEIL`.
 - **Hall of Fame:** die drei Platzhalter im Abschnitt `id="kommis"` durch echte Kommentare ersetzen, ohne Namen und Profilbilder.
 - **Teilen und Mediakit:** Nach dem Hochladen oben im `<head>` bei `og:image` die volle Adresse eintragen (z. B. `https://deine-seite.de/teilen.jpg`) und `og:url` ergänzen. Die Vorlagen liegen in `vorlagen/`: `teilen.html` und `icon.html` im Browser öffnen und als Bild speichern, `mediakit.html` öffnen, Platzhalter ersetzen und über Drucken → „Als PDF speichern“ (A4, ohne Ränder, Hintergrundgrafiken an) als `mediakit.pdf` sichern.

@@ -24,7 +24,7 @@
 /*
   Lani – persönliche Seite. Eine Datei, keine externen Schriften, Skripte oder Tracker.
   Stil: Hertha-Farben von Weiß bis Nachtblau mit hellen Blaustufen, weiche Farbwolken im Hintergrund.
-  Große Typo, Serifen-Kursiv für Akzente. Hertha-Blau: #004D9E.
+  Große Typo, Serifen-Kursiv nur für den Spruch und Zitate. Hertha-Blau: #004D9E.
   Alle Bewegungen schalten sich bei "Bewegung reduzieren" ab.
 */
 :root {
@@ -60,7 +60,7 @@
   --karo:
     repeating-linear-gradient(90deg, transparent 0 10px, rgba(255, 255, 255, 0.5) 10px 12px, transparent 12px 20px, rgba(3, 12, 36, 0.42) 20px 34px, transparent 34px 42px, rgba(156, 203, 255, 0.26) 42px 50px, transparent 50px 60px),
     repeating-linear-gradient(0deg, transparent 0 10px, rgba(255, 255, 255, 0.5) 10px 12px, transparent 12px 20px, rgba(3, 12, 36, 0.42) 20px 34px, transparent 34px 42px, rgba(156, 203, 255, 0.26) 42px 50px, transparent 50px 60px);
-  /* Rundbild (Kommentar und Handy). Neues Bild: base64 hier ersetzen oder url("avatar.jpg") */
+  /* Rundbild (Kommentar, Leiste, Quiz, Hall of Fame). Neues Bild: base64 hier ersetzen oder url("avatar.jpg") */
   --avatar: url("data:image/jpeg;base64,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");
   --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-label: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
@@ -137,7 +137,6 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
   letter-spacing: 0.14em; color: var(--accent);
 }
 .label::before { content: ""; width: 2rem; height: 1px; background: linear-gradient(90deg, var(--accent), transparent); }
-.nr::before { content: counter(abschnitt, decimal-leading-zero); color: var(--eis); }
 
 /* Platzhalter: bewusst sichtbar, damit nichts Unfertiges echt wirkt */
 .ph { color: var(--muted); border-bottom: 1px dashed var(--muted); }
@@ -201,7 +200,6 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
   display: flex; align-items: center; gap: 0.9rem; padding: 0.85rem 1rem; border-radius: 16px;
   color: var(--fg); text-decoration: none; font-size: 1.1rem; font-weight: 650; letter-spacing: -0.01em;
 }
-.menu a::before { counter-increment: menupunkt; content: counter(menupunkt, decimal-leading-zero); font-family: var(--font-label); font-size: 0.75rem; font-weight: 400; color: var(--accent); }
 .menu a:hover, .menu a:focus-visible { background: var(--accent-soft); color: var(--accent); }
 
 /* ---------- Knöpfe ---------- */
@@ -273,7 +271,6 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .kommi__herz { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--accent); }
 .kommi__herz svg { width: 1rem; height: 1rem; color: #FFFFFF; }
 
-.kurz { color: var(--muted); max-width: 36rem; font-size: 1.125rem; }
 .folge { display: grid; gap: 0.75rem; }
 .nebenlink { font-size: 0.95rem; color: var(--muted); }
 .nebenlink a { font-weight: 700; }
@@ -382,10 +379,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
   font-size: 0.875rem; font-weight: 650; color: var(--fg); rotate: var(--r, 0deg);
 }
 .sticker::before { content: ""; width: 0.95rem; height: 0.95rem; border-radius: 50%; flex: none; background: linear-gradient(135deg, var(--accent), var(--eis)); }
-.sticker--1 { --r: -5deg; top: 16%; left: -30%; }
 .sticker--2 { --r: 4deg; top: 30%; right: -22%; }
-.sticker--3 { --r: -3deg; bottom: -8%; right: -10%; }
-.sticker--4 { --r: 3deg; top: -6%; right: 4%; }
 .scroll-hinweis {
   position: absolute; left: 50%; bottom: 1.5rem; translate: -50% 0; z-index: 2;
   display: grid; justify-items: center; gap: 0.35rem; color: var(--muted); text-decoration: none;
@@ -400,70 +394,24 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
   padding: 0.14rem 0.65rem; border-radius: 999px; border: 1px solid var(--ok-line);
   background: var(--ok-bg); color: var(--ok-fg); font-size: 0.875rem; font-weight: 700;
 }
-.thema--hertha { background: var(--hertha-bg); color: var(--hertha-fg); border-color: var(--hertha-line); }
-.thema--hertha::before { content: ""; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: repeating-linear-gradient(90deg, #2F6BD8 0 2px, #FFFFFF 2px 4px); }
 .thema--leer { background: transparent; border-style: dashed; border-color: var(--line-strong); color: var(--muted); font-weight: 600; }
 .thema svg { width: 0.85rem; height: 0.85rem; flex: none; }
-.thema--liebe { background: linear-gradient(100deg, rgba(var(--blau-rgb), 0.6), rgba(var(--glanz-rgb), 0.22)); color: #FFFFFF; border-color: var(--accent); }
-.thema--liebe svg { color: #FFFFFF; }
-.thema--durch {
-  background: transparent; border-color: var(--line-strong); color: var(--muted);
-  text-decoration: line-through; text-decoration-color: var(--accent); text-decoration-thickness: 2px;
-}
 .zahl { display: block; font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .klein { display: block; font-size: 0.8125rem; color: var(--muted); font-weight: 400; line-height: 1.4; }
 
 /* Laufbänder */
-.baender { position: relative; z-index: 1; overflow: hidden; padding-block: clamp(3.5rem, 7vw, 5.5rem); }
-.band { position: relative; width: 120%; margin-left: -10%; padding-block: 0.9rem; }
-.band--hell {
-  z-index: 2; transform: rotate(-3deg); color: var(--hertha);
-  background: linear-gradient(90deg, #FFFFFF, var(--eis) 45%, var(--accent));
-  box-shadow: 0 24px 60px -24px rgba(var(--glanz-rgb), 0.6);
-}
-.band--dunkel { transform: rotate(2.5deg); margin-top: -2.5rem; background: var(--hertha); border-block: 1px solid rgba(255, 255, 255, 0.3); }
 .band__spur { display: flex; width: max-content; }
 .band__teil { display: flex; align-items: center; flex: none; }
-.band__teil span {
-  padding-inline: 1.3rem; white-space: nowrap; text-transform: uppercase;
-  font-size: clamp(1.4rem, 3.6vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2;
-}
-.band--dunkel .band__teil span { color: transparent; -webkit-text-stroke: 1.2px var(--eis); }
-.band--dunkel .band__teil span:nth-child(4n+1) { color: var(--fg); -webkit-text-stroke: 0; }
 .band__teil svg { width: 1.25rem; height: 1.25rem; flex: none; }
-.band--dunkel .band__teil svg { color: #FFFFFF; }
 .band__teil .band__flagge { width: 2.1rem; height: 1.26rem; border-radius: 3px; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85); }
 
 /* ---------- Abschnitte ---------- */
-main { counter-reset: abschnitt; }
-.abschnitt { position: relative; overflow-x: clip; padding-block: clamp(4.5rem, 10vw, 8rem); counter-increment: abschnitt; }
-.abschnitt[data-wort]::before {
-  content: attr(data-wort) / "";
-  position: absolute; top: clamp(1rem, 3vw, 2.5rem); right: -1vw; z-index: 0; pointer-events: none;
-  white-space: nowrap; font-size: clamp(6rem, 19vw, 17rem); font-weight: 800; letter-spacing: -0.06em; line-height: 0.8;
-  color: transparent; -webkit-text-stroke: 1px rgba(var(--glanz-rgb), 0.11);
-}
-.abschnitt > .wrap { position: relative; z-index: 1; }
-.sec-head { display: grid; gap: 0.9rem; margin-bottom: clamp(2rem, 4vw, 3rem); max-width: 50rem; }
-.sec-head h2 { font-size: clamp(2.4rem, 6.2vw, 4.75rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.98; }
-.sec-head h2 em { color: var(--accent); letter-spacing: -0.025em; }
-.sec-head p { color: var(--muted); font-size: 1.125rem; max-width: 40rem; text-wrap: pretty; }
 
 /* Über mich */
-.ueber { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 2rem 5rem; align-items: start; }
-.ueber .sec-head { position: sticky; top: 7rem; margin-bottom: 0; }
 .ueber__text { display: grid; gap: 1.35rem; }
 .ueber__text .lead { font-size: clamp(1.45rem, 2.7vw, 2.15rem); line-height: 1.32; font-weight: 650; letter-spacing: -0.015em; color: var(--fg); }
 .ueber__text p { color: var(--muted); font-size: 1.125rem; }
 .ueber__text .schluss { color: var(--fg); font-weight: 750; font-size: 1.3rem; }
-.stats { list-style: none; margin: clamp(3rem, 6vw, 4.5rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.stats li { display: grid; gap: 0.15rem; padding: 1.5rem 1.6rem 1.4rem; border-radius: 28px; border: 1px solid var(--line); background: var(--surface); }
-.stat__zahl {
-  font-size: clamp(3rem, 7vw, 5.75rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1;
-  font-variant-numeric: tabular-nums;
-  background: linear-gradient(120deg, var(--accent), var(--eis)); -webkit-background-clip: text; background-clip: text; color: transparent;
-}
-.stat__text { color: var(--muted); font-weight: 700; font-size: 1.05rem; }
 
 /* Zitat */
 .zitat { position: relative; z-index: 1; overflow-x: clip; margin: 0; padding-block: clamp(3rem, 8vw, 6rem); text-align: center; }
@@ -501,48 +449,6 @@ main { counter-reset: abschnitt; }
 .ico svg { width: 1.45rem; height: 1.45rem; }
 
 /* Steckbrief */
-.steckbrief { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-.sb { padding: 1.35rem 1.45rem 1.45rem; gap: 0.6rem; border-radius: 24px; }
-.sb dt {
-  display: flex; align-items: center; gap: 0.5rem;
-  font-family: var(--font-label); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted);
-}
-.sb dt::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; flex: none; background: var(--accent); box-shadow: 0 0 10px rgba(var(--blau-rgb), 0.9); }
-.sb dd { margin: 0; font-size: 1.3rem; font-weight: 750; letter-spacing: -0.015em; line-height: 1.25; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; }
-.sb dd.chips { font-size: 1rem; }
-.sb--breit { grid-column: span 2; }
-.sb .thema { font-size: 0.95rem; }
-.sb--hobbys .thema { font-size: 1rem; padding: 0.32rem 0.9rem; }
-.sb--hobbys .klein { margin-top: 0.15rem; }
-.sb--community dd { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.9rem 1.25rem; }
-.sb__zahl { display: block; font-size: clamp(2.6rem, 5vw, 4.25rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; padding-bottom: 0.06em; }
-.sb--community .btn { min-height: 2.75rem; padding: 0.55rem 1.15rem; font-size: 0.95rem; }
-.sb--liebe {
-  border-color: transparent; color: var(--dunkel-text);
-  background: linear-gradient(135deg, var(--himmel), var(--accent) 55%, var(--eis));
-  box-shadow: 0 24px 50px -24px rgba(var(--blau-rgb), 0.85);
-}
-.sb--liebe dt { color: rgba(6, 20, 51, 0.72); }
-.sb--liebe dt::before { background: var(--dunkel-text); box-shadow: none; }
-.sb--liebe::after {
-  content: ""; position: absolute; right: -0.9rem; bottom: -1.3rem; width: 6.5rem; height: 6.5rem; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23061433' d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z'/%3E%3C/svg%3E") center / contain no-repeat; opacity: 0.16; rotate: -14deg;
-}
-.sb--hertha { border-color: transparent; color: var(--hertha); background: linear-gradient(160deg, #FFFFFF, var(--eis) 65%, #D6E8FF); box-shadow: 0 24px 50px -24px rgba(var(--glanz-rgb), 0.7); }
-.sb--hertha dt { color: var(--hertha); }
-.sb--hertha dt::before { background: var(--hertha); box-shadow: none; }
-.sb--hertha::after {
-  content: ""; position: absolute; right: -1.6rem; bottom: -1.6rem; width: 5.5rem; height: 5.5rem; border-radius: 50%; pointer-events: none;
-  background: repeating-linear-gradient(90deg, var(--hertha) 0 9px, #FFFFFF 9px 18px); opacity: 0.3;
-}
-.sb--schottland {
-  border-color: transparent; color: #FFFFFF;
-  background: linear-gradient(160deg, rgba(5, 15, 38, 0.12), rgba(5, 15, 38, 0.5)), var(--karo), #0C3F94;
-  box-shadow: 0 24px 50px -24px rgba(var(--blau-rgb), 0.85);
-}
-.sb--schottland dt { color: rgba(255, 255, 255, 0.82); }
-.sb--schottland dt::before { background: #FFFFFF; box-shadow: none; }
-.sb--schottland dd { display: flex; align-items: center; gap: 0.6rem; -webkit-hyphens: manual; hyphens: manual; }
 .saltire { width: 1.6em; height: 0.96em; flex: none; border-radius: 3px; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85); }
 
 /* Stadion: Eintrittskarten mit Abriss */
@@ -600,19 +506,6 @@ main { counter-reset: abschnitt; }
 .stadion-fuss svg { width: 1.15rem; height: 1.15rem; flex: none; color: var(--accent); }
 
 /* Quiz: Karte mit Fragen, wird vom Skript gefüllt */
-.quiz-buehne { display: grid; grid-template-columns: minmax(0, 50rem) minmax(0, 1fr); gap: 2rem 3rem; align-items: center; }
-.quiz {
-  position: relative; overflow: hidden; isolation: isolate; display: grid; gap: 1.3rem; min-width: 0;
-  padding: clamp(1.25rem, 3.2vw, 2.4rem); border-radius: 32px; border: 1.5px solid transparent;
-  background:
-    radial-gradient(30rem 16rem at 100% 0%, rgba(var(--blau-rgb), 0.3), transparent 70%) padding-box,
-    linear-gradient(var(--surface-solid), var(--surface-solid)) padding-box,
-    conic-gradient(from var(--winkel), rgba(var(--blau-rgb), 0.95), rgba(var(--glanz2-rgb), 0.8), rgba(var(--glanz-rgb), 0.75), rgba(var(--blau-rgb), 0.95)) border-box;
-}
-.quiz::after {
-  content: "?"; position: absolute; z-index: -1; right: 0.2rem; top: -3.4rem; pointer-events: none;
-  font-family: var(--font-serif); font-style: italic; font-size: 16rem; line-height: 1; color: rgba(var(--glanz-rgb), 0.07);
-}
 .quiz [hidden] { display: none !important; }
 .quiz__inhalt { display: contents; }
 .quiz__ohne { color: var(--muted); }
@@ -660,11 +553,7 @@ main { counter-reset: abschnitt; }
 .quiz__urteil { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: clamp(1.6rem, 3.4vw, 2.3rem); line-height: 1.18; max-width: 34rem; }
 .quiz__tipp { color: var(--muted); font-size: 0.95rem; }
 .quiz__tipp a { font-weight: 700; }
-.quiz-seite { display: grid; gap: 1.5rem; justify-items: start; align-content: center; }
-.quiz-seite .sticker { position: relative; }
 .sticker--q1 { --r: 4deg; --d: 0.3s; }
-.sticker--q2 { --r: -3deg; --d: 0.5s; margin-left: 2.5rem; }
-.sticker--q3 { --r: 2deg; --d: 0.7s; margin-left: 0.75rem; }
 
 /* Hall of Fame: Kommentare wie unter einem Clip, ohne Namen */
 .ruhm { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
@@ -706,15 +595,7 @@ main { counter-reset: abschnitt; }
 .ruhm-fuss .ico-tiktok { color: var(--fg); }
 
 /* Folge mir */
-.folge-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 3rem 4rem; align-items: center; }
 .kanaele { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
-.kanal {
-  padding: 1.6rem; gap: 1.15rem; border: 1.5px solid transparent;
-  background:
-    linear-gradient(var(--surface-solid), var(--surface-solid)) padding-box,
-    conic-gradient(from var(--winkel), rgba(var(--blau-rgb), 0.95), rgba(var(--glanz2-rgb), 0.8), rgba(var(--glanz-rgb), 0.75), rgba(var(--blau-rgb), 0.95)) border-box;
-}
-.kanal:hover { border-color: transparent; }
 .kanal__kopf { display: flex; align-items: center; gap: 0.95rem; }
 .kanal__logo { width: 3.5rem; height: 3.5rem; border-radius: 18px; display: grid; place-items: center; flex: none; }
 .kanal__logo svg { width: 1.8rem; height: 1.8rem; }
@@ -803,8 +684,6 @@ a.kanal:hover .kanal__pfeil { transform: rotate(45deg); background: var(--accent
 .top3__liste > li:nth-child(1) .clip { --lauf: 74%; }
 .top3__liste > li:nth-child(2) .clip { --lauf: 47%; }
 .top3__liste > li:nth-child(3) .clip { --lauf: 31%; }
-.kanal__stat { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 0.6rem; }
-.kanal__stat .zahl { font-size: 2.4rem; }
 .chip {
   display: inline-flex; align-items: center; gap: 0.4rem; width: fit-content;
   font-family: var(--font-label); font-size: 0.6875rem; font-weight: 700;
@@ -815,84 +694,13 @@ a.kanal:hover .kanal__pfeil { transform: rotate(45deg); background: var(--accent
 .chip--offen { background: var(--open-bg); color: var(--open-fg); border-color: var(--open-line); }
 .chip--ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-line); }
 
-.handy-buehne { position: relative; display: grid; place-items: center; padding-block: 1.5rem; isolation: isolate; }
-.handy-buehne::before {
-  content: ""; position: absolute; width: 90%; aspect-ratio: 1; border-radius: 50%; z-index: -1;
-  background: radial-gradient(closest-side, rgba(var(--blau-rgb), 0.5), rgba(var(--glanz-rgb), 0.15) 60%, transparent);
-  filter: blur(18px);
-}
-.handy {
-  position: relative; width: min(17.5rem, 78vw); aspect-ratio: 9 / 18.5; padding: 0.6rem; border-radius: 2.8rem;
-  background: linear-gradient(145deg, #1A2D58, #040A1C); border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 50px 100px -35px rgba(var(--blau-rgb), 0.6), inset 0 0 0 2px rgba(255, 255, 255, 0.04);
-  rotate: -5deg;
-}
-.handy__notch { position: absolute; z-index: 2; top: 1.05rem; left: 50%; translate: -50% 0; width: 5.5rem; height: 1.4rem; border-radius: 999px; background: #02060F; }
-.handy__screen {
-  height: 100%; overflow: hidden; border-radius: 2.25rem; padding: 2.9rem 0.9rem 1rem;
-  background: radial-gradient(circle at 50% 0%, rgba(var(--glanz-rgb), 0.3), transparent 55%), #071430;
-  display: grid; align-content: start; justify-items: center; gap: 0.45rem; text-align: center;
-}
-.profil__avatar {
-  width: 4.6rem; height: 4.6rem; border-radius: 50%;
-  background: var(--avatar) center / cover no-repeat, linear-gradient(135deg, var(--accent), var(--eis));
-  box-shadow: 0 0 0 3px #071430, 0 0 0 5px var(--accent-strong);
-}
-.profil__name { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; }
-.profil__handle { font-size: 0.75rem; color: var(--muted); margin-top: -0.35rem; }
-.profil__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.25rem; width: 100%; margin-top: 0.2rem; }
-.profil__stats strong { display: block; font-size: 0.9rem; font-weight: 800; }
-.profil__stats span { display: block; font-size: 0.625rem; color: var(--muted); }
-.profil__folgen { margin-top: 0.15rem; padding: 0.42rem 1.75rem; border-radius: 8px; background: var(--accent-strong); color: #FFFFFF; font-weight: 800; font-size: 0.8125rem; }
-.profil__bio { font-size: 0.72rem; line-height: 1.35; color: var(--fg); max-width: 13rem; }
-.profil__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; width: calc(100% + 1.8rem); margin: 0.35rem -0.9rem 0; }
-.profil__grid span { position: relative; aspect-ratio: 3 / 4; display: grid; place-items: end start; padding: 0.3rem; color: rgba(255, 255, 255, 0.92); }
-.profil__grid b { position: absolute; top: 0.3rem; left: 0.3rem; padding: 0.05rem 0.28rem; border-radius: 4px; background: #FFFFFF; color: var(--hertha); font-size: 0.5rem; font-weight: 800; line-height: 1.4; }
-.profil__grid i { display: inline-flex; align-items: center; gap: 0.12rem; font-style: normal; font-size: 0.56rem; font-weight: 700; }
-.profil__grid span:nth-child(1) { background: linear-gradient(160deg, rgba(var(--blau-rgb), 0.8), rgba(var(--glanz-rgb), 0.35)); }
-.profil__grid span:nth-child(2) { background: linear-gradient(160deg, #1E4FA8, #0E2147); }
-.profil__grid span:nth-child(3) { background: linear-gradient(160deg, rgba(var(--glanz2-rgb), 0.5), rgba(var(--glanz-rgb), 0.25)); }
-.profil__grid span:nth-child(4) { background: linear-gradient(160deg, rgba(var(--glanz3-rgb), 0.6), #0C2456); }
-.profil__grid span:nth-child(5) { background: linear-gradient(160deg, var(--hertha), #061433); }
-.profil__grid span:nth-child(6) { background: linear-gradient(160deg, #2F6BD8, rgba(var(--glanz-rgb), 0.35)); }
-.profil__grid svg { width: 0.6rem; height: 0.6rem; }
 /* Mit Skript zeigen die Kacheln im Handy das Foto in denselben Looks wie die Top 3
    (angepinnt: 658,5K = Platz 1, 144,8K = Platz 3, 192,7K = Platz 2) */
-.profil__grid.mit-foto span { background-repeat: no-repeat; }
-.profil__grid.mit-foto span::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5, 15, 38, 0.8), transparent 55%); }
-.profil__grid.mit-foto i { position: relative; }
-.profil__grid.mit-foto span:nth-child(1) { background-image: var(--foto); background-size: 132%; background-position: 50% 24%; }
-.profil__grid.mit-foto span:nth-child(2) {
-  background-image: var(--karo), var(--foto), linear-gradient(165deg, var(--accent), var(--accent-strong) 45%, #061433);
-  background-blend-mode: soft-light, soft-light, luminosity, normal; background-size: auto, auto, 112%, cover; background-position: 0 0, 0 0, 50% 30%, center;
-}
-.profil__grid.mit-foto span:nth-child(3) {
-  background-image: var(--foto), linear-gradient(165deg, #D6EBFF, var(--himmel) 42%, #0E2A66);
-  background-blend-mode: luminosity, normal; background-size: 160%, cover; background-position: 50% 27%, center;
-}
-.profil__grid.mit-foto span:nth-child(4) {
-  background-image: var(--foto), linear-gradient(165deg, #E4ECF7, #5B6E8E 55%, #1B2742);
-  background-blend-mode: luminosity, normal; background-size: 210%, cover; background-position: 50% 72%, center;
-}
-.profil__grid.mit-foto span:nth-child(5) {
-  background-image: var(--foto), linear-gradient(165deg, var(--accent), var(--hertha));
-  background-blend-mode: luminosity, normal; background-size: 150%, cover; background-position: 25% 40%, center;
-}
-.profil__grid.mit-foto span:nth-child(6) { background-image: var(--foto); background-size: 230%; background-position: 62% 18%; }
 
 /* Kooperationen */
 .koop-cta { margin-top: 1.75rem; }
 
 /* Unterstützen */
-.spenden {
-  position: relative; overflow: hidden; display: grid; gap: 1.6rem; padding: clamp(1.25rem, 3vw, 2.25rem);
-  border-radius: 32px; border: 1.5px solid transparent;
-  background:
-    radial-gradient(36rem 18rem at 0% 0%, rgba(var(--blau-rgb), 0.28), transparent 70%) padding-box,
-    radial-gradient(28rem 16rem at 100% 100%, rgba(var(--glanz2-rgb), 0.08), transparent 70%) padding-box,
-    linear-gradient(var(--surface-solid), var(--surface-solid)) padding-box,
-    conic-gradient(from var(--winkel), rgba(var(--blau-rgb), 0.95), rgba(var(--glanz2-rgb), 0.8), rgba(var(--glanz-rgb), 0.75), rgba(var(--blau-rgb), 0.95)) border-box;
-}
 .spenden > * { position: relative; }
 .spenden__stern { position: absolute; width: 12rem; height: 12rem; right: -3rem; top: -3rem; color: rgba(var(--glanz2-rgb), 0.07); pointer-events: none; }
 .betraege { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.7rem; }
@@ -975,7 +783,6 @@ html:not(.js) .denkste:target, .denkste.offen { display: grid; }
 .kontakt-fakten { margin: 0; display: flex; flex-wrap: wrap; gap: 1rem 3.5rem; }
 .kontakt-fakten dt { font-family: var(--font-label); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
 .kontakt-fakten dd { margin: 0.25rem 0 0; font-weight: 700; font-size: 1.125rem; }
-.riesig h2 { font-size: clamp(2.8rem, 9vw, 7.25rem); }
 
 footer { padding-block: 2.5rem 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
 footer .wrap { display: grid; gap: 1.5rem; }
@@ -1041,24 +848,20 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
   .aurora span:nth-child(2) { animation: treiben 36s -12s ease-in-out infinite alternate; }
   .aurora span:nth-child(3) { animation: treiben 42s -20s ease-in-out infinite alternate; }
   .verlauf-text { animation: schimmer 8s linear infinite; }
-  .hero__kicker, .hero__profil, .kommi, .kurz, .folge { animation: hoch 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .hero__kicker, .hero__profil, .kommi, .folge { animation: hoch 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
   .kommi { animation-delay: 0.35s; }
-  .kurz { animation-delay: 0.48s; }
-  .hero__profil { animation-delay: 0.58s; }
+    .hero__profil { animation-delay: 0.58s; }
   .folge { animation-delay: 0.68s; }
   .name__vor { animation: aufziehen 1.1s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both, schimmer 8s 1.2s linear infinite; }
   .name__nach { animation: aufziehen 1.1s 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
   .hero__bild { animation: reinzoomen 1.2s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
   .orb { animation: pulsieren 7s ease-in-out infinite; }
-  .rahmen, .kanal, .spenden, .quiz { animation: drehen 8s linear infinite; }
+  .rahmen { animation: drehen 8s linear infinite; }
   .stempel { animation: kreisen 24s linear infinite; }
   .spenden__stern { animation: kreisen 40s linear infinite; }
   .sticker { animation: pop 0.6s var(--d, 1s) cubic-bezier(0.3, 1.4, 0.5, 1) both, schweben 6s var(--d, 1s) ease-in-out infinite; }
-  .sticker--1 { --d: 1.2s; }
-  .sticker--2 { --d: 1.5s; }
-  .sticker--3 { --d: 1.8s; }
-  .sticker--4 { --d: 2.1s; }
-  .kommi__tippen { display: flex; animation: weg 0.3s 1.5s forwards; }
+    .sticker--2 { --d: 1.5s; }
+      .kommi__tippen { display: flex; animation: weg 0.3s 1.5s forwards; }
   .kommi__tippen i { animation: hupf 1s ease-in-out infinite; }
   .kommi__tippen i:nth-child(2) { animation-delay: 0.15s; }
   .kommi__tippen i:nth-child(3) { animation-delay: 0.3s; }
@@ -1067,10 +870,8 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
   .kommi__herz svg { animation: herzpop 0.7s 2.4s both; }
   .scroll-hinweis svg { animation: runter 1.6s ease-in-out infinite; }
   .band--hell .band__spur { animation: laufen 34s linear infinite; }
-  .band--dunkel .band__spur { animation: laufen 40s linear infinite reverse; }
-  .baender:hover .band__spur { animation-play-state: paused; }
-  .handy { animation: schweben 7s ease-in-out infinite; }
-  .menu[open] nav { animation: da 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+    .baender:hover .band__spur { animation-play-state: paused; }
+    .menu[open] nav { animation: da 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
   .denkste.offen { animation: einblenden 0.25s both; }
   .denkste.offen .denkste__box { animation: hochgleiten 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
   .denkste.offen .blase { animation: da 0.4s 0.35s both; }
@@ -1080,8 +881,8 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
   .quiz__weiter { animation: da 0.35s 0.15s both; }
   .quiz__antwort.richtig .quiz__zeichen, .quiz__antwort.falsch .quiz__zeichen { animation: herzpop 0.45s both; }
   @supports (animation-timeline: view()) {
-    .abschnitt .sec-head, .ueber__text > *, .stats > li, .kanaele > li, .kacheln > li, .steckbrief > div,
-    .handy-buehne, .koop-cta, .kontakt-gross > *, .zitat blockquote, .zitat figcaption, .betraege, .spenden__wege,
+    .kapitel__kopf, .teil__kopf, .steckbrief-karte, .ueber__text > *, .stats > li, .kanaele > li, .kacheln > li,
+    .koop-cta, .kontakt-gross > *, .zitat blockquote, .zitat figcaption, .betraege, .spenden__wege,
     .tickets > li, .stadion-fuss, .quiz-buehne, .top3, .ruhm > li, .ruhm-fuss {
       animation: auftauchen linear both;
       animation-timeline: view();
@@ -1096,26 +897,15 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
   .nav__links { display: none; }
   .menu { display: block; }
   .nav__apps { margin-left: auto; }
-  .sticker--3, .sticker--4 { display: none; }
-  .sticker--1 { left: -18%; }
-  .sticker--2 { right: -14%; }
-}
-@media (max-width: 980px) {
-  .folge-grid { grid-template-columns: minmax(0, 1fr); }
-  .quiz-buehne { grid-template-columns: minmax(0, 1fr); }
-  .quiz-seite { display: none; }
+      .sticker--2 { right: -14%; }
 }
 @media (max-width: 900px) {
-  .steckbrief { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-  .sb--breit { grid-column: 1 / -1; }
-  .tickets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tickets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tickets > li:last-child { grid-column: 1 / -1; }
   .ruhm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ruhm > li:last-child { grid-column: 1 / -1; }
   .ruhm > li:nth-child(n) .ruhm__kommi { margin-top: 0; }
-  .ueber { grid-template-columns: minmax(0, 1fr); }
-  .ueber .sec-head { position: static; }
-}
+    }
 @media (max-width: 820px) {
   /* Einstieg wie ein Profil: großes Foto mit Name, dann Handle, Zahlen, Knöpfe und der Spruch */
   .hero { min-height: 0; padding-block: 5.25rem 2.5rem; align-items: start; }
@@ -1150,8 +940,7 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
   .aktionen .btn--primary { flex-grow: 1.3; }
   .aktionen .btn--herz { flex: none; width: 3.1rem; }
   .kommi { order: 5; margin-top: 1.5rem; max-width: none; animation-delay: 0.5s; }
-  .kurz { order: 6; margin-top: 1.15rem; animation-delay: 0.6s; }
-  .nav__apps { display: none; }
+    .nav__apps { display: none; }
   .menu { margin-left: auto; }
   .leiste {
     position: fixed; z-index: 35; left: 50%; bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
@@ -1165,19 +954,15 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
   }
   .leiste.an { transform: translate(-50%, 0); visibility: visible; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s; }
   footer { padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)); }
-  .band--dunkel { margin-top: -1rem; }
-  .scroll-hinweis { display: none; }
-  .stats { grid-template-columns: minmax(0, 1fr); }
-  .stats li { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.25rem; padding: 1.1rem 1.4rem; }
-}
+    .scroll-hinweis { display: none; }
+    }
 @media (max-width: 560px) {
   .betraege { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .spenden__wege .btn { flex: 1 1 100%; }
   .nav__in { padding-left: 0.95rem; gap: 0.5rem; }
   .app-rund { width: 2.75rem; height: 2.75rem; }
   .menu summary { min-height: 2.75rem; padding-inline: 1rem; }
-  .handy { width: min(17.5rem, 68vw); }
-  .denkste { place-items: end stretch; padding: 0; }
+    .denkste { place-items: end stretch; padding: 0; }
   .denkste__box {
     width: 100%; max-height: 92dvh; border-radius: 28px 28px 0 0; border-bottom: 0;
     padding: 1.1rem 1.15rem max(1.25rem, env(safe-area-inset-bottom));
@@ -1187,52 +972,19 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
   .denkste__knoepfe .btn { flex: 1 1 100%; }
   .kommi { padding: 0.85rem 1rem 0.85rem 0.85rem; }
   .kommi__avatar { width: 2.35rem; height: 2.35rem; }
-  .sb { padding: 1.05rem 1.05rem 1.15rem; border-radius: 20px; }
-  .sb dd { font-size: 1.05rem; }
-  .sb dd.chips, .sb .thema, .sb--hobbys .thema { font-size: 0.875rem; }
-}
+      }
 @media (max-width: 600px) {
   /* Abschnitte am Handy kompakter */
-  .abschnitt { padding-block: 3.75rem; }
-  .abschnitt[data-wort]::before { display: none; }
-  .sec-head { gap: 0.7rem; margin-bottom: 1.6rem; }
-  .sec-head h2 { font-size: clamp(2.3rem, 11vw, 2.9rem); }
-  .sec-head p { font-size: 1.03rem; }
-  .riesig h2 { font-size: clamp(2.6rem, 12.5vw, 3.2rem); }
-  .baender { padding-block: 2.75rem; }
-  .band__teil span { font-size: 1.3rem; padding-inline: 1rem; }
-  .zitat { padding-block: 2.5rem 3rem; }
+                  .zitat { padding-block: 2.5rem 3rem; }
   .zitat blockquote { font-size: clamp(2.1rem, 10vw, 2.6rem); }
 
   /* Steckbrief: Hobbys oben, zwei Farbkacheln nebeneinander, darunter eine Liste */
-  .steckbrief { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 0.6rem; }
-  .sb--community { display: none; }
-  .sb--hobbys { grid-column: 1 / -1; margin-bottom: 0.6rem; }
-  .sb--liebe, .sb--hertha { margin-bottom: 0.6rem; align-content: space-between; min-height: 7.25rem; }
-  .sb--schottland { grid-column: 1 / -1; margin-bottom: 0.6rem; }
-  .sb--zeile {
-    order: 1; grid-column: 1 / -1; grid-template-columns: 6.6rem minmax(0, 1fr); align-items: baseline; gap: 0.25rem 0.75rem;
-    padding: 0.95rem 1.1rem; border-radius: 0; border-width: 0 1px 1px;
-  }
-  .sb--zeile:hover { transform: none; }
-  .sb--zeile:nth-child(3) { border-top-width: 1px; border-radius: 22px 22px 0 0; }
-  .sb--zeile:last-child { border-radius: 0 0 22px 22px; }
-  .sb--zeile dt { font-size: 0.6875rem; letter-spacing: 0.06em; }
-  .sb--zeile dt::before { display: none; }
-  .sb--zeile dd { font-size: 1rem; }
-  .sb--zeile .thema { font-size: 0.8125rem; padding: 0.12rem 0.55rem; }
-  .sb--liebe dd, .sb--hertha dd { -webkit-hyphens: manual; hyphens: manual; }
-  .steckbrief > div { animation: none; }
-
+                              
   /* Über mich: die drei Zahlen nebeneinander */
   .ueber__text .lead { font-size: 1.35rem; }
   .ueber__text p { font-size: 1.03rem; }
   .ueber__text .schluss { font-size: 1.15rem; }
-  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-top: 2.25rem; }
-  .stats li { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0.4rem; padding: 1rem 0.7rem 0.95rem; border-radius: 20px; }
-  .stat__zahl { font-size: clamp(1.5rem, 7.6vw, 2.1rem); }
-  .stat__text { font-size: 0.8rem; line-height: 1.3; }
-
+        
   /* Stadion: Eintrittskarten zum Wischen */
   .tickets {
     display: flex; gap: 0.8rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
@@ -1251,10 +1003,7 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
   .stadion-fuss svg { margin-top: 0.2rem; }
 
   /* Folge mir: kein Handy im Handy, Karten kompakter */
-  .handy-buehne { display: none; }
-  .kanal { padding: 1.25rem; gap: 0.9rem; }
-  .kanal__stat .zahl { font-size: 2rem; }
-  .top3 { max-width: none; margin-top: 1.25rem; gap: 0.6rem; }
+        .top3 { max-width: none; margin-top: 1.25rem; gap: 0.6rem; }
   .top3__liste { gap: 0.5rem; }
   .clip { border-radius: 14px; }
   .clip__platz { top: 0.4rem; left: 0.4rem; padding: 0.04rem 0.32rem; font-size: 0.6875rem; }
@@ -1264,9 +1013,7 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
   .clip__aufrufe { font-size: 0.8125rem; left: 0.45rem; bottom: 0.55rem; }
 
   /* Quiz: Antworten untereinander */
-  .quiz { border-radius: 26px; padding: 1.15rem 1.1rem 1.25rem; gap: 1.05rem; }
-  .quiz::after { font-size: 11rem; top: -2.4rem; right: -0.2rem; }
-  .quiz__frage { font-size: 1.65rem; }
+      .quiz__frage { font-size: 1.65rem; }
   .quiz__antworten { grid-template-columns: minmax(0, 1fr); gap: 0.55rem; }
   .quiz__antwort { min-height: 3.4rem; font-size: 1rem; padding: 0.65rem 0.9rem 0.65rem 0.7rem; border-radius: 18px; }
   .quiz__antwort:hover { transform: none; }
@@ -1277,33 +1024,15 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
   .quiz__urteil { font-size: 1.55rem; }
 
   /* Hall of Fame zum Wischen */
-  .ruhm {
-    display: flex; gap: 0.8rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; align-items: stretch;
-    margin-inline: calc(-1 * var(--rand-l)) calc(-1 * var(--rand-r));
-    padding: 1.1rem var(--rand-r) 1.25rem var(--rand-l); scroll-padding-inline: var(--rand-l);
-    scrollbar-width: none;
-  }
-  .ruhm::-webkit-scrollbar { display: none; }
-  .ruhm > li { flex: 0 0 min(84%, 20rem); scroll-snap-align: start; animation: none; }
-  .ruhm > li:nth-child(n) .ruhm__kommi { rotate: 0deg; margin-top: 0; }
-  .ruhm__kommi { padding: 1.2rem 1.15rem 1.1rem; }
+          .ruhm__kommi { padding: 1.2rem 1.15rem 1.1rem; }
   .ruhm__kommi blockquote { font-size: 1.1rem; }
 
   /* Kooperationen zum Wischen */
-  .kacheln {
-    display: flex; gap: 0.7rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
-    margin-inline: calc(-1 * var(--rand-l)) calc(-1 * var(--rand-r));
-    padding: 0.3rem var(--rand-r) 0.6rem var(--rand-l); scroll-padding-inline: var(--rand-l);
-    scrollbar-width: none;
-  }
-  .kacheln::-webkit-scrollbar { display: none; }
-  .kacheln > li { flex: 0 0 min(80%, 19rem); scroll-snap-align: start; animation: none; }
-  .koop-cta { margin-top: 1.25rem; }
+        .koop-cta { margin-top: 1.25rem; }
   .koop-cta .btn { flex: 1 1 100%; }
 
   /* Unterstützen und Kontakt */
-  .spenden { padding: 1.15rem; border-radius: 26px; gap: 1.25rem; }
-  .betraege { gap: 0.55rem; }
+    .betraege { gap: 0.55rem; }
   .betraege button { padding: 0.8rem 0.5rem; border-radius: 18px; }
   .betraege strong { font-size: 1.45rem; }
   .kontakt-gross { gap: 1.5rem; }
@@ -1315,6 +1044,161 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
 @media (prefers-reduced-motion: reduce) {
   .leiste, .leiste.an { transition: none; }
 }
+/* ================= v13: aufgeräumt ================= */
+[hidden] { display: none !important; }
+
+/* Überschriften: Akzent nur über die Farbe. Serifen-Kursiv bleibt für Spruch und Zitate */
+h2 em, h3 em {
+  font-family: inherit; font-style: normal; font-weight: inherit; letter-spacing: inherit;
+  color: var(--accent);
+}
+
+/* Ein Laufband, gerade */
+.baender { position: relative; z-index: 1; overflow: hidden; }
+.band { position: relative; padding-block: 0.8rem; }
+.band--hell { color: var(--hertha); background: linear-gradient(90deg, #FFFFFF, var(--eis) 45%, var(--accent)); }
+.band__teil span {
+  padding-inline: 1.1rem; white-space: nowrap; text-transform: uppercase;
+  font-size: clamp(1.05rem, 2.1vw, 1.55rem); font-weight: 800; letter-spacing: -0.01em; line-height: 1.2;
+}
+.band__teil svg { width: 0.95rem; height: 0.95rem; }
+.band__teil .band__flagge { width: 1.8rem; height: 1.08rem; box-shadow: 0 0 0 1.5px rgba(0, 77, 158, 0.35); }
+
+/* Kapitel und Blöcke darin */
+main > .kapitel { position: relative; overflow-x: clip; padding-block: clamp(4.5rem, 9vw, 7.5rem); }
+.kapitel + .kapitel { border-top: 1px solid var(--line); }
+.kapitel > .wrap { position: relative; z-index: 1; }
+.kapitel__kopf { display: grid; gap: 0.9rem; max-width: 50rem; margin-bottom: clamp(2.25rem, 4.5vw, 3.25rem); }
+.kapitel__kopf h2 { font-size: clamp(2.4rem, 5.6vw, 4.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.98; }
+.kapitel__kopf > p:not(.label) { color: var(--muted); font-size: 1.125rem; max-width: 40rem; text-wrap: pretty; }
+.teil { margin-top: clamp(3.75rem, 8vw, 6rem); padding-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid var(--line); }
+.teil__kopf { display: grid; gap: 0.6rem; max-width: 46rem; margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+.teil__kopf h3 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.04; }
+.teil__kopf > p:not(.mini-label) { color: var(--muted); font-size: 1.0625rem; max-width: 38rem; text-wrap: pretty; }
+.mini-label {
+  font-family: var(--font-label); font-size: 0.6875rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.12em; color: var(--muted);
+}
+
+/* Nur noch ein Sticker am Foto: oben rechts über der Mütze */
+.sticker--2 { top: 12%; right: -12%; }
+
+/* Ein Kartenstil: .kachel. Nur Links heben sich beim Drüberfahren */
+.kachel:hover { transform: none; }
+a.kachel:hover { transform: translateY(-4px); }
+
+/* Wer ich bin: Steckbrief-Karte links, Text rechts */
+.ich { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 2.5rem clamp(2.5rem, 5.5vw, 5.5rem); align-items: start; }
+.steckbrief-karte { gap: 1.35rem; padding: clamp(1.25rem, 2.6vw, 2rem); }
+.steckbrief__kopf { display: grid; gap: 0.45rem; }
+.steckbrief__kopf h3 { font-size: clamp(1.55rem, 2.4vw, 2rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; }
+.steckbrief__kopf > p:not(.mini-label) { color: var(--muted); font-size: 0.975rem; }
+.steckbrief__hobbys { display: grid; gap: 0.55rem; }
+.steckbrief__hobbys .chips { list-style: none; margin: 0; padding: 0; gap: 0.4rem; }
+.steckbrief__hobbys .thema { font-size: 0.95rem; padding: 0.3rem 0.85rem; }
+.steckbrief { margin: 0; display: grid; border-top: 1px solid var(--line); }
+.steckbrief > div {
+  display: grid; grid-template-columns: 8.25rem minmax(0, 1fr); gap: 0.2rem 1rem; align-items: baseline;
+  padding: 0.78rem 0; border-bottom: 1px solid var(--line);
+}
+.steckbrief > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.steckbrief dt { font-family: var(--font-label); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.steckbrief dd { margin: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.35; overflow-wrap: break-word; }
+.steckbrief dd .saltire { width: 1.35em; height: 0.81em; margin-right: 0.45rem; vertical-align: -0.12em; }
+.ich__text { display: grid; gap: 1rem; min-width: 0; }
+.ich__text .stats { margin-top: 1.25rem; }
+
+/* Drei Sätze in Zahlen, ohne Kacheln */
+.stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.stats li { display: grid; align-content: start; gap: 0.3rem; min-width: 0; padding: 1.15rem 1rem 0 0; }
+.stats li + li { padding-left: 1.1rem; border-left: 1px solid var(--line); }
+.stat__zahl {
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums;
+  background: linear-gradient(120deg, var(--accent), var(--eis)); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.stat__text { color: var(--muted); font-weight: 650; font-size: 0.95rem; line-height: 1.35; }
+
+/* Quiz: eine ruhige Karte, ein Sticker an der Ecke */
+.quiz-buehne { position: relative; }
+.quiz-buehne > .sticker { top: -1.15rem; right: 1.75rem; }
+.quiz {
+  position: relative; overflow: hidden; isolation: isolate; display: grid; gap: 1.3rem; min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: 26px; border: 1px solid var(--line); background: var(--surface);
+}
+
+/* Folge mir: Kanäle links, Top 3 rechts, kein Handy mehr */
+.folge-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 4vw, 3.5rem); align-items: start; }
+.folge-grid .kanaele { grid-template-columns: minmax(0, 1fr); }
+.folge-grid .top3 { margin-top: 0; max-width: none; }
+.kanal { padding: 1.4rem 1.5rem; gap: 0.9rem; }
+
+/* Unterstützen (erst sichtbar mit Spenden-Link) im selben Kartenstil */
+.spenden {
+  position: relative; overflow: hidden; display: grid; gap: 1.6rem; padding: clamp(1.25rem, 3vw, 2.25rem);
+  border-radius: 26px; border: 1px solid var(--line); background: var(--surface);
+}
+
+/* Menü am Handy: drei Kapitel mit Inhalt darunter, ohne Nummern */
+.menu a { display: grid; gap: 0.15rem; }
+.menu a span { font-size: 0.8125rem; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+
+@media (min-width: 901px) {
+  /* Text bleibt stehen, während die längere Steckbrief-Karte daneben vorbeiläuft */
+  .ich__text { position: sticky; top: 6.5rem; }
+}
+@media (max-width: 1100px) {
+  .sticker--2 { right: -7%; }
+}
+@media (max-width: 980px) {
+  .quiz-buehne > .sticker { display: none; }
+}
+@media (max-width: 900px) {
+  .ich { grid-template-columns: minmax(0, 1fr); }
+  .folge-grid { grid-template-columns: minmax(0, 1fr); }
+  .folge-grid .kanaele { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+}
+@media (max-width: 600px) {
+  main > .kapitel { padding-block: 3.75rem; }
+  .kapitel__kopf { gap: 0.7rem; margin-bottom: 1.75rem; }
+  .kapitel__kopf h2 { font-size: clamp(2.3rem, 11vw, 2.9rem); }
+  .kapitel__kopf > p:not(.label) { font-size: 1.03rem; }
+  .teil { margin-top: 3.25rem; padding-top: 2.25rem; }
+  .teil__kopf { margin-bottom: 1.4rem; }
+  .teil__kopf h3 { font-size: clamp(1.75rem, 8.4vw, 2.15rem); }
+  .teil__kopf > p:not(.mini-label) { font-size: 1rem; }
+  .band { padding-block: 0.65rem; }
+  .band__teil span { font-size: 1.05rem; padding-inline: 0.85rem; }
+  .band__teil svg { width: 0.8rem; height: 0.8rem; }
+  .ich { gap: 2.25rem; }
+  .steckbrief-karte { gap: 1.15rem; padding: 1.15rem 1.1rem 1.2rem; border-radius: 22px; }
+  .steckbrief > div { grid-template-columns: 6.9rem minmax(0, 1fr); gap: 0.2rem 0.8rem; padding: 0.72rem 0; }
+  .steckbrief dd { font-size: 1rem; }
+  .steckbrief__hobbys .thema { font-size: 0.875rem; padding: 0.26rem 0.75rem; }
+  .stats li { padding: 1rem 0.6rem 0 0; }
+  .stats li + li { padding-left: 0.75rem; }
+  .stat__zahl { font-size: clamp(1.55rem, 7.6vw, 2rem); }
+  .stat__text { font-size: 0.8125rem; }
+  .quiz { border-radius: 22px; padding: 1.15rem 1.1rem 1.25rem; gap: 1.05rem; }
+  .kanal { padding: 1.2rem 1.25rem; gap: 0.8rem; }
+  .spenden { padding: 1.15rem; border-radius: 22px; gap: 1.25rem; }
+  /* Kooperationen und Hall of Fame untereinander statt zum Wischen */
+  .kacheln { grid-template-columns: minmax(0, 1fr); gap: 0.7rem; }
+  .kacheln .kachel { grid-template-columns: auto minmax(0, 1fr); gap: 0.25rem 1rem; padding: 1.1rem 1.15rem 1.15rem; }
+  .kacheln .ico { grid-row: span 2; width: 2.75rem; height: 2.75rem; border-radius: 14px; }
+  .kacheln .ico svg { width: 1.3rem; height: 1.3rem; }
+  .kacheln h3 { font-size: 1.1rem; align-self: end; }
+  .kacheln .meta { font-size: 0.95rem; }
+  .ruhm { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .ruhm > li:last-child { grid-column: auto; }
+  .ruhm > li:nth-child(1) .ruhm__kommi { --r: -0.8deg; }
+  .ruhm > li:nth-child(2) .ruhm__kommi { --r: 0.6deg; }
+  .ruhm > li:nth-child(3) .ruhm__kommi { --r: -0.4deg; }
+}
+@media (max-width: 420px) {
+  .steckbrief > div { grid-template-columns: 6.3rem minmax(0, 1fr); gap: 0.2rem 0.7rem; }
+  .steckbrief dt { letter-spacing: 0.04em; }
+}
+
 @media print {
   #glanz, .aurora, .korn, .baender, .nav, .cursor, .fortschritt, .sticker, .scroll-hinweis, .leiste { display: none; }
   * { animation: none !important; }
@@ -1331,7 +1215,7 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
        - links.whatsapp:  Knopf „Nachricht“ und die Leiste unten. Zurzeit "#denkste" = Witz-Fenster
                           „Ja, denkste.“ statt echtem Kontakt. Echt wäre ein Chat ("https://wa.me/49…").
        - links.whatsappKanal: Link zum WhatsApp-Kanal ("https://whatsapp.com/channel/…"). Gilt für die
-                          Kanal-Kachel unter „Folge mir“ und das WhatsApp-Symbol oben. Leer: auch dort der Witz.
+                          WhatsApp-Kachel unter „Folge mir“ und das WhatsApp-Symbol oben. Leer: auch dort der Witz.
        - links.topclip:   direkter Link zum Top-Clip (zurzeit der Clip mit 658,5K Aufrufen).
                           Neuer Top-Clip: Link hier tauschen und nach "658,5K" suchen.
                           Leer: Alle Top-Clip-Links führen zum TikTok-Profil.
@@ -1344,9 +1228,11 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
        - followerQuelle:  Adresse, die {"follower": 29100, "likes": 946200, "stand": "2026-12-11"} liefert.
                           Solange sie leer ist, gelten die Zahlen, die fest im HTML stehen
                           (29,1K Follower, 946,2K Likes, Top-Clip 658,5K, Stand 11.12.2026).
-                          Von Hand ändern: nach "29,1K", "946,2K" und "11.12.2026" suchen.
-       - spenden.paypal / kofi / coffee
-     Leere Einträge ("") bleiben als "Link folgt" sichtbar.
+                          Sie stehen nur noch im Einstieg (Handy) und auf der Fotokarte (Desktop).
+                          Von Hand ändern: nach "29,1K" und "946,2K" suchen.
+       - spenden.paypal / kofi / coffee: Solange alle drei leer sind, bleiben „Unterstützen“,
+                          das Herz im Einstieg und „Oder du gibst einen aus“ unsichtbar. Sobald einer
+                          eingetragen ist, erscheint alles, leere Anbieter bleiben weg.
 
   2) PLATZHALTER stehen in eckigen Klammern und sind mit class="ph" gestrichelt markiert.
 
@@ -1355,7 +1241,7 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
      <img src="…"> den langen Wert durch "foto.jpg" ersetzen und foto.jpg (Hochformat 4:5)
      daneben legen. Das kleine Rundbild steht oben im Stil unter --avatar.
 
-  4) BEWEGUNG: Farbwolken, Lichtpunkte, Laufbänder, schwebende Sprechblasen, Mauszeiger-Ring,
+  4) BEWEGUNG: Farbwolken, Lichtpunkte, ein Laufband, zwei schwebende Sticker, Mauszeiger-Ring,
      Kippeffekt der Fotokarte und Einblenden beim Scrollen. Alles reine Dekoration ohne externe
      Bibliothek. Bei "Bewegung reduzieren" steht alles still.
 
@@ -1386,6 +1272,15 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
      (Geschäftsadresse statt Wohnadresse), Hoster eintragen und vor dem Start prüfen lassen.
 
  11) EASTER EGG: Fünfmal schnell auf den runden Stempel am Foto tippen.
+
+ 12) AUFBAU (seit v13): Einstieg, ein Laufband, dann drei Kapitel. Jedes Kapitel ist eine
+     <section class="kapitel"> mit großer Überschrift, darin Blöcke als <section class="teil">.
+       - „Wer ich bin“ (id="wer-ich-bin"): Steckbrief, Über mich, Quiz. Danach das Zitat.
+       - „Was ich mache“ (id="was-ich-mache"): Stadion, Folge mir mit Top 3, Hall of Fame.
+       - „Zusammenarbeit“ (id="zusammenarbeit"): Kooperationen, Unterstützen (versteckt), Kontakt.
+     Die alten Sprungmarken (#steckbrief, #ueber-mich, #stadion, #quiz, #folge-mir, #kommis,
+     #kooperationen, #kontakt) funktionieren weiter. Kartenstil für alles ist class="kachel",
+     Hingucker bleiben nur die Eintrittskarten und die Kommis. Serifen-Kursiv nur für Spruch und Zitate.
 -->
 
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -1418,17 +1313,12 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
 <header class="nav">
   <div class="nav__in">
     <a class="nav__brand" href="#inhalt"><span class="verlauf-text">Lani</span></a>
-    <span class="nav__entwurf" title="Version 12 vom 12.12.2026. Inhalte in eckigen Klammern sind Platzhalter"><span class="nav__entwurf-wort">Entwurf </span>v12</span>
+    <span class="nav__entwurf" title="Version 13 vom 15.12.2026. Inhalte in eckigen Klammern sind Platzhalter"><span class="nav__entwurf-wort">Entwurf </span>v13</span>
     <nav class="nav__links" aria-label="Hauptnavigation">
       <ul class="snav">
-        <li><a href="#steckbrief">Steckbrief</a></li>
-        <li><a href="#ueber-mich">Über mich</a></li>
-        <li><a href="#stadion">Stadion</a></li>
-        <li><a href="#quiz">Quiz</a></li>
-        <li><a href="#folge-mir">Folge mir</a></li>
-        <li><a href="#kooperationen">Kooperationen</a></li>
-        <li><a href="#unterstuetzen">Unterstützen</a></li>
-        <li><a href="#kontakt">Kontakt</a></li>
+        <li><a href="#wer-ich-bin">Wer ich bin</a></li>
+        <li><a href="#was-ich-mache">Was ich mache</a></li>
+        <li><a href="#zusammenarbeit">Zusammenarbeit</a></li>
       </ul>
     </nav>
     <div class="nav__apps">
@@ -1439,14 +1329,9 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
       <summary>Menü</summary>
       <nav aria-label="Menü">
         <ul>
-          <li><a href="#steckbrief">Steckbrief</a></li>
-          <li><a href="#ueber-mich">Über mich</a></li>
-          <li><a href="#stadion">Stadion</a></li>
-          <li><a href="#quiz">Quiz</a></li>
-          <li><a href="#folge-mir">Folge mir</a></li>
-          <li><a href="#kooperationen">Kooperationen</a></li>
-          <li><a href="#unterstuetzen">Unterstützen</a></li>
-          <li><a href="#kontakt">Kontakt</a></li>
+          <li><a href="#wer-ich-bin">Wer ich bin<span>Steckbrief, Über mich, Quiz</span></a></li>
+          <li><a href="#was-ich-mache">Was ich mache<span>Stadion, TikTok, Kommis</span></a></li>
+          <li><a href="#zusammenarbeit">Zusammenarbeit<span>Kooperationen, Kontakt</span></a></li>
         </ul>
       </nav>
     </details>
@@ -1471,7 +1356,6 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
             <p class="kommi__fuss" aria-hidden="true"><span>Antworten</span><span class="kommi__herz"><svg><use href="#i-herz-voll"/></svg>Gefällt dir. Gib’s zu.</span></p>
           </div>
         </figure>
-        <p class="kurz">Keine Sorge, ich beiße nicht. Ich kommentiere nur. Und wenn du schon mal da bist: Hier gibt’s Berlin, ganz viel Hertha, ein bisschen Schottland und noch mehr Liebe. Vielleicht änderst du deine Meinung über mich. Vielleicht auch nicht. Folgen darfst du trotzdem.</p>
         <div class="hero__profil">
           <p class="hero__handle"><svg class="ico-tiktok" aria-hidden="true"><use href="#i-tiktok"/></svg><span data-handle="tiktok">@lanibrauchtliebe</span></p>
           <ul class="zahlen" aria-label="TikTok in Zahlen">
@@ -1484,9 +1368,9 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
           <div class="actions aktionen">
             <a class="btn btn--primary" data-kanal="tiktok" href="#folge-mir"><svg class="ico-tiktok" aria-hidden="true"><use href="#i-tiktok"/></svg>Folgen<span class="vh"> auf TikTok</span></a>
             <a class="btn" data-kanal="whatsapp" href="#denkste"><svg class="ico-wa" aria-hidden="true"><use href="#i-whatsapp"/></svg>Nachricht<span class="vh"> per WhatsApp</span></a>
-            <a class="btn btn--herz" href="#unterstuetzen" aria-label="Unterstützen: gib einen aus"><svg aria-hidden="true"><use href="#i-herz"/></svg></a>
+            <a class="btn btn--herz" href="#unterstuetzen" data-spenden hidden aria-label="Unterstützen: gib einen aus"><svg aria-hidden="true"><use href="#i-herz"/></svg></a>
           </div>
-          <p class="nebenlink">Oder du <a href="#unterstuetzen">gibst einen aus</a>. Ich nehm’s dir nicht übel.</p>
+          <p class="nebenlink" data-spenden hidden>Oder du <a href="#unterstuetzen">gibst einen aus</a>. Ich nehm’s dir nicht übel.</p>
         </div>
       </div>
 
@@ -1511,85 +1395,86 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
           <text font-size="10" font-weight="700" fill="#9CCBFF" font-family="ui-monospace, Menlo, Consolas, monospace"><textPath href="#stempel-kreis" textLength="274" lengthAdjust="spacing">LANI BRAUCHT LIEBE • HERTHANERIN • </textPath></text>
           <use href="#i-stern" x="48" y="48" width="24" height="24" style="color:#FFFFFF"/>
         </svg>
-        <span class="sticker sticker--1" aria-hidden="true">Erst lesen, dann aufregen.</span>
-        <span class="sticker sticker--2" aria-hidden="true">Blau-weiß bis ins Grab.</span>
-        <span class="sticker sticker--3" aria-hidden="true">Liebe ist, wenn du trotzdem folgst.</span>
-        <span class="sticker sticker--4" aria-hidden="true">Kannst du anders sehen. Ist dann halt falsch.</span>
+        <span class="sticker sticker--2" aria-hidden="true">Erst lesen, dann aufregen.</span>
       </div>
     </div>
-    <a class="scroll-hinweis" href="#steckbrief"><span>Scroll</span><svg aria-hidden="true"><use href="#i-runter"/></svg></a>
+    <a class="scroll-hinweis" href="#wer-ich-bin"><span>Scroll</span><svg aria-hidden="true"><use href="#i-runter"/></svg></a>
   </div>
 
   <div class="baender" aria-hidden="true">
     <div class="band band--hell">
       <div class="band__spur">
-        <div class="band__teil"><span>Lani</span><svg><use href="#i-stern"/></svg><span>Berlin</span><svg><use href="#i-stern"/></svg><span>Herthanerin</span><svg><use href="#i-stern"/></svg><span>Liebe</span><svg><use href="#i-stern"/></svg></div>
-        <div class="band__teil"><span>Lani</span><svg><use href="#i-stern"/></svg><span>Berlin</span><svg><use href="#i-stern"/></svg><span>Herthanerin</span><svg><use href="#i-stern"/></svg><span>Liebe</span><svg><use href="#i-stern"/></svg></div>
-      </div>
-    </div>
-    <div class="band band--dunkel">
-      <div class="band__spur">
-        <div class="band__teil"><span>Kommis mit Meinung</span><svg><use href="#i-stern"/></svg><span>Auswärts dabei</span><svg><use href="#i-stern"/></svg><span>Lieber ehrlich als beliebt</span><svg class="band__flagge"><use href="#i-saltire"/></svg><span>Schottland im Herzen</span><svg><use href="#i-stern"/></svg><span>Folg mir</span><svg><use href="#i-stern"/></svg><span>Lani braucht Liebe</span><svg><use href="#i-stern"/></svg></div>
-        <div class="band__teil"><span>Kommis mit Meinung</span><svg><use href="#i-stern"/></svg><span>Auswärts dabei</span><svg><use href="#i-stern"/></svg><span>Lieber ehrlich als beliebt</span><svg class="band__flagge"><use href="#i-saltire"/></svg><span>Schottland im Herzen</span><svg><use href="#i-stern"/></svg><span>Folg mir</span><svg><use href="#i-stern"/></svg><span>Lani braucht Liebe</span><svg><use href="#i-stern"/></svg></div>
+        <div class="band__teil"><span>Lani</span><svg><use href="#i-stern"/></svg><span>Berlin</span><svg><use href="#i-stern"/></svg><span>Herthanerin</span><svg><use href="#i-stern"/></svg><span>Kommis mit Meinung</span><svg class="band__flagge"><use href="#i-saltire"/></svg><span>Schottland im Herzen</span><svg><use href="#i-stern"/></svg><span>Lani braucht Liebe</span><svg><use href="#i-stern"/></svg></div>
+        <div class="band__teil"><span>Lani</span><svg><use href="#i-stern"/></svg><span>Berlin</span><svg><use href="#i-stern"/></svg><span>Herthanerin</span><svg><use href="#i-stern"/></svg><span>Kommis mit Meinung</span><svg class="band__flagge"><use href="#i-saltire"/></svg><span>Schottland im Herzen</span><svg><use href="#i-stern"/></svg><span>Lani braucht Liebe</span><svg><use href="#i-stern"/></svg></div>
       </div>
     </div>
   </div>
 
-  <section class="abschnitt" id="steckbrief" data-wort="FAKTEN" aria-labelledby="h-steckbrief">
+  <!-- ============ KAPITEL 1: WER ICH BIN (Steckbrief, Über mich, Quiz) ============ -->
+  <section class="kapitel" id="wer-ich-bin" aria-labelledby="h-wer">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="label"><span class="nr" aria-hidden="true"></span>Steckbrief</p>
-        <h2 id="h-steckbrief">Die Fakten. <em>Ohne Filter.</em></h2>
-        <p>Alles, was du wissen musst, bevor du mir das nächste Mal widersprichst. Mehr verrat ich nicht.</p>
+      <header class="kapitel__kopf">
+        <p class="label">Wer ich bin</p>
+        <h2 id="h-wer">Kurz zu mir, <em>bevor</em> du antwortest.</h2>
+      </header>
+      <div class="ich">
+        <article class="kachel steckbrief-karte" id="steckbrief" aria-labelledby="h-steckbrief">
+          <div class="steckbrief__kopf">
+            <p class="mini-label">Steckbrief</p>
+            <h3 id="h-steckbrief">Die Fakten. <em>Ohne Filter.</em></h3>
+            <p>Alles, was du wissen musst, bevor du mir das nächste Mal widersprichst. Mehr verrat ich nicht.</p>
+          </div>
+          <div class="steckbrief__hobbys">
+            <p class="mini-label" id="sb-hobbys">Hobbys</p>
+            <ul class="chips" aria-labelledby="sb-hobbys"><li class="thema">Stadion</li><li class="thema">Auswärtsfahrten</li><li class="thema">Kommis schreiben</li><li class="thema">Outfits</li><li class="thema">Musik</li></ul>
+            <p class="klein">Ja, Kommis schreiben zählt als Hobby.</p>
+          </div>
+          <dl class="steckbrief">
+            <div><dt>Name</dt><dd>Lani. Nachname? Netter Versuch.</dd></div>
+            <div><dt>Alter</dt><dd>21</dd></div>
+            <div><dt>Sternzeichen</dt><dd>Widder. Erklärt einiges.</dd></div>
+            <div><dt>Zuhause</dt><dd>Berlin. Wo sonst?</dd></div>
+            <div><dt>Herz</dt><dd>Blau-weiß. Hertha BSC.</dd></div>
+            <div><dt>Zweites Herz</dt><dd><svg class="saltire" aria-hidden="true"><use href="#i-saltire"/></svg>Schottland. Aye.</dd></div>
+            <div><dt>Themen</dt><dd>Herthanerin und Liebe</dd></div>
+            <div><dt>Braucht</dt><dd>Liebe. Viel davon.</dd></div>
+            <div><dt>Superkraft</dt><dd>Das letzte Wort haben</dd></div>
+            <div><dt>Schwäche</dt><dd>Diskussionen verlier ich nie. Nur meine Stimme.</dd></div>
+            <div><dt>Lieblingsplatz</dt><dd>Stadion oder Kommentar&shy;spalte</dd></div>
+            <div><dt>Nervt mich</dt><dd>Ausreden, Fake-Nettigkeit, stille Mitleser (ja, du)</dd></div>
+          </dl>
+        </article>
+        <div class="ich__text" id="ueber-mich">
+          <p class="mini-label">Über mich</p>
+          <div class="ueber__text">
+            <p class="lead" data-woerter>Ich bin Lani. Berlinerin, große Klappe, noch größeres Herz. Wenn ich was denke, sag ich’s. Meistens in den Kommentaren, manchmal laut im Stadion, immer mit einem Grinsen.</p>
+            <p>Keine Sorge, ich beiße nicht. Ich kommentiere nur. Und wenn du schon mal da bist: Hier gibt’s Berlin, ganz viel Hertha, ein bisschen Schottland und noch mehr Liebe. Vielleicht änderst du deine Meinung über mich. Vielleicht auch nicht. Folgen darfst du trotzdem.</p>
+            <p>Mein Herz schlägt blau-weiß. Hertha ist für mich kein Verein, sondern ein Lebensgefühl. Auch in den Jahren, in denen es wehtut. Gerade dann.</p>
+            <p>Und ja, Lani braucht Liebe. Steht nicht umsonst in meinem TikTok-Namen. Wer so viel austeilt, darf auch mal was zurückbekommen. Am liebsten Herzen.</p>
+            <p class="schluss">Du musst mich nicht mögen. Aber du kommst wieder. Wetten?</p>
+          </div>
+          <ul class="stats">
+            <li><span class="stat__zahl"><span data-zaehlen="100">100</span>&nbsp;%</span><span class="stat__text">Herthanerin</span></li>
+            <li><span class="stat__zahl">&lt;3</span><span class="stat__text">Liebe, gern auch von dir</span></li>
+            <li><span class="stat__zahl">24/7</span><span class="stat__text">Meinung, gratis dazu</span></li>
+          </ul>
+        </div>
       </div>
-      <dl class="steckbrief">
-        <div class="kachel sb sb--breit sb--hobbys">
-          <dt>Hobbys</dt>
-          <dd class="chips"><span class="thema">Stadion</span><span class="thema">Auswärtsfahrten</span><span class="thema">Kommis schreiben</span><span class="thema">Outfits</span><span class="thema">Musik</span></dd>
-          <dd class="klein">Ja, Kommis schreiben zählt als Hobby.</dd>
-        </div>
-        <div class="kachel sb sb--breit sb--community">
-          <dt>TikTok-Community</dt>
-          <dd>
-            <span><span class="sb__zahl verlauf-text" data-follower>29,1K</span><span class="klein">Follower und <span data-likes>946,2K</span> Likes, <span data-follower-hinweis>Stand 11.12.2026</span></span></span>
-            <a class="btn btn--primary" data-kanal="tiktok" href="#folge-mir"><svg class="ico-tiktok" aria-hidden="true"><use href="#i-tiktok"/></svg><span data-handle="tiktok">@lanibrauchtliebe</span></a>
-          </dd>
-        </div>
-        <div class="kachel sb sb--zeile"><dt>Name</dt><dd>Lani. Nachname? Netter Versuch.</dd></div>
-        <div class="kachel sb sb--zeile"><dt>Zuhause</dt><dd>Berlin. Wo sonst?</dd></div>
-        <div class="kachel sb sb--zeile"><dt>Themen</dt><dd class="chips"><span class="thema thema--hertha">Herthanerin</span><span class="thema thema--liebe"><svg aria-hidden="true"><use href="#i-herz-voll"/></svg>Liebe</span></dd></div>
-        <div class="kachel sb sb--liebe"><dt>Braucht</dt><dd>Liebe. Viel davon.</dd></div>
-        <div class="kachel sb sb--hertha"><dt>Herz</dt><dd>Blau-weiß. Hertha BSC.</dd></div>
-        <div class="kachel sb sb--zeile"><dt>Superkraft</dt><dd>Das letzte Wort haben</dd></div>
-        <div class="kachel sb sb--zeile"><dt>Schwäche</dt><dd>Diskussionen verlier ich nie. Nur meine Stimme.</dd></div>
-        <div class="kachel sb sb--zeile"><dt>Lieblingsplatz</dt><dd>Stadion oder Kommentar&shy;spalte</dd></div>
-        <div class="kachel sb sb--zeile"><dt>Alter</dt><dd>21</dd></div>
-        <div class="kachel sb sb--zeile"><dt>Sternzeichen</dt><dd>Widder. Erklärt einiges.</dd></div>
-        <div class="kachel sb sb--schottland"><dt>Zweites Herz</dt><dd><svg class="saltire" aria-hidden="true"><use href="#i-saltire"/></svg>Schottland. Aye.</dd></div>
-        <div class="kachel sb sb--zeile"><dt>Nervt mich</dt><dd class="chips"><span class="thema thema--durch">Ausreden</span><span class="thema thema--durch">Fake-Nettigkeit</span><span class="thema thema--durch">Stille Mitleser (ja, du)</span></dd></div>
-      </dl>
-    </div>
-  </section>
 
-  <section class="abschnitt" id="ueber-mich" data-wort="LANI" aria-labelledby="h-ueber">
-    <div class="wrap ueber">
-      <div class="sec-head">
-        <p class="label"><span class="nr" aria-hidden="true"></span>Über mich</p>
-        <h2 id="h-ueber">Kurz zu mir, <em>bevor</em> du antwortest.</h2>
-      </div>
-      <div class="ueber__text">
-        <p class="lead" data-woerter>Ich bin Lani. Berlinerin, große Klappe, noch größeres Herz. Wenn ich was denke, sag ich’s. Meistens in den Kommentaren, manchmal laut im Stadion, immer mit einem Grinsen.</p>
-        <p>Mein Herz schlägt blau-weiß. Hertha ist für mich kein Verein, sondern ein Lebensgefühl. Auch in den Jahren, in denen es wehtut. Gerade dann.</p>
-        <p>Und ja, Lani braucht Liebe. Steht nicht umsonst in meinem TikTok-Namen. Wer so viel austeilt, darf auch mal was zurückbekommen. Am liebsten Herzen.</p>
-        <p class="schluss">Du musst mich nicht mögen. Aber du kommst wieder. Wetten?</p>
-      </div>
-    </div>
-    <div class="wrap">
-      <ul class="stats">
-        <li><span class="stat__zahl"><span data-zaehlen="100">100</span>&nbsp;%</span><span class="stat__text">Herthanerin</span></li>
-        <li><span class="stat__zahl">&lt;3</span><span class="stat__text">Liebe, gern auch von dir</span></li>
-        <li><span class="stat__zahl">24/7</span><span class="stat__text">Meinung, gratis dazu</span></li>
-      </ul>
+      <section class="teil" id="quiz" aria-labelledby="h-quiz">
+        <div class="teil__kopf">
+          <p class="mini-label">Quiz</p>
+          <h3 id="h-quiz">Wie gut kennst du <em>Lani?</em></h3>
+          <p>Fünf Fragen. Wer den Steckbrief gelesen hat, ist klar im Vorteil. Wer nur wegen dem Kommi hier ist, eher nicht.</p>
+        </div>
+        <div class="quiz-buehne">
+          <div class="quiz" id="quiz-karte">
+            <!-- Wird vom Skript gefüllt (Fragen unter "var QUIZ"). Ohne Skript bleibt dieser Satz stehen -->
+            <p class="quiz__ohne">Das Quiz braucht JavaScript. Bis dahin: Lies den <a href="#steckbrief">Steckbrief</a>, da steht alles drin.</p>
+          </div>
+          <span class="sticker sticker--q1" aria-hidden="true">Kein Googeln.</span>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -1601,13 +1486,14 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
     </div>
   </figure>
 
-  <section class="abschnitt" id="stadion" data-wort="AUSWÄRTS" aria-labelledby="h-stadion">
+  <!-- ============ KAPITEL 2: WAS ICH MACHE (Stadion, TikTok mit Top 3, Hall of Fame) ============ -->
+  <section class="kapitel" id="was-ich-mache" aria-labelledby="h-was">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="label"><span class="nr" aria-hidden="true"></span>Stadion</p>
-        <h2 id="h-stadion">Heimspiel, auswärts, <em>Gänsehaut.</em></h2>
+      <header class="kapitel__kopf" id="stadion">
+        <p class="label">Was ich mache</p>
+        <h2 id="h-was">Heimspiel, auswärts, <em>Gänsehaut.</em></h2>
         <p>Wenn Hertha spielt, bin ich da. Im Olympiastadion und auswärts, so oft es irgendwie geht. Und ein Stück von meinem Herzen wohnt in Schottland.</p>
-      </div>
+      </header>
       <ul class="tickets">
         <li><article class="ticket ticket--heim">
           <p class="ticket__kopf"><span>Eintrittskarte</span><span>Hertha BSC</span></p>
@@ -1629,152 +1515,104 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
         </article></li>
       </ul>
       <p class="stadion-fuss"><svg aria-hidden="true"><use href="#i-video"/></svg><span>Clips vom Spiel gibt’s hinterher auf TikTok. Meinen Live-Standort nie.</span></p>
-    </div>
-  </section>
 
-  <section class="abschnitt" id="quiz" data-wort="QUIZ" aria-labelledby="h-quiz">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="label"><span class="nr" aria-hidden="true"></span>Quiz</p>
-        <h2 id="h-quiz">Wie gut kennst du <em>Lani?</em></h2>
-        <p>Fünf Fragen. Wer den Steckbrief gelesen hat, ist klar im Vorteil. Wer nur wegen dem Kommi hier ist, eher nicht.</p>
-      </div>
-      <div class="quiz-buehne">
-        <div class="quiz" id="quiz-karte">
-          <!-- Wird vom Skript gefüllt (Fragen unter "var QUIZ"). Ohne Skript bleibt dieser Satz stehen -->
-          <p class="quiz__ohne">Das Quiz braucht JavaScript. Bis dahin: Lies den <a href="#steckbrief">Steckbrief</a>, da steht alles drin.</p>
-        </div>
-        <div class="quiz-seite" aria-hidden="true">
-          <span class="sticker sticker--q1">Kein Googeln.</span>
-          <span class="sticker sticker--q2">Ich merk, wenn du schummelst.</span>
-          <span class="sticker sticker--q3">Spickzettel? Scroll hoch.</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="abschnitt" id="folge-mir" data-wort="FOLG MIR" aria-labelledby="h-folge">
-    <div class="wrap folge-grid">
-      <div>
-        <div class="sec-head">
-          <p class="label"><span class="nr" aria-hidden="true"></span>Folge mir</p>
-          <h2 id="h-folge">Hier wird’s <em>laut.</em></h2>
+      <section class="teil" id="folge-mir" aria-labelledby="h-folge">
+        <div class="teil__kopf">
+          <p class="mini-label">Folge mir</p>
+          <h3 id="h-folge">Hier wird’s <em>laut.</em></h3>
           <p>Outfits, Musik, Stadion und ganz viel Meinung gibt’s auf TikTok. Alles, was zu schnell für TikTok ist, kommt in meinen WhatsApp-Kanal.</p>
         </div>
-        <ul class="kanaele">
-          <li><a class="kachel kanal" data-kanal="tiktok" href="#folge-mir">
-            <div class="kanal__kopf">
-              <span class="kanal__logo kanal__logo--tiktok"><svg class="ico-tiktok" aria-hidden="true"><use href="#i-tiktok"/></svg></span>
-              <div><strong class="kanal__name">TikTok</strong><span class="kanal__handle" data-handle="tiktok">@lanibrauchtliebe</span></div>
-              <span class="kanal__pfeil" aria-hidden="true"><svg><use href="#i-pfeil"/></svg></span>
-            </div>
-            <div class="kanal__stat"><span class="zahl" data-follower>29,1K</span><span class="klein">Follower und <span data-likes>946,2K</span> Likes, <span data-follower-hinweis>Stand 11.12.2026</span></span></div>
-            <p class="meta">Hier passiert’s. Schau rein und beschwer dich in den Kommis.</p>
-            <span class="chip chip--ok" data-status="tiktok">Verknüpft</span>
-          </a></li>
-          <li><a class="kachel kanal" data-kanal="whatsappKanal" href="#denkste">
-            <div class="kanal__kopf">
-              <span class="kanal__logo kanal__logo--wa"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
-              <div><strong class="kanal__name">WhatsApp</strong><span class="kanal__handle">Mein Kanal</span></div>
-              <span class="kanal__pfeil" aria-hidden="true"><svg><use href="#i-pfeil"/></svg></span>
-            </div>
-            <div class="kanal__stat"><span class="zahl">Zuerst</span><span class="klein">bevor’s auf TikTok landet</span></div>
-            <p class="meta">Für alles, was zu schnell für TikTok ist. Deine Nummer bleibt privat. Meine auch.</p>
-            <span class="chip chip--ok" data-status="whatsappKanal">Nur für Auserwählte</span>
-          </a></li>
-        </ul>
-        <div class="top3">
-          <p class="top3__kopf"><strong>Meine Top 3</strong><span>nach Aufrufen</span></p>
-          <ol class="top3__liste">
-            <li><a class="clip" data-kanal="topclip" href="#folge-mir" aria-label="Platz 1: Clip mit 658,5K Aufrufen auf TikTok ansehen">
-              <span class="clip__bild" data-cover="topclip" aria-hidden="true"></span>
-              <span class="clip__platz" aria-hidden="true"><svg><use href="#i-krone"/></svg>#1</span>
-              <span class="clip__play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-              <span class="clip__spruch" aria-hidden="true"><span>Ging durch die Decke.</span></span>
-              <span class="clip__aufrufe" aria-hidden="true"><svg><use href="#i-play"/></svg>658,5K</span>
+        <div class="folge-grid">
+          <ul class="kanaele">
+            <li><a class="kachel kanal" data-kanal="tiktok" href="#folge-mir">
+              <div class="kanal__kopf">
+                <span class="kanal__logo kanal__logo--tiktok"><svg class="ico-tiktok" aria-hidden="true"><use href="#i-tiktok"/></svg></span>
+                <div><strong class="kanal__name">TikTok</strong><span class="kanal__handle" data-handle="tiktok">@lanibrauchtliebe</span></div>
+                <span class="kanal__pfeil" aria-hidden="true"><svg><use href="#i-pfeil"/></svg></span>
+              </div>
+              <p class="meta">Hier passiert’s. Schau rein und beschwer dich in den Kommis.</p>
             </a></li>
-            <li><a class="clip" data-kanal="clip2" href="#folge-mir" aria-label="Platz 2: Clip mit 192,7K Aufrufen auf TikTok ansehen">
-              <span class="clip__bild" data-cover="clip2" aria-hidden="true"></span>
-              <span class="clip__platz" aria-hidden="true">#2</span>
-              <span class="clip__play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-              <span class="clip__spruch" aria-hidden="true"><span>Silber. Kein Drama.</span></span>
-              <span class="clip__aufrufe" aria-hidden="true"><svg><use href="#i-play"/></svg>192,7K</span>
+            <li><a class="kachel kanal" data-kanal="whatsappKanal" href="#denkste">
+              <div class="kanal__kopf">
+                <span class="kanal__logo kanal__logo--wa"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
+                <div><strong class="kanal__name">WhatsApp</strong><span class="kanal__handle">Mein Kanal</span></div>
+                <span class="kanal__pfeil" aria-hidden="true"><svg><use href="#i-pfeil"/></svg></span>
+              </div>
+              <p class="meta">Für alles, was zu schnell für TikTok ist. Deine Nummer bleibt privat. Meine auch.</p>
+              <span class="chip chip--ok" data-status="whatsappKanal">Nur für Auserwählte</span>
             </a></li>
-            <li><a class="clip" data-kanal="clip3" href="#folge-mir" aria-label="Platz 3: Clip mit 144,8K Aufrufen auf TikTok ansehen">
-              <span class="clip__bild" data-cover="clip3" aria-hidden="true"></span>
-              <span class="clip__platz" aria-hidden="true">#3</span>
-              <span class="clip__play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-              <span class="clip__spruch" aria-hidden="true"><span>Bronze? Frechheit.</span></span>
-              <span class="clip__aufrufe" aria-hidden="true"><svg><use href="#i-play"/></svg>144,8K</span>
-            </a></li>
-          </ol>
-        </div>
-      </div>
-      <div class="handy-buehne" aria-hidden="true">
-        <div class="handy">
-          <span class="handy__notch"></span>
-          <div class="handy__screen">
-            <span class="profil__avatar"></span>
-            <strong class="profil__name">Lani</strong>
-            <span class="profil__handle" data-handle="tiktok">@lanibrauchtliebe</span>
-            <div class="profil__stats">
-              <div><strong>1.957</strong><span>Gefolgt</span></div>
-              <div><strong data-follower>29,1K</strong><span>Follower</span></div>
-              <div><strong data-likes>946,2K</strong><span>Likes</span></div>
-            </div>
-            <span class="profil__folgen">Folgen</span>
-            <p class="profil__bio">Du bist nur hier, weil dir mein Kommi nicht passt, wa?</p>
-            <div class="profil__grid">
-              <span><b>Fixiert</b><i><svg><use href="#i-play"/></svg>658,5K</i></span><span><b>Fixiert</b><i><svg><use href="#i-play"/></svg>144,8K</i></span><span><b>Fixiert</b><i><svg><use href="#i-play"/></svg>192,7K</i></span>
-              <span><i><svg><use href="#i-play"/></svg>3.280</i></span><span><i><svg><use href="#i-play"/></svg>2.091</i></span><span><i><svg><use href="#i-play"/></svg>2.887</i></span>
-            </div>
+          </ul>
+          <div class="top3">
+            <p class="top3__kopf"><strong>Meine Top 3</strong><span>nach Aufrufen</span></p>
+            <ol class="top3__liste">
+              <li><a class="clip" data-kanal="topclip" href="#folge-mir" aria-label="Platz 1: Clip mit 658,5K Aufrufen auf TikTok ansehen">
+                <span class="clip__bild" data-cover="topclip" aria-hidden="true"></span>
+                <span class="clip__platz" aria-hidden="true"><svg><use href="#i-krone"/></svg>#1</span>
+                <span class="clip__play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+                <span class="clip__spruch" aria-hidden="true"><span>Ging durch die Decke.</span></span>
+                <span class="clip__aufrufe" aria-hidden="true"><svg><use href="#i-play"/></svg>658,5K</span>
+              </a></li>
+              <li><a class="clip" data-kanal="clip2" href="#folge-mir" aria-label="Platz 2: Clip mit 192,7K Aufrufen auf TikTok ansehen">
+                <span class="clip__bild" data-cover="clip2" aria-hidden="true"></span>
+                <span class="clip__platz" aria-hidden="true">#2</span>
+                <span class="clip__play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+                <span class="clip__spruch" aria-hidden="true"><span>Silber. Kein Drama.</span></span>
+                <span class="clip__aufrufe" aria-hidden="true"><svg><use href="#i-play"/></svg>192,7K</span>
+              </a></li>
+              <li><a class="clip" data-kanal="clip3" href="#folge-mir" aria-label="Platz 3: Clip mit 144,8K Aufrufen auf TikTok ansehen">
+                <span class="clip__bild" data-cover="clip3" aria-hidden="true"></span>
+                <span class="clip__platz" aria-hidden="true">#3</span>
+                <span class="clip__play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+                <span class="clip__spruch" aria-hidden="true"><span>Bronze? Frechheit.</span></span>
+                <span class="clip__aufrufe" aria-hidden="true"><svg><use href="#i-play"/></svg>144,8K</span>
+              </a></li>
+            </ol>
           </div>
         </div>
-      </div>
+      </section>
+
+      <section class="teil" id="kommis" aria-labelledby="h-kommis">
+        <div class="teil__kopf">
+          <p class="mini-label">Hall of Fame</p>
+          <h3 id="h-kommis">Die besten Kommis. <em>Über mich.</em></h3>
+          <p>Ihr schreibt, ich lese alles. Hier landen die besten Kommentare unter meinen Clips. Namen lass ich weg, ich bin ja nicht so.</p>
+        </div>
+        <ol class="ruhm">
+          <li><article class="ruhm__kommi" aria-label="Platz 1">
+            <span class="ruhm__platz" aria-hidden="true">#1</span>
+            <p class="ruhm__kopf"><span class="ruhm__avatar" aria-hidden="true">?</span><span class="ruhm__name">Jemand aus den Kommis</span></p>
+            <blockquote><p><span class="ph">[Bester Kommentar unter einem Clip]</span></p></blockquote>
+            <p class="ruhm__fuss"><span class="ruhm__herz"><svg aria-hidden="true"><use href="#i-herz-voll"/></svg><span class="ph">[Likes]</span></span><span aria-hidden="true">Antworten</span></p>
+            <p class="ruhm__antwort"><span class="ruhm__lani" aria-hidden="true"></span><span><strong>Lani</strong><span class="ph">[Deine Antwort darauf, falls es eine gab]</span></span></p>
+          </article></li>
+          <li><article class="ruhm__kommi" aria-label="Platz 2">
+            <span class="ruhm__platz" aria-hidden="true">#2</span>
+            <p class="ruhm__kopf"><span class="ruhm__avatar" aria-hidden="true">?</span><span class="ruhm__name">Jemand aus den Kommis</span></p>
+            <blockquote><p><span class="ph">[Zweitbester Kommentar]</span></p></blockquote>
+            <p class="ruhm__fuss"><span class="ruhm__herz"><svg aria-hidden="true"><use href="#i-herz-voll"/></svg><span class="ph">[Likes]</span></span><span aria-hidden="true">Antworten</span></p>
+            <p class="ruhm__antwort"><span class="ruhm__lani" aria-hidden="true"></span><span><strong>Lani</strong><span class="ph">[Deine Antwort darauf, falls es eine gab]</span></span></p>
+          </article></li>
+          <li><article class="ruhm__kommi" aria-label="Platz 3">
+            <span class="ruhm__platz" aria-hidden="true">#3</span>
+            <p class="ruhm__kopf"><span class="ruhm__avatar" aria-hidden="true">?</span><span class="ruhm__name">Jemand aus den Kommis</span></p>
+            <blockquote><p><span class="ph">[Drittbester Kommentar]</span></p></blockquote>
+            <p class="ruhm__fuss"><span class="ruhm__herz"><svg aria-hidden="true"><use href="#i-herz-voll"/></svg><span class="ph">[Likes]</span></span><span aria-hidden="true">Antworten</span></p>
+            <p class="ruhm__antwort"><span class="ruhm__lani" aria-hidden="true"></span><span><strong>Lani</strong><span class="ph">[Deine Antwort darauf, falls es eine gab]</span></span></p>
+          </article></li>
+        </ol>
+        <p class="stadion-fuss ruhm-fuss"><svg class="ico-tiktok" aria-hidden="true"><use href="#i-tiktok"/></svg><span>Du willst hier rein? Dann schreib was Gutes unter meine Clips. Beleidigungen zählen nicht, die sind zu einfach.</span></p>
+      </section>
     </div>
   </section>
 
-  <section class="abschnitt" id="kommis" data-wort="KOMMIS" aria-labelledby="h-kommis">
+  <!-- ============ KAPITEL 3: ZUSAMMENARBEIT (Kooperationen, Unterstützen, Kontakt) ============ -->
+  <section class="kapitel" id="zusammenarbeit" aria-labelledby="h-zusammen">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="label"><span class="nr" aria-hidden="true"></span>Hall of Fame</p>
-        <h2 id="h-kommis">Die besten Kommis. <em>Über mich.</em></h2>
-        <p>Ihr schreibt, ich lese alles. Hier landen die besten Kommentare unter meinen Clips. Namen lass ich weg, ich bin ja nicht so.</p>
-      </div>
-      <ol class="ruhm">
-        <li><article class="ruhm__kommi" aria-label="Platz 1">
-          <span class="ruhm__platz" aria-hidden="true">#1</span>
-          <p class="ruhm__kopf"><span class="ruhm__avatar" aria-hidden="true">?</span><span class="ruhm__name">Jemand aus den Kommis</span></p>
-          <blockquote><p><span class="ph">[Bester Kommentar unter einem Clip]</span></p></blockquote>
-          <p class="ruhm__fuss"><span class="ruhm__herz"><svg aria-hidden="true"><use href="#i-herz-voll"/></svg><span class="ph">[Likes]</span></span><span aria-hidden="true">Antworten</span></p>
-          <p class="ruhm__antwort"><span class="ruhm__lani" aria-hidden="true"></span><span><strong>Lani</strong><span class="ph">[Deine Antwort darauf, falls es eine gab]</span></span></p>
-        </article></li>
-        <li><article class="ruhm__kommi" aria-label="Platz 2">
-          <span class="ruhm__platz" aria-hidden="true">#2</span>
-          <p class="ruhm__kopf"><span class="ruhm__avatar" aria-hidden="true">?</span><span class="ruhm__name">Jemand aus den Kommis</span></p>
-          <blockquote><p><span class="ph">[Zweitbester Kommentar]</span></p></blockquote>
-          <p class="ruhm__fuss"><span class="ruhm__herz"><svg aria-hidden="true"><use href="#i-herz-voll"/></svg><span class="ph">[Likes]</span></span><span aria-hidden="true">Antworten</span></p>
-          <p class="ruhm__antwort"><span class="ruhm__lani" aria-hidden="true"></span><span><strong>Lani</strong><span class="ph">[Deine Antwort darauf, falls es eine gab]</span></span></p>
-        </article></li>
-        <li><article class="ruhm__kommi" aria-label="Platz 3">
-          <span class="ruhm__platz" aria-hidden="true">#3</span>
-          <p class="ruhm__kopf"><span class="ruhm__avatar" aria-hidden="true">?</span><span class="ruhm__name">Jemand aus den Kommis</span></p>
-          <blockquote><p><span class="ph">[Drittbester Kommentar]</span></p></blockquote>
-          <p class="ruhm__fuss"><span class="ruhm__herz"><svg aria-hidden="true"><use href="#i-herz-voll"/></svg><span class="ph">[Likes]</span></span><span aria-hidden="true">Antworten</span></p>
-          <p class="ruhm__antwort"><span class="ruhm__lani" aria-hidden="true"></span><span><strong>Lani</strong><span class="ph">[Deine Antwort darauf, falls es eine gab]</span></span></p>
-        </article></li>
-      </ol>
-      <p class="stadion-fuss ruhm-fuss"><svg class="ico-tiktok" aria-hidden="true"><use href="#i-tiktok"/></svg><span>Du willst hier rein? Dann schreib was Gutes unter meine Clips. Beleidigungen zählen nicht, die sind zu einfach.</span></p>
-    </div>
-  </section>
-
-  <section class="abschnitt" id="kooperationen" data-wort="KOOPERATION" aria-labelledby="h-koop">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="label"><span class="nr" aria-hidden="true"></span>Kooperationen</p>
-        <h2 id="h-koop">Marken <em>mit Mut</em> gesucht.</h2>
-        <p>Du willst Reichweite, die nicht einschläft? <span data-follower>29,1K</span> Follower, <span data-likes>946,2K</span> Likes und <a data-kanal="topclip" href="#folge-mir">ein Clip mit 658,5K Aufrufen</a>. Ich bringe Meinung, Persönlichkeit und eine Community mit, die hinschaut. Und kommentiert.</p>
-      </div>
+      <header class="kapitel__kopf" id="kooperationen">
+        <p class="label">Zusammenarbeit</p>
+        <h2 id="h-zusammen">Marken <em>mit Mut</em> gesucht.</h2>
+        <p>Du willst Reichweite, die nicht einschläft? Ich bringe Meinung, Persönlichkeit und eine Community mit, die hinschaut. Und kommentiert. Alle Zahlen stehen im Mediakit.</p>
+      </header>
       <ul class="kacheln">
         <li><article class="kachel">
           <span class="ico"><svg aria-hidden="true"><use href="#i-video"/></svg></span>
@@ -1796,50 +1634,47 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
         <a class="btn btn--primary" href="#kontakt">Anfrage stellen</a>
         <a class="btn" href="mediakit.pdf" download="Lani-Mediakit.pdf"><svg aria-hidden="true"><use href="#i-download"/></svg>Mediakit als PDF</a>
       </div>
-    </div>
-  </section>
 
-  <section class="abschnitt" id="unterstuetzen" data-wort="DANKE" aria-labelledby="h-spenden">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="label"><span class="nr" aria-hidden="true"></span>Unterstützen</p>
-        <h2 id="h-spenden">Gib <em>einen aus.</em></h2>
-        <p>Du hast bis hierhin gelesen. Das ist schon fast Zuneigung. Wenn du mehr davon willst, lass einen kleinen Beitrag da. Jeder Euro wird zu neuen Clips und ganz viel Blau-Weiß. Und ja, das zählt auch als Liebe.</p>
-      </div>
-      <div class="spenden">
-        <svg class="spenden__stern" aria-hidden="true"><use href="#i-stern"/></svg>
-        <div>
-          <p class="label" id="betrag-label" style="margin-bottom: 0.9rem;">Betrag wählen</p>
-          <div class="betraege" role="group" aria-labelledby="betrag-label">
-            <button type="button" data-betrag="3" aria-pressed="false"><strong>3 €</strong><span>Kaffee</span></button>
-            <button type="button" data-betrag="5" aria-pressed="true"><strong>5 €</strong><span>Rose</span></button>
-            <button type="button" data-betrag="10" aria-pressed="false"><strong>10 €</strong><span>Stadionwurst</span></button>
-            <button type="button" data-betrag="25" aria-pressed="false"><strong>25 €</strong><span>Auswärtsfahrt</span></button>
+      <!-- Unterstützen: erscheint erst, wenn unter SEITE.spenden ein Link steht -->
+      <section class="teil" id="unterstuetzen" aria-labelledby="h-spenden" data-spenden hidden>
+        <div class="teil__kopf">
+          <p class="mini-label">Unterstützen</p>
+          <h3 id="h-spenden">Gib <em>einen aus.</em></h3>
+          <p>Du hast bis hierhin gelesen. Das ist schon fast Zuneigung. Wenn du mehr davon willst, lass einen kleinen Beitrag da. Jeder Euro wird zu neuen Clips und ganz viel Blau-Weiß. Und ja, das zählt auch als Liebe.</p>
+        </div>
+        <div class="spenden">
+          <svg class="spenden__stern" aria-hidden="true"><use href="#i-stern"/></svg>
+          <div>
+            <p class="label" id="betrag-label" style="margin-bottom: 0.9rem;">Betrag wählen</p>
+            <div class="betraege" role="group" aria-labelledby="betrag-label">
+              <button type="button" data-betrag="3" aria-pressed="false"><strong>3 €</strong><span>Kaffee</span></button>
+              <button type="button" data-betrag="5" aria-pressed="true"><strong>5 €</strong><span>Rose</span></button>
+              <button type="button" data-betrag="10" aria-pressed="false"><strong>10 €</strong><span>Stadionwurst</span></button>
+              <button type="button" data-betrag="25" aria-pressed="false"><strong>25 €</strong><span>Auswärtsfahrt</span></button>
+            </div>
           </div>
+          <div class="spenden__wege" id="spenden-wege"><!-- wird aus den EINSTELLUNGEN gefüllt --></div>
+          <p class="klein">Die Zahlung läuft direkt über den jeweiligen Anbieter. Diese Seite speichert keine Zahlungsdaten. Unterstützungen sind freiwillige Zuwendungen und keine steuerlich absetzbaren Spenden.</p>
         </div>
-        <div class="spenden__wege" id="spenden-wege"><!-- wird aus den EINSTELLUNGEN gefüllt --></div>
-        <p class="klein">Die Zahlung läuft direkt über den jeweiligen Anbieter. Diese Seite speichert keine Zahlungsdaten. Unterstützungen sind freiwillige Zuwendungen und keine steuerlich absetzbaren Spenden.</p>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <section class="abschnitt" id="kontakt" data-wort="SCHREIB MIR" aria-labelledby="h-kontakt">
-    <div class="wrap">
-      <div class="sec-head riesig">
-        <p class="label"><span class="nr" aria-hidden="true"></span>Kontakt</p>
-        <h2 id="h-kontakt">Schreib mir. <em>Trau dich.</em></h2>
-        <p>Für Kooperationen, Presse und alles, was nicht in einen Kommentar passt.</p>
-      </div>
-      <div class="kontakt-gross">
-        <p class="mail" data-mail data-betreff="Kooperation mit Lani"><span class="ph">[geschaeftlich@beispiel.de]</span></p>
-        <div class="actions">
-          <a class="btn btn--primary" data-kanal="tiktok" href="#folge-mir"><svg class="ico-tiktok" aria-hidden="true"><use href="#i-tiktok"/></svg>Auf TikTok kommentieren</a>
+      <section class="teil kontakt" id="kontakt" aria-labelledby="h-kontakt">
+        <div class="teil__kopf">
+          <p class="mini-label">Kontakt</p>
+          <h3 id="h-kontakt">Schreib mir. <em>Trau dich.</em></h3>
+          <p>Für Kooperationen, Presse und alles, was nicht in einen Kommentar passt.</p>
         </div>
-        <dl class="kontakt-fakten">
-          <div><dt>Ort</dt><dd>Berlin</dd></div>
-          <div><dt>Antwortzeit</dt><dd>Schneller als dein Konter</dd></div>
-        </dl>
-      </div>
+        <div class="kontakt-gross">
+          <p class="mail" data-mail data-betreff="Kooperation mit Lani"><span class="ph">[geschaeftlich@beispiel.de]</span></p>
+          <div class="actions">
+            <a class="btn btn--primary" data-kanal="tiktok" href="#folge-mir"><svg class="ico-tiktok" aria-hidden="true"><use href="#i-tiktok"/></svg>Auf TikTok kommentieren</a>
+          </div>
+          <dl class="kontakt-fakten">
+            <div><dt>Ort</dt><dd>Berlin</dd></div>
+            <div><dt>Antwortzeit</dt><dd>Schneller als dein Konter</dd></div>
+          </dl>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -1880,14 +1715,14 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
         </div>
       </details>
     </div>
-    <p class="fuss"><span>Entwurf v12, Stand: 12.12.2026</span><span>Gemacht in Berlin. Mit Meinung.</span></p>
+    <p class="fuss"><span>Entwurf v13, Stand: 15.12.2026</span><span>Gemacht in Berlin. Mit Meinung.</span></p>
   </div>
 </footer>
 
 <!-- Handy: Leiste unten, erscheint, sobald die Knöpfe im Einstieg weggescrollt sind -->
 <div class="leiste" id="leiste">
   <span class="leiste__avatar" aria-hidden="true"></span>
-  <p class="leiste__text"><strong>Lani</strong><span><span data-follower>29,1K</span> Follower</span></p>
+  <p class="leiste__text"><strong>Lani</strong><span data-handle="tiktok">@lanibrauchtliebe</span></p>
   <a class="btn btn--primary" data-kanal="tiktok" href="#folge-mir"><svg class="ico-tiktok" aria-hidden="true"><use href="#i-tiktok"/></svg>Folgen<span class="vh"> auf TikTok</span></a>
   <a class="app-rund" data-kanal="whatsapp" href="#denkste" aria-label="Nachricht per WhatsApp"><svg class="ico-wa" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
 </div>
@@ -2131,11 +1966,6 @@ function konfetti(x0, y0, anzahl) {
       clip.classList.add("clip--foto");
     }
   });
-  var raster = document.querySelector(".profil__grid");
-  if (raster && fotoSrc) {
-    raster.style.setProperty("--foto", 'url("' + fotoSrc + '")');
-    raster.classList.add("mit-foto");
-  }
   var m = /tiktok\.com\/@([A-Za-z0-9._]+)/.exec(L.tiktok || "");
   if (m) document.querySelectorAll('[data-handle="tiktok"]').forEach(function (el) { el.textContent = "@" + m[1]; });
 })();
@@ -2242,8 +2072,12 @@ function konfetti(x0, y0, anzahl) {
 
 /* Unterstützen: Betrag wählen (mit Funken), Knöpfe zu den Anbietern bauen */
 (function () {
+  /* Ohne Spenden-Link bleiben „Unterstützen“, das Herz im Einstieg und der Satz darunter unsichtbar */
+  var sp = SEITE.spenden || {};
+  var aktiv = ["paypal", "kofi", "coffee"].some(function (k) { return !!String(sp[k] || "").trim(); });
+  document.querySelectorAll("[data-spenden]").forEach(function (el) { el.hidden = !aktiv; });
   var wege = document.getElementById("spenden-wege");
-  if (!wege) return;
+  if (!wege || !aktiv) return;
   var betrag = 5;
   var anbieter = [
     { key: "paypal", name: "PayPal", mitBetrag: true, primaer: true },
@@ -2261,9 +2095,7 @@ function konfetti(x0, y0, anzahl) {
         el.className = "btn " + (a.primaer ? "btn--primary" : "btn--ghost");
         el.textContent = a.mitBetrag ? betrag + " € mit " + a.name + " geben" : a.name;
       } else {
-        el = document.createElement("span");
-        el.className = "btn btn--offen";
-        el.textContent = a.name + ": Link folgt";
+        return; /* Anbieter ohne Link bleibt weg */
       }
       wege.appendChild(el);
     });
