@@ -6,7 +6,7 @@ Die ganze Seite ist eine einzige Datei, `index.html`: HTML, CSS und JavaScript s
 
 ## Anschauen
 
-`index.html` im Browser öffnen. Wie die Seite am Handy und am Desktop aussieht, zeigen die Bilder in `vorschau/` (zum Beispiel `v13-handy-komplett.jpg` für die ganze Seite am Handy, `v12-v13-vergleich-handy.jpg` für vorher und nachher).
+`index.html` im Browser öffnen. Wie die Seite am Handy und am Desktop aussieht, zeigen die Bilder in `vorschau/` (zum Beispiel `v14-handy-komplett.jpg` für die ganze Seite am Handy, `v13-v14-vergleich-handy.jpg` für vorher und nachher).
 
 ## Aufbau
 
@@ -32,7 +32,7 @@ Gedruckt sollte der Code mindestens 3 × 3 cm groß sein, als Faustregel gilt Sc
 
 ## Versionen
 
-Jede Version ist ein eigener Commit, dessen Nachricht mit der Versionsnummer beginnt (`v1: …` bis `v13: …`), und liegt zusätzlich unverändert in `versionen/`. Was sich jeweils geändert hat, steht in [VERSIONEN.md](VERSIONEN.md).
+Jede Version ist ein eigener Commit, dessen Nachricht mit der Versionsnummer beginnt (`v1: …` bis `v14: …`), und liegt zusätzlich unverändert in `versionen/`. Was sich jeweils geändert hat, steht in [VERSIONEN.md](VERSIONEN.md).
 
 ## Ändern
 
@@ -45,7 +45,7 @@ Jede Version ist ein eigener Commit, dessen Nachricht mit der Versionsnummer beg
 - **Teilen und Mediakit:** Nach dem Hochladen oben im `<head>` bei `og:image` die volle Adresse eintragen (z. B. `https://deine-seite.de/teilen.jpg`) und `og:url` ergänzen. Die Vorlagen liegen in `vorlagen/`: `teilen.html` und `icon.html` im Browser öffnen und als Bild speichern, `mediakit.html` öffnen, Platzhalter ersetzen und über Drucken → „Als PDF speichern“ (A4, ohne Ränder, Hintergrundgrafiken an) als `mediakit.pdf` sichern.
 - **Impressum und Datenschutz:** Entwürfe zum Aufklappen in der Fußzeile. Vor dem Start ausfüllen (Geschäftsadresse statt Wohnadresse, Hoster) und prüfen lassen.
 - **Easter Egg:** fünfmal schnell auf den runden Stempel am Foto tippen.
-- **Farben:** oben im Stil unter `:root` (Hertha-Blau `#004D9E`, Weiß, Hellblau, Nachtblau).
+- **Farben:** seit v14 „Dämmerung“: Violett, Rosé, Lavendel, nach unten Nachtblau. Die Werte stehen oben im Stil unter `:root`, der Verlauf und die Farbwolken im Block „v14: Dämmerung“. Hertha-Blau `#004D9E` gibt es nur noch auf den Eintrittskarten, im Schottenkaro und bei den Platz-Nummern der Top 3. Zurück zu Blau-Weiß: `versionen/v13.html` als `index.html` nehmen.
 - **Foto:** die Originale liegen in `bilder/`. Die Anleitung steht als Kommentar am Anfang von `<body>`.
 - **Platzhalter** stehen in eckigen Klammern und sind gestrichelt markiert.
 - **Privatsphäre:** Auf der Seite steht bewusst nur der Vorname. Keine Wohnadresse, Nummer, Geburtsdatum, Schule oder Arbeit, kein Block oder Sitzplatz und keine Termine kommender Spiele und Fahrten. Fürs Impressum eine Geschäftsadresse statt der Wohnadresse nutzen. Mehr dazu in der Anleitung am Anfang von `<body>`.

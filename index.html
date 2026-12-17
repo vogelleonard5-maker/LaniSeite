@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lani (@lanibrauchtliebe) – Berlin, Herthanerin, Liebe</title>
 <meta name="description" content="Du bist nur hier, weil dir mein Kommi nicht passt, wa? Lani aus Berlin: Herthanerin, Liebe, Stadion und ganz viel Meinung.">
-<meta name="theme-color" content="#050F26">
+<meta name="theme-color" content="#2A1A62">
 <!-- Vorschau beim Teilen (WhatsApp, TikTok-Bio, Instagram …). Nach dem Hochladen bei og:image die volle Adresse
      eintragen (z. B. https://deine-seite.de/teilen.jpg) und og:url ergänzen, siehe ANLEITUNG Punkt 9 -->
 <meta property="og:type" content="website">
@@ -18,44 +18,47 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Lani mit rosa Mütze, daneben ihr Spruch: Du bist nur hier, weil dir mein Kommi nicht passt, wa?">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FFFFFF'/%3E%3Cstop offset='.5' stop-color='%239CCBFF'/%3E%3Cstop offset='1' stop-color='%232A78E4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23050F26'/%3E%3Cpath fill='url(%23g)' transform='translate(11 11.6) scale(1.75)' d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FFFFFF'/%3E%3Cstop offset='.5' stop-color='%23FFB8D6'/%3E%3Cstop offset='1' stop-color='%238C6BFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%231C1753'/%3E%3Cpath fill='url(%23g)' transform='translate(11 11.6) scale(1.75)' d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
 /*
   Lani – persönliche Seite. Eine Datei, keine externen Schriften, Skripte oder Tracker.
   Stil: Hertha-Farben von Weiß bis Nachtblau mit hellen Blaustufen, weiche Farbwolken im Hintergrund.
-  Große Typo, Serifen-Kursiv nur für den Spruch und Zitate. Hertha-Blau: #004D9E.
+  Große Typo, Serifen-Kursiv nur für den Spruch und Zitate. Farben seit v14: Dämmerung (Violett, Rosé, Nachtblau), Hertha-Blau nur für Tickets, Schottenkaro und Top-3-Nummern: #004D9E.
   Alle Bewegungen schalten sich bei "Bewegung reduzieren" ab.
 */
 :root {
-  /* Hertha-Palette: Weiß, Eisblau, Hellblau, Himmelblau, Hertha-Blau, Dunkel- und Nachtblau */
-  --bg: #050F26;
-  --surface: rgba(13, 33, 74, 0.62);
-  --surface-solid: #0B1D44;
-  --fg: #F4F8FF;
-  --muted: #AFC2E2;
-  --line: rgba(156, 203, 255, 0.15);
-  --line-strong: rgba(156, 203, 255, 0.4);
-  --accent: #9CCBFF;
-  --accent-strong: #2A78E4;
-  --accent-soft: #123064;
-  --eis: #EAF3FF;
-  --himmel: #5AA2F0;
+  /* Dämmerung-Palette (seit v14): Nachtblau, Indigo, Violett, Lavendel, Rosé, Weiß.
+     Hertha-Blau bleibt für Tickets, Schottenkaro und Top-3-Nummern. Zurück zu Blau-Weiß: versionen/v13.html */
+  --bg: #0A0D2C;
+  --surface: rgba(38, 29, 94, 0.55);
+  --surface-solid: #1D1752;
+  --fg: #F8F5FF;
+  --muted: #C5BEE6;
+  --line: rgba(214, 198, 255, 0.16);
+  --line-strong: rgba(214, 198, 255, 0.42);
+  --accent: #D4C6FF;
+  --accent-strong: #8C6BFF;
+  --accent-soft: #2F2473;
+  --eis: #F6F0FF;
+  --himmel: #B9A2FF;
   --hertha: #004D9E;
-  --dunkel-text: #061433;
-  --open-bg: #0B1B3D;
-  --open-fg: #C4DAFF;
-  --open-line: #3F619F;
-  --ok-bg: #123067;
-  --ok-fg: #DCEBFF;
-  --ok-line: #3E6FC4;
+  --dunkel-text: #24124A;
+  --open-bg: #1B1546;
+  --open-fg: #DCD2FF;
+  --open-line: #5E4FA6;
+  --ok-bg: #2D2370;
+  --ok-fg: #EFE8FF;
+  --ok-line: #6E5BD2;
   --hertha-bg: #FFFFFF;
   --hertha-fg: #004D9E;
   --hertha-line: #FFFFFF;
-  --glanz-rgb: 156, 203, 255;
+  --glanz-rgb: 255, 184, 214;
   --glanz2-rgb: 255, 255, 255;
-  --glanz3-rgb: 90, 162, 240;
-  --blau-rgb: 42, 120, 228;
+  --glanz3-rgb: 185, 162, 255;
+  --blau-rgb: 140, 107, 255; /* heißt noch blau, ist seit v14 Violett */
+  --rose: #FFB8D6;
+  --rose-rgb: 255, 184, 214;
   /* Schottenkaro in Hertha-Blau, immer über #0C3F94 legen */
   --karo:
     repeating-linear-gradient(90deg, transparent 0 10px, rgba(255, 255, 255, 0.5) 10px 12px, transparent 12px 20px, rgba(3, 12, 36, 0.42) 20px 34px, transparent 34px 42px, rgba(156, 203, 255, 0.26) 42px 50px, transparent 50px 60px),
@@ -150,7 +153,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .nav__in {
   position: relative; display: flex; align-items: center; gap: 0.6rem 1rem;
   padding: 0.45rem 0.5rem 0.45rem 1.15rem; border-radius: 999px;
-  background: rgba(6, 18, 46, 0.66); border: 1px solid var(--line);
+  background: rgba(22, 16, 58, 0.66); border: 1px solid var(--line);
   backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
   box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.7);
 }
@@ -191,7 +194,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .menu[open] summary::after { margin-top: 0.2rem; transform: rotate(225deg); }
 .menu nav {
   position: absolute; left: 0; right: 0; top: calc(100% + 0.55rem);
-  background: rgba(11, 29, 68, 0.96); border: 1px solid var(--line-strong); border-radius: 26px; padding: 0.5rem;
+  background: rgba(31, 23, 82, 0.96); border: 1px solid var(--line-strong); border-radius: 26px; padding: 0.5rem;
   backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 24px 60px -10px rgba(0, 0, 0, 0.7);
 }
@@ -236,7 +239,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .name { display: grid; font-size: clamp(4.75rem, 12.5vw, 11.5rem); font-weight: 800; line-height: 0.84; letter-spacing: -0.06em; }
 .name__vor { justify-self: start; padding-right: 0.06em; padding-bottom: 0.04em; }
 .name__nach {
-  justify-self: start; margin-left: 0.55em; color: #071634;
+  justify-self: start; margin-left: 0.55em; color: #1A1446;
   -webkit-text-stroke: 4px var(--accent); paint-order: stroke fill; transition: color 0.5s;
 }
 .name__nach:hover { color: var(--accent); }
@@ -245,7 +248,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .kommi {
   position: relative; margin: 0.4rem 0 0; display: flex; gap: 0.85rem; align-items: flex-start; max-width: 34rem;
   padding: 1rem 1.25rem 0.95rem 1rem; border-radius: 24px 24px 24px 6px;
-  background: rgba(11, 29, 68, 0.8); border: 1px solid var(--line-strong);
+  background: rgba(31, 23, 82, 0.8); border: 1px solid var(--line-strong);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 24px 60px -24px rgba(var(--blau-rgb), 0.55);
 }
@@ -333,20 +336,20 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
   aspect-ratio: 4 / 5; border-radius: 30px; overflow: hidden;
   background:
     radial-gradient(circle at 30% 18%, rgba(var(--glanz-rgb), 0.32), transparent 60%),
-    linear-gradient(165deg, #12306B, #061433);
+    linear-gradient(165deg, #2C1F6E, #160E3C);
   color: var(--muted); font-size: 0.8125rem; text-align: center;
 }
 .foto__bild::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
     radial-gradient(circle at var(--gx, 30%) var(--gy, 20%), rgba(255, 255, 255, 0.16), transparent 45%),
-    linear-gradient(to top, rgba(5, 15, 38, 0.62), transparent 34%),
-    linear-gradient(to bottom, rgba(5, 15, 38, 0.35), transparent 22%);
+    linear-gradient(to top, rgba(16, 11, 46, 0.62), transparent 34%),
+    linear-gradient(to bottom, rgba(16, 11, 46, 0.35), transparent 22%);
 }
 .foto__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .karte__ort, .karte__zahlen {
   position: absolute; z-index: 2; color: var(--fg); border: 1px solid var(--line-strong);
-  background: rgba(5, 15, 38, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  background: rgba(16, 11, 46, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
 }
 .karte__ort {
   top: 1rem; left: 1rem; display: inline-flex; align-items: center; gap: 0.35rem;
@@ -373,7 +376,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .sticker {
   position: absolute; z-index: 5; display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap;
   padding: 0.55rem 0.95rem; border-radius: 18px 18px 18px 5px;
-  background: rgba(9, 24, 58, 0.86); border: 1px solid var(--line-strong);
+  background: rgba(27, 19, 70, 0.86); border: 1px solid var(--line-strong);
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.75);
   font-size: 0.875rem; font-weight: 650; color: var(--fg); rotate: var(--r, 0deg);
@@ -561,7 +564,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .ruhm__kommi {
   position: relative; display: grid; gap: 0.8rem; min-width: 0; padding: 1.35rem 1.35rem 1.25rem;
   border-radius: 24px 24px 24px 6px; border: 1px solid var(--line-strong);
-  background: rgba(11, 29, 68, 0.82); rotate: var(--r, 0deg);
+  background: rgba(31, 23, 82, 0.82); rotate: var(--r, 0deg);
   box-shadow: 0 24px 50px -24px rgba(var(--blau-rgb), 0.6);
   transition: rotate 0.3s, translate 0.3s, border-color 0.3s;
 }
@@ -578,7 +581,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
 .ruhm__kopf { display: flex; align-items: center; gap: 0.6rem; font-size: 0.875rem; }
 .ruhm__avatar {
   width: 2.2rem; height: 2.2rem; border-radius: 50%; flex: none; display: grid; place-items: center;
-  background: linear-gradient(135deg, #1E4FA8, #0E2147); border: 1px solid var(--line-strong);
+  background: linear-gradient(135deg, #5B3FC4, #1E1650); border: 1px solid var(--line-strong);
   color: var(--accent); font-weight: 800; font-size: 0.95rem;
 }
 .ruhm__name { font-weight: 750; color: var(--muted); }
@@ -623,27 +626,27 @@ a.kanal:hover .kanal__pfeil { transform: rotate(45deg); background: var(--accent
   transition: transform 0.25s, border-color 0.25s;
 }
 .clip:hover { transform: translateY(-4px); border-color: var(--accent); }
-.top3__liste > li:nth-child(1) .clip { border-color: rgba(156, 203, 255, 0.75); box-shadow: 0 0 0 1px rgba(156, 203, 255, 0.22), 0 22px 46px -18px rgba(var(--blau-rgb), 0.95); }
+.top3__liste > li:nth-child(1) .clip { border-color: rgba(255, 184, 214, 0.75); box-shadow: 0 0 0 1px rgba(255, 184, 214, 0.22), 0 22px 46px -18px rgba(var(--blau-rgb), 0.95); }
 /* Cover: echtes Vorschaubild aus clipBilder. Solange keins da ist, setzt das Skript das Foto vom Einstieg
    in drei Looks ein (Klasse clip--foto): 1 in Farbe, 2 in Blau, 3 in Blau mit Schottenkaro.
    Ohne Skript bleiben die Farbverläufe. */
 .clip__bild { position: absolute; inset: 0; z-index: -1; background: center / cover no-repeat; }
 .clip__bild::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(5, 15, 38, 0.92), rgba(5, 15, 38, 0.32) 34%, transparent 56%), linear-gradient(to bottom, rgba(5, 15, 38, 0.5), transparent 26%);
+  background: linear-gradient(to top, rgba(16, 11, 46, 0.92), rgba(16, 11, 46, 0.32) 34%, transparent 56%), linear-gradient(to bottom, rgba(16, 11, 46, 0.5), transparent 26%);
 }
 .top3__liste > li:nth-child(1) .clip__bild { background-image: radial-gradient(circle at 70% 20%, rgba(255, 255, 255, 0.35), transparent 55%), linear-gradient(160deg, var(--himmel), var(--accent-strong) 55%, var(--hertha)); }
-.top3__liste > li:nth-child(2) .clip__bild { background-image: radial-gradient(circle at 25% 15%, rgba(var(--glanz-rgb), 0.4), transparent 55%), linear-gradient(160deg, #1E4FA8, #0E2147); }
+.top3__liste > li:nth-child(2) .clip__bild { background-image: radial-gradient(circle at 25% 15%, rgba(var(--glanz-rgb), 0.4), transparent 55%), linear-gradient(160deg, #5B3FC4, #1E1650); }
 .top3__liste > li:nth-child(3) .clip__bild { background-image: linear-gradient(160deg, rgba(5, 15, 38, 0.2), rgba(5, 15, 38, 0.6)), var(--karo); background-color: #0C3F94; }
 .top3__liste > li:nth-child(1) .clip--foto .clip__bild {
   background-image: var(--foto); background-size: 132%; background-position: 50% 24%;
 }
 .top3__liste > li:nth-child(2) .clip--foto .clip__bild {
-  background-image: var(--foto), linear-gradient(165deg, #D6EBFF, var(--himmel) 42%, #0E2A66);
+  background-image: var(--foto), linear-gradient(165deg, #EFE6FF, var(--himmel) 42%, #2A1B66);
   background-blend-mode: luminosity, normal; background-size: 160%, cover; background-position: 50% 27%, center;
 }
 .top3__liste > li:nth-child(3) .clip--foto .clip__bild {
-  background-image: var(--karo), var(--foto), linear-gradient(165deg, var(--accent), var(--accent-strong) 45%, #061433);
+  background-image: var(--karo), var(--foto), linear-gradient(165deg, var(--accent), var(--accent-strong) 45%, #160E3C);
   background-blend-mode: soft-light, soft-light, luminosity, normal;
   background-size: auto, auto, 112%, cover; background-position: 0 0, 0 0, 50% 30%, center;
 }
@@ -659,7 +662,7 @@ a.kanal:hover .kanal__pfeil { transform: rotate(45deg); background: var(--accent
   text-align: center; font-size: 0.875rem; font-weight: 800; line-height: 1.6; letter-spacing: -0.01em; rotate: -4deg;
 }
 .clip__spruch span {
-  padding: 0.14em 0.45em; border-radius: 6px; background: #FFFFFF; color: #061433;
+  padding: 0.14em 0.45em; border-radius: 6px; background: #FFFFFF; color: #160E3C;
   -webkit-box-decoration-break: clone; box-decoration-break: clone; box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.6);
 }
 .top3__liste > li:nth-child(2) .clip__spruch { rotate: 3deg; }
@@ -719,7 +722,7 @@ a.kanal:hover .kanal__pfeil { transform: rotate(45deg); background: var(--accent
 html.gesperrt, html.gesperrt body { overflow: hidden; }
 .denkste {
   position: fixed; inset: 0; z-index: 100; display: none; place-items: center; padding: 1.25rem;
-  background: rgba(3, 9, 24, 0.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  background: rgba(12, 8, 34, 0.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
 html:not(.js) .denkste:target, .denkste.offen { display: grid; }
 .denkste__hinter { position: absolute; inset: 0; }
@@ -734,7 +737,7 @@ html:not(.js) .denkste:target, .denkste.offen { display: grid; }
 .denkste__titel { font-size: clamp(3rem, 13vw, 4.25rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; }
 .denkste__titel em { color: var(--accent); letter-spacing: -0.03em; }
 .sticker--haha { --r: 9deg; --d: 0.55s; top: 1.3rem; right: 1.2rem; font-size: 1rem; }
-.chat { border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: #081631; }
+.chat { border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: #160F3A; }
 .chat__kopf { display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem 0.9rem; background: rgba(255, 255, 255, 0.05); border-bottom: 1px solid var(--line); }
 .chat__avatar { width: 2.4rem; height: 2.4rem; border-radius: 50%; flex: none; background: var(--avatar) center / cover no-repeat, var(--accent-soft); }
 .chat__kopf p { display: grid; line-height: 1.25; }
@@ -745,7 +748,7 @@ html:not(.js) .denkste:target, .denkste.offen { display: grid; }
   justify-self: end; max-width: 86%; padding: 0.55rem 0.8rem 0.35rem; border-radius: 18px 18px 5px 18px;
   background: var(--eis); color: var(--dunkel-text); font-size: 0.975rem; font-weight: 550; line-height: 1.35;
 }
-.blase__zeit { display: flex; justify-content: flex-end; align-items: center; gap: 0.2rem; margin-top: 0.1rem; font-size: 0.6875rem; color: #4D6A99; }
+.blase__zeit { display: flex; justify-content: flex-end; align-items: center; gap: 0.2rem; margin-top: 0.1rem; font-size: 0.6875rem; color: #7D72AE; }
 .blase__zeit svg { width: 1.1rem; height: 1.1rem; color: var(--accent-strong); }
 .chat__hinweis { justify-self: center; padding: 0.25rem 0.8rem; border-radius: 999px; background: rgba(255, 255, 255, 0.07); color: var(--muted); font-size: 0.78rem; font-weight: 650; }
 .denkste__text { color: var(--muted); font-size: 1.05rem; }
@@ -761,7 +764,7 @@ html:not(.js) .denkste:target, .denkste.offen { display: grid; }
 .konfetti-teil {
   position: fixed; left: 0; top: 0; z-index: 96; width: 0.5rem; height: 0.8rem; margin: -0.4rem 0 0 -0.25rem;
   border-radius: 2px; pointer-events: none; background: var(--c, var(--accent));
-  box-shadow: 0 0 0 1px rgba(5, 15, 38, 0.25);
+  box-shadow: 0 0 0 1px rgba(16, 11, 46, 0.25);
   animation: konfetti 1.7s linear forwards;
 }
 .konfetti-teil.rund { width: 0.55rem; height: 0.55rem; border-radius: 50%; }
@@ -769,7 +772,7 @@ html:not(.js) .denkste:target, .denkste.offen { display: grid; }
   position: fixed; left: 50%; top: 42%; z-index: 95; translate: -50% -50%; pointer-events: none;
   display: grid; justify-items: center; gap: 0.4rem; width: max-content; max-width: calc(100% - 2rem); text-align: center;
   padding: 1.1rem 1.7rem 1.25rem; border-radius: 28px;
-  background: rgba(9, 24, 58, 0.94); border: 1.5px solid var(--line-strong);
+  background: rgba(27, 19, 70, 0.94); border: 1.5px solid var(--line-strong);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 30px 80px -20px rgba(var(--blau-rgb), 0.85);
 }
@@ -788,7 +791,7 @@ footer { padding-block: 2.5rem 3rem; border-top: 1px solid var(--line); color: v
 footer .wrap { display: grid; gap: 1.5rem; }
 footer h2 { font-size: 1rem; color: var(--fg); }
 footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); align-items: start; }
-.recht__box { min-width: 0; border: 1px solid var(--line); border-radius: 22px; background: rgba(11, 29, 68, 0.45); }
+.recht__box { min-width: 0; border: 1px solid var(--line); border-radius: 22px; background: rgba(31, 23, 82, 0.45); }
 .recht__box summary {
   list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   min-height: 3.25rem; padding: 0.85rem 1.2rem; border-radius: 22px;
@@ -918,8 +921,8 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
   .foto__bild { border-radius: 29px; }
   .foto__bild::after {
     background:
-      linear-gradient(to top, rgba(5, 15, 38, 0.95), rgba(5, 15, 38, 0.68) 19%, rgba(5, 15, 38, 0.24) 32%, transparent 45%),
-      linear-gradient(to bottom, rgba(5, 15, 38, 0.4), transparent 22%);
+      linear-gradient(to top, rgba(16, 11, 46, 0.95), rgba(16, 11, 46, 0.68) 19%, rgba(16, 11, 46, 0.24) 32%, transparent 45%),
+      linear-gradient(to bottom, rgba(16, 11, 46, 0.4), transparent 22%);
   }
   .karte__ort { left: 0.9rem; right: auto; top: 0.9rem; }
   .stempel { width: 5.25rem; height: 5.25rem; left: auto; right: 0.9rem; top: auto; bottom: -2.1rem; }
@@ -927,7 +930,7 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
     order: 2; position: relative; z-index: 6; font-size: clamp(3.4rem, 16.5vw, 5.75rem);
     padding: 0 1.15rem 1.05rem; margin-top: calc(-1.72em - 1.05rem - 3px);
   }
-  .name__vor { filter: drop-shadow(0 6px 22px rgba(3, 9, 24, 0.7)); }
+  .name__vor { filter: drop-shadow(0 6px 22px rgba(12, 8, 34, 0.7)); }
   .name__nach { margin-left: 0; -webkit-text-stroke-width: 3px; }
   .name--kurz { font-size: clamp(4.4rem, 26vw, 7.5rem); margin-top: calc(-0.88em - 1.05rem - 3px); }
   .name { pointer-events: none; } /* Der Stempel unter dem Namen bleibt antippbar (Easter Egg) */
@@ -946,7 +949,7 @@ footer .recht { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit
     position: fixed; z-index: 35; left: 50%; bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
     width: min(34rem, calc(100% - 1.5rem)); display: flex; align-items: center; gap: 0.6rem;
     padding: 0.4rem 0.4rem 0.4rem 0.45rem; border-radius: 999px;
-    background: rgba(6, 18, 46, 0.84); border: 1px solid var(--line-strong);
+    background: rgba(22, 16, 58, 0.84); border: 1px solid var(--line-strong);
     backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
     box-shadow: 0 18px 50px -12px rgba(0, 0, 0, 0.85);
     transform: translate(-50%, calc(100% + 2rem)); visibility: hidden;
@@ -1199,6 +1202,23 @@ a.kachel:hover { transform: translateY(-4px); }
   .steckbrief dt { letter-spacing: 0.04em; }
 }
 
+/* ================= v14: Dämmerung ================= */
+/* Oben Violett wie der Himmel nach Sonnenuntergang, nach unten Nacht. Die Farbwolken bleiben, jetzt Violett und Rosé. */
+body { background: linear-gradient(180deg, #2A1A62 0, #221861 14rem, #1C1753 30rem, #171549 60rem, #121340 110rem, #0E1035 190rem, #0A0D2C 100%) #0A0D2C; }
+.aurora span:nth-child(1) { background: radial-gradient(closest-side, rgba(124, 92, 255, 0.32), transparent); }
+.aurora span:nth-child(2) { background: radial-gradient(closest-side, rgba(255, 128, 180, 0.2), transparent); }
+.aurora span:nth-child(3) { background: radial-gradient(closest-side, rgba(255, 180, 210, 0.08), transparent); }
+.orb { background: radial-gradient(closest-side, rgba(255, 140, 190, 0.5), rgba(140, 120, 255, 0.22) 55%, transparent); }
+.verlauf-text { background-image: linear-gradient(100deg, #FFD3E6 0%, #FFFFFF 30%, #DCCFFF 55%, #A9CFFF 78%, #FFD3E6 100%); }
+.btn--primary { background: linear-gradient(100deg, #FFB8D6 0%, #FFE4F0 50%, #DCE8FF 100%) border-box; box-shadow: 0 12px 34px -12px rgba(255, 120, 180, 0.8); }
+.btn--primary:hover { box-shadow: 0 18px 44px -12px rgba(255, 120, 180, 0.95); }
+.rahmen { background: conic-gradient(from var(--winkel), #FF9CC8, #FFFFFF, #B9A6FF, #6E8BFF, #FF9CC8); }
+.band--hell { color: #2B2A7A; background: linear-gradient(90deg, #FFE6F1, #FFFFFF 45%, #DCE6FF); }
+.band__teil .band__flagge { box-shadow: 0 0 0 1.5px rgba(43, 42, 122, 0.3); }
+.kommi__text mark { background: linear-gradient(rgba(255, 110, 170, 0.55), rgba(255, 110, 170, 0.55)) no-repeat 0 72% / 100% 42%; }
+h2 em, h3 em { color: var(--rose); }
+.fortschritt { background: linear-gradient(90deg, var(--accent-strong), var(--rose)); }
+
 @media print {
   #glanz, .aurora, .korn, .baender, .nav, .cursor, .fortschritt, .sticker, .scroll-hinweis, .leiste { display: none; }
   * { animation: none !important; }
@@ -1245,7 +1265,10 @@ a.kachel:hover { transform: translateY(-4px); }
      Kippeffekt der Fotokarte und Einblenden beim Scrollen. Alles reine Dekoration ohne externe
      Bibliothek. Bei "Bewegung reduzieren" steht alles still.
 
-  5) FARBEN stehen oben im Stil unter :root (Hertha-Blau #004D9E, Weiß, Hellblau, Nachtblau).
+  5) FARBEN stehen oben im Stil unter :root. Seit v14 „Dämmerung“: Violett, Rosé, Lavendel, nach unten
+     Nachtblau (Verlauf und Farbwolken im Block „v14: Dämmerung“). Hertha-Blau #004D9E nur noch für Tickets,
+     Schottenkaro und Top-3-Nummern.
+     Zurück zu Blau-Weiß: versionen/v13.html.
 
   6) PRIVATSPHÄRE: Alles hier ist öffentlich, deshalb steht auf der Seite bewusst nur der Vorname.
      Nicht auf die Seite gehören: Nachname (nur im Impressum, soweit Pflicht), Wohnadresse,
@@ -1313,7 +1336,7 @@ a.kachel:hover { transform: translateY(-4px); }
 <header class="nav">
   <div class="nav__in">
     <a class="nav__brand" href="#inhalt"><span class="verlauf-text">Lani</span></a>
-    <span class="nav__entwurf" title="Version 13 vom 15.12.2026. Inhalte in eckigen Klammern sind Platzhalter"><span class="nav__entwurf-wort">Entwurf </span>v13</span>
+    <span class="nav__entwurf" title="Version 14 vom 17.12.2026. Inhalte in eckigen Klammern sind Platzhalter"><span class="nav__entwurf-wort">Entwurf </span>v14</span>
     <nav class="nav__links" aria-label="Hauptnavigation">
       <ul class="snav">
         <li><a href="#wer-ich-bin">Wer ich bin</a></li>
@@ -1390,9 +1413,9 @@ a.kachel:hover { transform: translateY(-4px); }
           </div>
         </figure>
         <svg class="stempel" viewBox="0 0 120 120" aria-hidden="true">
-          <circle cx="60" cy="60" r="58" fill="#071634" stroke="rgba(156,203,255,0.55)" stroke-width="1"/>
+          <circle cx="60" cy="60" r="58" fill="#1A1446" stroke="rgba(214,198,255,0.55)" stroke-width="1"/>
           <path id="stempel-kreis" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" fill="none"/>
-          <text font-size="10" font-weight="700" fill="#9CCBFF" font-family="ui-monospace, Menlo, Consolas, monospace"><textPath href="#stempel-kreis" textLength="274" lengthAdjust="spacing">LANI BRAUCHT LIEBE • HERTHANERIN • </textPath></text>
+          <text font-size="10" font-weight="700" fill="#D4C6FF" font-family="ui-monospace, Menlo, Consolas, monospace"><textPath href="#stempel-kreis" textLength="274" lengthAdjust="spacing">LANI BRAUCHT LIEBE • HERTHANERIN • </textPath></text>
           <use href="#i-stern" x="48" y="48" width="24" height="24" style="color:#FFFFFF"/>
         </svg>
         <span class="sticker sticker--2" aria-hidden="true">Erst lesen, dann aufregen.</span>
@@ -1715,7 +1738,7 @@ a.kachel:hover { transform: translateY(-4px); }
         </div>
       </details>
     </div>
-    <p class="fuss"><span>Entwurf v13, Stand: 15.12.2026</span><span>Gemacht in Berlin. Mit Meinung.</span></p>
+    <p class="fuss"><span>Entwurf v14, Stand: 17.12.2026</span><span>Gemacht in Berlin. Mit Meinung.</span></p>
   </div>
 </footer>
 
@@ -1791,10 +1814,10 @@ var SEITE = {
 var RUHE = window.matchMedia("(prefers-reduced-motion: reduce)");
 var FEINER_ZEIGER = window.matchMedia("(hover: hover) and (pointer: fine)");
 
-/* Konfetti in Blau-Weiß, z. B. konfetti(x, y, 46). Bei "Bewegung reduzieren" gibt es keins */
+/* Konfetti in Dämmerung-Farben, z. B. konfetti(x, y, 46). Bei "Bewegung reduzieren" gibt es keins */
 function konfetti(x0, y0, anzahl) {
   if (RUHE.matches) return;
-  var farben = ["#FFFFFF", "#9CCBFF", "#2A78E4", "#004D9E", "#EAF3FF"];
+  var farben = ["#FFFFFF", "#FFB8D6", "#D4C6FF", "#8C6BFF", "#A9CFFF"];
   var breite = Math.min(280, window.innerWidth * 0.46);
   for (var i = 0; i < anzahl; i++) {
     var s = document.createElement("span");
@@ -1819,7 +1842,7 @@ function konfetti(x0, y0, anzahl) {
   var ctx = c.getContext("2d");
   var css = getComputedStyle(document.documentElement);
   var farben = ["--glanz-rgb", "--glanz2-rgb", "--glanz3-rgb", "--blau-rgb"].map(function (n) {
-    return css.getPropertyValue(n).trim() || "156, 203, 255";
+    return css.getPropertyValue(n).trim() || "255, 184, 214";
   });
   var w = 0, h = 0, dpr = 1, punkte = [], laeuft = false, wartet = false;
   var zeiger = { x: -9999, y: -9999, an: 0, ziel: 0 };
@@ -2064,10 +2087,11 @@ function konfetti(x0, y0, anzahl) {
   var leiste = document.getElementById("leiste");
   var knoepfe = document.querySelector(".hero .aktionen");
   if (!leiste || !knoepfe || !("IntersectionObserver" in window)) return;
-  new IntersectionObserver(function (eintraege) {
-    var e = eintraege[eintraege.length - 1];
-    leiste.classList.toggle("an", !e.isIntersecting && e.boundingClientRect.top < 0);
-  }).observe(knoepfe);
+  var beobachter = new IntersectionObserver(function () {
+    leiste.classList.toggle("an", knoepfe.getBoundingClientRect().bottom < 0);
+  });
+  beobachter.observe(knoepfe);
+  beobachter.observe(document.querySelector(".hero") || knoepfe);
 })();
 
 /* Unterstützen: Betrag wählen (mit Funken), Knöpfe zu den Anbietern bauen */
@@ -2103,7 +2127,7 @@ function konfetti(x0, y0, anzahl) {
   function funken(knopf) {
     if (RUHE.matches) return;
     var r = knopf.getBoundingClientRect(), x0 = r.left + r.width / 2, y0 = r.top + r.height / 2;
-    var farben = ["#9CCBFF", "#FFFFFF", "#5AA2F0", "#2A78E4"];
+    var farben = ["#FFB8D6", "#FFFFFF", "#D4C6FF", "#8C6BFF"];
     for (var i = 0; i < 16; i++) {
       var s = document.createElement("span");
       var winkel = (Math.PI * 2 * i) / 16 + Math.random() * 0.4, weite = 45 + Math.random() * 55;
